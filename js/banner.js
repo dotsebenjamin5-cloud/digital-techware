@@ -1,11 +1,11 @@
 /* The banner's movement: a rotating globe, and graphics that turn toward the cursor or with
    the tilt of the device (second half of this file). The globe is drawn exactly over the globe in the picture, and
-   images/globe-mask.webp keeps the laptop, DT logo and light trails in front of it.
+   images/globe-mask.webp?c=3 keeps the laptop and phone in front of it.
    If this script can't run, or the visitor prefers reduced motion, the still picture shows. */
 {
   const TURN = 90;                    // seconds for one full turn
   const START = -37, TILT = 10;       // the view in the picture: longitude and tilt
-  const BOX = { x: 1074, y: 107, size: 696 }, RADIUS = 342;  // position in the 2048 x 1152 banner
+  const BOX = { x: 1164, y: 107, size: 696 }, RADIUS = 342;  // position in the 2048 x 1152 banner
 
   const banner = document.querySelector('.banner'), img = banner.querySelector('img');
   const canvas = document.querySelector('#globe'), ctx = canvas.getContext('2d');
@@ -25,7 +25,7 @@
     const w = img.clientWidth, h = img.clientHeight;
     if (!w || !h) return;
     let s, x, y;
-    if (img.currentSrc.includes('phone')) { s = w / 1188; x = -860 * s; y = -60 * s; }
+    if (img.currentSrc.includes('phone')) { s = w / 1080; x = -886 * s; y = -75 * s; }
     else {   // hero-wide.webp has 160 px of extra background on the left and 130 px on top
       s = Math.max(w / 2208, h / 1282); x = w - 2048 * s; y = (h - 1282 * s) / 2 + 130 * s;
     }
@@ -56,8 +56,8 @@
     ctx.clearRect(0, 0, px, px);
 
     // Sphere: covers the still globe underneath
-    const sea = ctx.createRadialGradient(c - r * .45, c - r * .2, r * .1, c, c, r * 1.006);
-    sea.addColorStop(0, '#280c2b'); sea.addColorStop(.75, '#230b25'); sea.addColorStop(1, '#2c0e2f');
+    const sea = ctx.createRadialGradient(c - r * .45, c - r * .4, r * .1, c, c, r * 1.006);
+    sea.addColorStop(0, '#39163d'); sea.addColorStop(1, '#260c2a');
     ctx.fillStyle = sea;
     ctx.beginPath(); ctx.arc(c, c, r * 1.006, 0, 7); ctx.fill();
 
@@ -69,7 +69,7 @@
     const bands = [[], [], []];
     for (const p of dots) { const q = turn(p); if (q[2] > .03) bands[Math.min(2, q[2] * 3 | 0)].push(q); }
     bands.forEach((band, i) => {
-      ctx.fillStyle = `rgba(230,109,64,${[.42, .6, .8][i]})`;
+      ctx.fillStyle = `rgba(230,109,64,${[.26, .38, .5][i]})`;
       const s = [1.7, 2.2, 2.6][i] * scale;
       ctx.beginPath();
       for (const q of band) ctx.rect(q[0] - s / 2, q[1] - s / 2, s, s);
@@ -77,26 +77,16 @@
     });
 
     trace(coasts);
-    ctx.strokeStyle = 'rgba(226,136,84,.2)'; ctx.lineWidth = 5 * scale; ctx.stroke();
-    ctx.strokeStyle = 'rgba(241,169,128,.92)'; ctx.lineWidth = 1.5 * scale; ctx.stroke();
+    ctx.strokeStyle = 'rgba(246,190,150,.55)'; ctx.lineWidth = 1.4 * scale; ctx.stroke();
 
-    // Quieter behind the DT logo and on the far side, as in the picture
-    ctx.save();
-    ctx.beginPath(); ctx.arc(c, c, r * 1.006, 0, 7); ctx.clip();
-    const lx = (1490 - BOX.x) * scale, ly = (280 - BOX.y) * scale;
-    const quiet = ctx.createRadialGradient(lx, ly, 60 * scale, lx, ly, 260 * scale);
-    quiet.addColorStop(0, 'rgba(24,7,26,.82)'); quiet.addColorStop(.45, 'rgba(24,7,26,.62)'); quiet.addColorStop(1, 'rgba(24,7,26,0)');
-    ctx.fillStyle = quiet; ctx.fillRect(0, 0, px, px);
-    ctx.restore();
-
-    // Lit edge
-    const rim = ctx.createLinearGradient(0, 0, px, 0);
-    rim.addColorStop(0, 'rgba(233,128,89,.95)'); rim.addColorStop(.25, 'rgba(247,181,143,.95)'); rim.addColorStop(.5, 'rgba(233,123,83,.7)'); rim.addColorStop(1, 'rgba(226,136,84,.35)');
+    // Edge, lit from the upper left
+    const rim = ctx.createLinearGradient(0, 0, px, px);
+    rim.addColorStop(0, 'rgba(248,190,150,.7)'); rim.addColorStop(.6, 'rgba(240,170,125,.25)'); rim.addColorStop(1, 'rgba(240,170,125,.1)');
     ctx.strokeStyle = rim; ctx.lineWidth = 1.8 * scale;
     ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.stroke();
   };
 
-  /* ---- Depth: images/hero-depth.webp?c=2 says how near each graphic is (white = near). The
+  /* ---- Depth: images/hero-depth.webp?c=3 says how near each graphic is (white = near). The
      shader moves near things toward the cursor and far things away, so the scene turns. ---- */
   const REACH = 34;                   // how far graphics travel, in banner pixels
   const scene = document.querySelector('#scene');
@@ -154,7 +144,7 @@
     scene.width = w; scene.height = Math.round(w * img.clientHeight / img.clientWidth);
     gl.viewport(0, 0, scene.width, scene.height);
     gl.uniform4f(U.view, view.x, view.y, view.w, view.h);
-    if (view.phone) gl.uniform4f(U.frame, 860, 60, 1188, 1020); else gl.uniform4f(U.frame, -160, -130, 2208, 1282);
+    if (view.phone) gl.uniform4f(U.frame, 886, 75, 1080, 930); else gl.uniform4f(U.frame, -160, -130, 2208, 1282);
     if (photoSrc !== img.currentSrc) {
       photoSrc = img.currentSrc;
       gl.activeTexture(gl.TEXTURE0);
@@ -229,7 +219,7 @@
   };
 
   const load = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
-  Promise.all([load('images/hero-depth.webp?c=2'), load('images/globe-mask.webp'), img.decode()]).then(([depth, mask]) => {
+  Promise.all([load('images/hero-depth.webp?c=3'), load('images/globe-mask.webp?c=3'), img.decode()]).then(([depth, mask]) => {
     setup(depth, mask);
     const refit = () => { place(); if (px) draw(angle); fitScene(); };
     refit();

@@ -139,7 +139,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 /* Hero */
 .hero { position: relative; display: grid; align-items: center; min-height: clamp(620px, 54vw, 920px); margin-top: -80px; padding-block: 128px 56px; background: #18071a; color: #ffffff; overflow: hidden; }
 .banner { position: absolute; inset: 0; }
-#globe { position: absolute; opacity: 0; transition: opacity 1.2s; -webkit-mask: url(../images/globe-mask.webp) 0 0 / 100% 100% no-repeat; mask: url(../images/globe-mask.webp) 0 0 / 100% 100% no-repeat; }
+#globe { position: absolute; opacity: 0; transition: opacity 1.2s; -webkit-mask: url(../images/globe-mask.webp?c=3) 0 0 / 100% 100% no-repeat; mask: url(../images/globe-mask.webp?c=3) 0 0 / 100% 100% no-repeat; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; pointer-events: none; }
 #globe.on, #scene.on { opacity: 1; }
 .tilt-ask { position: absolute; left: 16px; bottom: 16px; z-index: 2; min-height: 44px; padding: 8px 18px; border: 1px solid #ffffff47; border-radius: 99px; background: #18071a99; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #ffffff; font: 500 15px/1.2 var(--display); cursor: pointer; }
@@ -676,7 +676,7 @@ form .btn { justify-self: start; }
 .fine { font-size: 15px; color: var(--soft); }
 
 /* ========== OUR STORY PAGE (about.html) and OUR BOLD STATEMENT PAGE (statement.html) ========== */
-.opening { margin-top: -80px; padding-block: clamp(150px, 17vw, 230px) clamp(64px, 8vw, 110px); color: #ffffff; background: linear-gradient(90deg, #18071a 30%, #18071ab3 55%, #18071a40), linear-gradient(#18071a00 70%, #18071a), url(../images/hero-wide.webp?c=2) 100% 45% / cover #18071a; }
+.opening { margin-top: -80px; padding-block: clamp(150px, 17vw, 230px) clamp(64px, 8vw, 110px); color: #ffffff; background: linear-gradient(90deg, #18071a 30%, #18071ab3 55%, #18071a40), linear-gradient(#18071a00 70%, #18071a), url(../images/hero-wide.webp?c=3) 100% 45% / cover #18071a; }
 .opening h1 { max-width: 9.500em; }
 .opening p { margin-top: 22px; max-width: 34ch; font-size: clamp(19px, 1.700vw, 23px); line-height: 1.5; }
 .story { overflow: hidden; color: #ffffff; background: radial-gradient(760px 420px at 50% 78%, #3b153f80, transparent), linear-gradient(#18071a, #210a23); }
@@ -724,7 +724,7 @@ form .btn { justify-self: start; }
 .statement .btn, .team .btn { background: var(--hot); border-color: var(--hot); color: var(--ink); }
 .statement .btn:hover, .team .btn:hover { background: #ffffff; border-color: #ffffff; }
 .statement :focus-visible, .team :focus-visible, .opening :focus-visible { outline-color: #ffffff; }
-@media (max-width: 760px) { .opening { background: linear-gradient(#18071acc, #18071ae6), url(../images/hero-wide.webp?c=2) 85% 45% / cover #18071a; } .story .wrap:first-child, .stand { grid-template-columns: minmax(0, 1fr); } #dots { aspect-ratio: 4 / 3; } .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } }
+@media (max-width: 760px) { .opening { background: linear-gradient(#18071acc, #18071ae6), url(../images/hero-wide.webp?c=3) 85% 45% / cover #18071a; } .story .wrap:first-child, .stand { grid-template-columns: minmax(0, 1fr); } #dots { aspect-ratio: 4 / 3; } .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } }
 
 /* ========== FOOTER ========== */
 footer { position: relative; overflow: hidden; padding-block: clamp(56px, 6vw, 88px) 24px; color: #ffffff; background: radial-gradient(560px 460px at 84% 38%, #39143d80, transparent), radial-gradient(520px 380px at 0 100%, #94351366, transparent), #180719; }
