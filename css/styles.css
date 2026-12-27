@@ -126,16 +126,16 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 .burger[aria-expanded=true] i:first-child { transform: translateY(4.5px) rotate(45deg); }
 .burger[aria-expanded=true] i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
 
-/* Logo motion. The symbol is the left quarter of the logo image, drawn on ::before so it can
+/* Logo motion. The symbol is the first 18% of the logo image, drawn on ::before so it can
    turn on its own; the images show only the name; ::after is a glint shaped by the logo. */
 .top .logo { perspective: 500px; }
-.top .logo img { clip-path: inset(0 0 0 25.4%); }
-.top .logo::before { content: ''; position: absolute; inset: 0 75.4% 0 0; background: url(../images/logo-light.webp?c=2) 0 0 / auto 100% no-repeat; transition: transform .9s var(--ease); }
-.top.light .logo::before { background-image: url(../images/logo.webp?c=2); }
+.top .logo img { clip-path: inset(0 0 0 17.6%); }
+.top .logo::before { content: ''; position: absolute; inset: 0 82.4% 0 0; background: url(../images/logo-light.svg?c=3) 0 0 / auto 100% no-repeat; transition: transform .9s var(--ease); }
+.top.light .logo::before { background-image: url(../images/logo.svg?c=3); }
 .top .logo::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(110deg, #fcb18500 42%, #fcb185 50%, #fcb18500 58%) 100% 0 / 300% 100% no-repeat;
-  -webkit-mask: url(../images/logo.webp?c=2) 0 0 / 100% 100% no-repeat; mask: url(../images/logo.webp?c=2) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: url(../images/logo.svg?c=3) 0 0 / 100% 100% no-repeat; mask: url(../images/logo.svg?c=3) 0 0 / 100% 100% no-repeat;
   transition: background-position 1s ease-in-out;
 }
 .top .logo:is(:hover, :focus-visible)::before { transform: rotateY(360deg); }
@@ -146,7 +146,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
   .top .logo::after { animation: logo-glint 1.1s 1.6s ease-in-out backwards; }
 }
 @keyframes logo-spin { from { opacity: 0; transform: rotateY(-360deg) scale(.3); } }
-@keyframes logo-name { from { clip-path: inset(0 74.6% 0 25.4%); } }
+@keyframes logo-name { from { clip-path: inset(0 82.4% 0 17.6%); } }
 @keyframes logo-glint { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 /* Hero */
@@ -971,7 +971,7 @@ footer :focus-visible { outline-color: #ffffff; }
 .chat { padding: 0; position: fixed; right: max(16px, 2vw); bottom: 104px; z-index: 21; display: flex; flex-direction: column; width: min(380px, 100vw - 32px); height: min(560px, 100dvh - 200px); overflow: hidden; border: 1px solid #ffffff; border-radius: 26px; background: linear-gradient(160deg, #fffffff2, #fbf4eee6); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); color: var(--ink); box-shadow: 0 0 0 1px #2c0d2e1f, 0 40px 80px -30px #2c0d2eb3; }
 .chat[hidden] { display: none; }
 .chat-top { display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 16px; background: linear-gradient(120deg, #2c0d2e, #8c3312); color: #ffffff; }
-.chat-top img { width: 40px; height: 40px; padding: 4px; border-radius: 12px; background: #ffffff; object-fit: contain; }
+.chat-top img { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; }
 .chat-top p { margin-right: auto; font-size: var(--t-note); line-height: 1.35; color: #eedccf; }
 .chat-top strong { display: block; font: 600 var(--t-body)/1.3 var(--display); color: #ffffff; }
 .chat-shut { position: relative; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #ffffff; cursor: pointer; }

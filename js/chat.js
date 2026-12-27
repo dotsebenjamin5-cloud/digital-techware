@@ -15,7 +15,7 @@
     open.type = 'button'; open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chat'); open.setAttribute('aria-label', 'Chat with us');
     open.innerHTML = ICON;
     box.id = 'chat'; box.hidden = true; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Chat with Digital Techware');
-    box.innerHTML = `<div class="chat-top"><img src="images/icon.png?c=2" width="40" height="40" alt=""><p><strong>Digital Techware</strong>Automated assistant</p><button type="button" class="chat-shut" aria-label="Close chat"></button></div>
+    box.innerHTML = `<div class="chat-top"><img src="images/icon.png?c=3" width="40" height="40" alt=""><p><strong>Digital Techware</strong>Automated assistant</p><button type="button" class="chat-shut" aria-label="Close chat"></button></div>
       <div class="chat-log" role="log" aria-live="polite"></div>
       <form class="chat-form"><label class="chat-label" for="chat-text">Your message</label><input id="chat-text" autocomplete="off" maxlength="600" placeholder="Type a message"><button type="submit" aria-label="Add message"></button></form>`;
     document.body.append(box, open);
