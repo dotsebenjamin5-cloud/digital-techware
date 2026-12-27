@@ -24,6 +24,7 @@
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 79px; -webkit-text-size-adjust: 100%; }
+html { overflow-x: clip; }   /* with the clip on body, the phone menu waiting off screen never widens the page */
 body { margin: 0; background: #ffffff; color: var(--ink); font: 400 var(--t-body)/1.6 var(--font); overflow-x: clip; }
 h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; padding: 0; }
 fieldset { border: 0; }
@@ -95,6 +96,7 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 .top:not(.light) .btn { background: #e66a3d; border-color: #e66a3d; color: var(--ink); }
 .top nav a:not(.btn) { display: flex; align-items: center; min-height: 44px; padding: 0 clamp(10px, 1vw, 14px); border-radius: 99px; font-weight: 500; font-size: var(--t-small); text-decoration: none; transition: color .25s; }
 .top nav .btn { margin-left: 8px; }
+.top nav a svg, .top nav .short { display: none; }
 /* The highlight behind menu links; main.js slides it to the link being pointed at */
 .glider { position: absolute; z-index: -1; left: 0; top: 0; width: var(--w, 0); height: var(--h, 0); border-radius: 99px; background: linear-gradient(100deg, #f3b48f, #e28854); box-shadow: 0 6px 18px -6px #e28854; opacity: 0; transform: translate(var(--x, 0), var(--y, 0)) scale(.85); transition: opacity .25s; }
 .gliding .glider { opacity: 1; transform: translate(var(--x), var(--y)); transition: opacity .25s, transform .45s var(--ease), width .45s var(--ease); }
@@ -864,21 +866,26 @@ footer :focus-visible { outline-color: #ffffff; }
   .burger { display: block; }
   .top { --glass: #18071ab8; }
   .top.light { --glass: #ffffffdb; }
+  /* A slim strip of icons (added in menu.js). It waits just past the right edge of the screen and slides in when the menu button is tapped */
   .top nav {
-    position: absolute; inset: calc(100% + 4px) max(12px, 3vw) auto; display: grid; gap: 0; padding: 10px 22px 22px; border-radius: 24px;
-    max-height: calc(100dvh - 100px); overflow-y: auto; background: var(--glass); box-shadow: inset 0 1px 0 var(--shine), 0 10px 30px -12px #13061580; -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
-    visibility: hidden; opacity: 0; transform: translateY(-12px); transition: opacity .25s, transform .3s var(--ease), visibility .25s;
+    position: absolute; inset: calc(100% + 4px) max(12px, 3vw) auto auto; width: 88px; display: grid; gap: 2px; padding: 8px; border-radius: 26px;
+    max-height: calc(100dvh - 100px); overflow-y: auto; scrollbar-width: none; background: var(--glass); box-shadow: inset 0 1px 0 var(--shine), 0 10px 30px -12px #13061580; -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+    visibility: hidden; opacity: 0; transform: translateX(calc(100% + 40px)); transition: transform .45s var(--ease), opacity .3s, visibility .45s;
   }
   .top nav.open { visibility: visible; opacity: 1; transform: none; }
-  .top nav a:not(.btn) { padding: 15px 0; font: 600 var(--t-h4)/1.3 var(--display); border-bottom: 1px solid var(--edge); border-radius: 0; transition: padding .3s var(--ease), color .25s; }
-  .top nav a:not(.btn):is(:hover, :active) { padding-left: 12px; color: #ed9a69; }
-  .top.light nav a:not(.btn):is(:hover, :active) { color: #82370b; }
+  .top nav a.btn, .top nav a:not(.btn) { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; padding: 4px 0; border-radius: 18px; font: 500 13px/1.2 var(--font); text-align: center; transition: background .2s, color .2s; }
+  .top nav a:not(.btn):is(:hover, :active, :focus-visible) { padding: 4px 0; background: #ed9a6933; color: inherit; }
+  .top nav a svg { display: block; width: 24px; height: 24px; fill: none; stroke: #f3a87d; stroke-width: 1.700; stroke-linecap: round; stroke-linejoin: round; }
+  .top.light nav a svg { stroke: #a33b15; }
+  .top nav .short { display: block; }
+  .top nav .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .glider { display: none; }
-  .has-sub { border-bottom: 1px solid var(--edge); padding-bottom: 12px; }
-  .top nav .has-sub > a:not(.btn) { border: 0; padding-bottom: 6px; }
-  .sub > div { display: grid; margin-left: 4px; padding-left: 16px; border-left: 2px solid var(--hot); }
-  .top nav .sub a:not(.btn) { padding: 0; min-height: 44px; border: 0; font: 500 var(--t-lead)/1.2 var(--display); }
-  .top nav .btn { margin: 20px 0 0; min-height: 54px; }
+  .has-sub { border-radius: 18px; transition: background .2s; } .has-sub.open { background: #ed9a6926; }
+  .has-sub > a .short::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 5px; border: solid currentColor; border-width: 0 1.500px 1.500px 0; transform: rotate(45deg); }
+  .has-sub.open > a .short::after { margin-bottom: 0; transform: rotate(225deg); }
+  .has-sub .sub { display: none; } .has-sub.open .sub { display: block; }
+  .top nav .btn { margin: 6px 0 0; min-height: 56px; border-radius: 18px; }
+  .top nav .btn svg, .top.light nav .btn svg { stroke: currentColor; }
   .hero .wrap { z-index: 1; }
   .pitches { width: auto; align-items: start; }
   .slide:first-child { position: relative; }

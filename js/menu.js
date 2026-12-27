@@ -8,7 +8,28 @@
 
   /* Header and mobile menu */
   const top = $('.top'), nav = $('#nav'), burger = $('#burger'), dock = $('#dock');
-  const menu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  const menu = open => {
+    nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open);
+    if (!open) $$('.has-sub', nav).forEach(box => box.classList.remove('open'));
+  };
+  // Phones and tablets show each link as an icon with a short label. Desktop keeps the full words. [part of the address, label, icon]
+  const icons = [
+    ['#solutions', 'Solutions', '<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'],
+    ['#checkup', 'Checkup', '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20.500 20.500M7.800 10.700l2 2 3.500-3.700"/>'],
+    ['#work', 'Style', '<path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.500a2.100 2.100 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500"/>'],
+    ['about.html', 'Story', '<path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/>'],
+    ['statement.html', 'Statement', '<path d="M4 10v4h3.500L15 18.500v-13L7.500 10zM18.500 9a4.500 4.500 0 0 1 0 6"/>'],
+    ['#packages', 'Packages', '<path d="M12 3.500l8 4v9l-8 4-8-4v-9zM4 7.500l8 4 8-4M12 11.500v9"/>'],
+    ['#faq', 'FAQ', '<circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.700a2.500 2.500 0 1 1 3.700 2.200c-.8.500-1.200 1-1.200 1.800M12 16.500h.01"/>'],
+    ['contact.html', 'Contact', '<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M4.500 7.500l7.500 5.500 7.500-5.500"/>'],
+    ['#contact', 'Quote', '<path d="M6 3.500h8l4 4v13H6zM14 3.500v4h4M9 12h6M9 16h4"/>']
+  ];
+  $$('a', nav).forEach(a => {
+    const found = icons.find(([part]) => a.getAttribute('href').endsWith(part));
+    if (!found) return;
+    const words = a.textContent;
+    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${found[2]}</svg><span class="short" aria-hidden="true">${found[1]}</span><span class="full">${words}</span>`;
+  });
   burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
   nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
   document.addEventListener('keydown', e => {
@@ -46,7 +67,7 @@
   $('.btn', nav).addEventListener('pointerenter', unglide);
 
   /* Drop-down under "Our style": opens on hover or keyboard focus in the CSS. Here: Escape closes it,
-     and on a wide touch screen the first tap opens it and the second follows the link */
+     and on touch screens and in the phone menu the first tap opens it and the second follows the link */
   $$('.has-sub', nav).forEach(box => {
     const link = $('a', box);
     let touch = false;
@@ -56,7 +77,7 @@
     box.addEventListener('pointerleave', () => box.classList.remove('shut'));
     link.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; });
     link.addEventListener('click', e => {
-      if (touch && innerWidth > 960 && !box.classList.contains('open')) { e.preventDefault(); e.stopPropagation(); box.classList.add('open'); }
+      if ((touch || innerWidth <= 960) && !box.classList.contains('open')) { e.preventDefault(); e.stopPropagation(); box.classList.add('open'); }
       else box.classList.remove('open');
     });
     document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) box.classList.remove('open'); });
