@@ -2,7 +2,7 @@
 {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const site = window.SITE || {};
+  const site = window.SITE || {}, { rules, showError, wire } = window.ENQUIRY;
 
   /* Site checkup */
   const signs = [
@@ -121,61 +121,10 @@
     $('#direct').append(b);
   }
 
-  /* Enquiry form */
-  const status = $('#status'), send = $('#send');
-  const say = (text, bad = false) => { status.textContent = text; status.classList.toggle('bad', bad); };
-  function showError(input, text) {
-    const out = $('#' + input.id + '-e');
-    out.textContent = text;
-    input.setAttribute('aria-invalid', !!text);
-    if (text) input.setAttribute('aria-describedby', out.id); else input.removeAttribute('aria-describedby');
-  }
-  const rules = {
-    name: v => v ? '' : 'Please add your name.',
-    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Please add an email we can reply to, like name@example.com.',
-    phone: v => /^[\d\s+().-]+$/.test(v) && /^\d{7,15}$/.test(v.replace(/\D/g, '')) ? '' : 'Please add your mobile number, with its area or country code.',
-    message: v => v ? '' : 'Tell us a little about what you need.'
-  };
+  /* Enquiry form: checked and sent by enquiry.js */
   brief();
   // Solution pages link here with ?need=..., which selects that choice in the form
   const need = new URLSearchParams(location.search).get('need');
   if (need) choose(need);
-  // The visitor's copy: by email link they are copied in; a form service sends it when copyToVisitor is on
-  const copies = site.formEndpoint ? !!site.copyToVisitor : true;
-  $('#copy-note').hidden = !copies;
-  const check = id => { const el = $('#' + id), msg = rules[id](el.value.trim()); showError(el, msg); return !msg; };
-  Object.keys(rules).forEach(id => $('#' + id).addEventListener('input', e => {
-    if (e.target.getAttribute('aria-invalid') === 'true') check(id);
-  }));
-
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    say('');
-    const wrong = Object.keys(rules).filter(id => !check(id));
-    if (wrong.length) { $('#' + wrong[0]).focus(); return; }
-    const data = new FormData(form);
-    if (data.get('_gotcha')) return;
-    const visitor = data.get('email').trim(), subject = 'Website enquiry: ' + data.get('type');
-
-    if (site.formEndpoint) {
-      data.set('_subject', subject);
-      send.disabled = true; send.textContent = 'Sending…';
-      try {
-        const res = await fetch(site.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(res.status);
-        form.reset(); added = {};
-        say('Thanks, your enquiry has been sent.' + (copies ? ` We’re emailing a copy to ${visitor}.` : ' We’ll be in touch soon.'));
-      } catch {
-        say('That didn’t send. Your message is still here, so please try again' + (site.email ? ' or email ' + site.email : '') + '.', true);
-      }
-      send.disabled = false; send.textContent = 'Send my enquiry';
-    } else if (site.email) {
-      const line = (label, key) => data.get(key) ? `${label}: ${data.get(key)}\n` : '';
-      const body = line('Name', 'name') + line('Email', 'email') + line('Mobile number', 'phone') + line('Business', 'business') + '\n' + data.get('message');
-      location.href = `mailto:${site.email}?cc=${encodeURIComponent(visitor)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      say('Your email app should now be open with the message ready and a copy addressed to you. Press send there to finish. If nothing opened, write to ' + site.email + '.');
-    } else {
-      say('This form isn’t connected yet, so nothing was sent. Site owner: add an email address in js/config.js.', true);
-    }
-  });
+  wire(form, () => { added = {}; });
 }
