@@ -57,19 +57,19 @@
 
     // Sphere: covers the still globe underneath
     const sea = ctx.createRadialGradient(c - r * .45, c - r * .2, r * .1, c, c, r * 1.006);
-    sea.addColorStop(0, '#032337'); sea.addColorStop(.75, '#021a30'); sea.addColorStop(1, '#04283c');
+    sea.addColorStop(0, '#280c2b'); sea.addColorStop(.75, '#230b25'); sea.addColorStop(1, '#2c0e2f');
     ctx.fillStyle = sea;
     ctx.beginPath(); ctx.arc(c, c, r * 1.006, 0, 7); ctx.fill();
 
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(64,190,200,.26)'; ctx.lineWidth = 1 * scale;
+    ctx.strokeStyle = 'rgba(230,109,64,.26)'; ctx.lineWidth = 1 * scale;
     trace(grid); ctx.stroke();
 
     // Land, brighter toward the viewer
     const bands = [[], [], []];
     for (const p of dots) { const q = turn(p); if (q[2] > .03) bands[Math.min(2, q[2] * 3 | 0)].push(q); }
     bands.forEach((band, i) => {
-      ctx.fillStyle = `rgba(58,196,206,${[.42, .6, .8][i]})`;
+      ctx.fillStyle = `rgba(230,109,64,${[.42, .6, .8][i]})`;
       const s = [1.7, 2.2, 2.6][i] * scale;
       ctx.beginPath();
       for (const q of band) ctx.rect(q[0] - s / 2, q[1] - s / 2, s, s);
@@ -77,26 +77,26 @@
     });
 
     trace(coasts);
-    ctx.strokeStyle = 'rgba(230,180,80,.2)'; ctx.lineWidth = 5 * scale; ctx.stroke();
-    ctx.strokeStyle = 'rgba(244,205,125,.92)'; ctx.lineWidth = 1.5 * scale; ctx.stroke();
+    ctx.strokeStyle = 'rgba(226,136,84,.2)'; ctx.lineWidth = 5 * scale; ctx.stroke();
+    ctx.strokeStyle = 'rgba(241,169,128,.92)'; ctx.lineWidth = 1.5 * scale; ctx.stroke();
 
     // Quieter behind the DT logo and on the far side, as in the picture
     ctx.save();
     ctx.beginPath(); ctx.arc(c, c, r * 1.006, 0, 7); ctx.clip();
     const lx = (1490 - BOX.x) * scale, ly = (280 - BOX.y) * scale;
     const quiet = ctx.createRadialGradient(lx, ly, 60 * scale, lx, ly, 260 * scale);
-    quiet.addColorStop(0, 'rgba(1,16,34,.82)'); quiet.addColorStop(.45, 'rgba(1,16,34,.62)'); quiet.addColorStop(1, 'rgba(1,16,34,0)');
+    quiet.addColorStop(0, 'rgba(24,7,26,.82)'); quiet.addColorStop(.45, 'rgba(24,7,26,.62)'); quiet.addColorStop(1, 'rgba(24,7,26,0)');
     ctx.fillStyle = quiet; ctx.fillRect(0, 0, px, px);
     ctx.restore();
 
     // Lit edge
     const rim = ctx.createLinearGradient(0, 0, px, 0);
-    rim.addColorStop(0, 'rgba(70,215,222,.95)'); rim.addColorStop(.25, 'rgba(250,215,140,.95)'); rim.addColorStop(.5, 'rgba(70,205,215,.7)'); rim.addColorStop(1, 'rgba(230,180,80,.35)');
+    rim.addColorStop(0, 'rgba(233,128,89,.95)'); rim.addColorStop(.25, 'rgba(247,181,143,.95)'); rim.addColorStop(.5, 'rgba(233,123,83,.7)'); rim.addColorStop(1, 'rgba(226,136,84,.35)');
     ctx.strokeStyle = rim; ctx.lineWidth = 1.8 * scale;
     ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.stroke();
   };
 
-  /* ---- Depth: images/hero-depth.webp says how near each graphic is (white = near). The
+  /* ---- Depth: images/hero-depth.webp?c=2 says how near each graphic is (white = near). The
      shader moves near things toward the cursor and far things away, so the scene turns. ---- */
   const REACH = 34;                   // how far graphics travel, in banner pixels
   const scene = document.querySelector('#scene');
@@ -229,7 +229,7 @@
   };
 
   const load = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
-  Promise.all([load('images/hero-depth.webp'), load('images/globe-mask.webp'), img.decode()]).then(([depth, mask]) => {
+  Promise.all([load('images/hero-depth.webp?c=2'), load('images/globe-mask.webp'), img.decode()]).then(([depth, mask]) => {
     setup(depth, mask);
     const refit = () => { place(); if (px) draw(angle); fitScene(); };
     refit();

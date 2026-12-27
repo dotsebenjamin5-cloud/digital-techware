@@ -35,22 +35,22 @@
     const ring = near => {
       ctx.save(); ctx.translate(c, c); ctx.rotate(-.38);
       ctx.beginPath(); ctx.ellipse(0, 0, r * 1.24, r * .34, 0, near ? 0 : Math.PI, near ? Math.PI : Math.PI * 2);
-      ctx.strokeStyle = near ? '#f0c566' : '#f0c56666'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = near ? '#ed9a69' : '#ed9a6966'; ctx.lineWidth = 1.5; ctx.stroke();
       const s = t * .55 % (Math.PI * 2);
-      if ((s < Math.PI) === near) { ctx.beginPath(); ctx.arc(Math.cos(s) * r * 1.24, Math.sin(s) * r * .34, near ? 5 : 3.5, 0, 7); ctx.fillStyle = '#fff'; ctx.shadowColor = '#f0c566'; ctx.shadowBlur = 16; ctx.fill(); }
+      if ((s < Math.PI) === near) { ctx.beginPath(); ctx.arc(Math.cos(s) * r * 1.24, Math.sin(s) * r * .34, near ? 5 : 3.5, 0, 7); ctx.fillStyle = '#ffffff'; ctx.shadowColor = '#ed9a69'; ctx.shadowBlur = 16; ctx.fill(); }
       ctx.restore();
     };
     ctx.clearRect(0, 0, size, size); ctx.lineJoin = 'round';
-    const glow = ctx.createRadialGradient(c, c, r * .9, c, c, r * 1.28); glow.addColorStop(0, '#2cc9c073'); glow.addColorStop(1, '#2cc9c000');
+    const glow = ctx.createRadialGradient(c, c, r * .9, c, c, r * 1.28); glow.addColorStop(0, '#e66a3d73'); glow.addColorStop(1, '#e66a3d00');
     ctx.fillStyle = glow; ctx.fillRect(0, 0, size, size);
     ring(false);
-    const sea = ctx.createRadialGradient(c - r * .4, c - r * .45, r * .1, c, c, r); sea.addColorStop(0, '#125a7c'); sea.addColorStop(.6, '#08285a'); sea.addColorStop(1, '#041536');
+    const sea = ctx.createRadialGradient(c - r * .4, c - r * .45, r * .1, c, c, r); sea.addColorStop(0, '#3c1540'); sea.addColorStop(.6, '#441548'); sea.addColorStop(1, '#280c2b');
     ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.fillStyle = sea; ctx.fill();
-    grid.forEach(line => path(line, '#5fc9d629', 1));
-    for (const p of land) { const q = turn(p); if (q[2] > .02) { ctx.globalAlpha = .3 + q[2] * .7; ctx.fillStyle = '#46d9cf'; ctx.fillRect(q[0] - .9, q[1] - .9, 1.8, 1.8); } }
+    grid.forEach(line => path(line, '#eb8b6829', 1));
+    for (const p of land) { const q = turn(p); if (q[2] > .02) { ctx.globalAlpha = .3 + q[2] * .7; ctx.fillStyle = '#e97c55'; ctx.fillRect(q[0] - .9, q[1] - .9, 1.8, 1.8); } }
     ctx.globalAlpha = 1;
-    coasts.forEach(line => path(line, '#f0c566d9', 1));
-    ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.strokeStyle = '#7fe6e0b3'; ctx.lineWidth = 1.5; ctx.stroke();
+    coasts.forEach(line => path(line, '#ed9a69d9', 1));
+    ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.strokeStyle = '#f1ac93b3'; ctx.lineWidth = 1.5; ctx.stroke();
     ring(true);
   };
   const tick = ms => {

@@ -65,7 +65,7 @@
 
   /* Sticky header colour, and the phone "Get a quote" bar between hero and form */
   // The glass is dark over the banner, over a whole [data-dark] page and over the dark sections, so the menu stays readable
-  const contact = $('#contact, footer'), darkEnd = $('.hero, [data-dark]'), darkParts = $$('.digital, .checkup, .looks, .packages, .contact, .sv-show, .sv-cta, footer');
+  const contact = $('#contact, footer'), darkEnd = $('.hero, [data-dark]'), darkParts = $$('.checkup, .looks, .packages, .contact, .sv-show, .sv-cta, footer');
   const onScroll = () => {
     top.classList.toggle('stuck', scrollY > 20);
     const overDark = darkParts.some(el => { const box = el.getBoundingClientRect(); return box.top < 40 && box.bottom > 40; });

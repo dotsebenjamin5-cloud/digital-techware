@@ -8,12 +8,12 @@
   const canvas = document.querySelector('#dots'), ctx = canvas.getContext('2d');
   const steps = [...document.querySelectorAll('.chapters button')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const COLOURS = ['#8fa9dc', '#35d3cb', '#f0c566'];
+  const COLOURS = ['#cd9ecd', '#e66d40', '#ed9a69'];
   let w, h, gap, cols, rows, shapes, dots = [], now = 0, moved = -9, since = 0, auto = !calm, seen = false, raf = 0, last = 0;
   const mouse = { x: -999, y: -999, on: false };
 
   /* Each drawing uses pure blue, green and red, which become COLOURS 0, 1 and 2. Units: 100 = full height */
-  const B = '#00f', G = '#0f0', R = '#f00';
+  const B = '#874587', G = '#ff5500', R = '#ff0000';
   const box = (c, col, x, y, bw, bh, r = 0) => { c.fillStyle = col; c.beginPath(); c.roundRect(x, y, bw, bh, r); c.fill(); };
   const hole = (c, x, y, bw, bh, r = 0) => { c.globalCompositeOperation = 'destination-out'; box(c, B, x, y, bw, bh, r); c.globalCompositeOperation = 'source-over'; };
   const draw = [
