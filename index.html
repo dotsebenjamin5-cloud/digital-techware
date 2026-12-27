@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Security: only this site's own files, Google Fonts and Formspree may be used by the page -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Techware | Website design and redesign</title>
+<meta name="description" content="Websites that win you customers, not just compliments. Digital Techware designs and builds fast, beautiful websites for businesses ready to grow.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Digital Techware | Website design and redesign">
+<meta property="og:description" content="Websites that win you customers, not just compliments. Digital Techware designs and builds fast, beautiful websites for businesses ready to grow.">
+<link rel="icon" href="images/icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Funnel+Sans:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css?v=1226190719">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Techware","description":"Website design, redesign and ongoing website care for businesses."}
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="#top"><img src="images/logo.webp" width="1009" height="200" alt="Digital Techware"><img class="light" src="images/logo-light.webp" width="1009" height="200" alt=""></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+  <nav id="nav" aria-label="Main">
+    <a href="#solutions">Solutions</a>
+    <a href="#checkup">Site checkup</a>
+    <div class="has-sub">
+      <a href="#work">Our style</a>
+      <div class="sub"><div>
+        <a href="about.html">Our story</a>
+        <a href="statement.html">Our bold statement</a>
+      </div></div>
+    </div>
+    <a href="#packages">Packages</a>
+    <a href="#faq">Questions</a>
+    <a class="btn small" href="#contact">Get a quote</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ========== HERO SLIDING BANNER: slide 1 globe, slide 2 mobile app, slide 3 cybersecurity, slide 4 UI/UX design ========== -->
+<section class="hero">
+  <div class="banner">
+    <div class="slide on">
+    <picture>
+      <source media="(max-width: 960px)" srcset="images/hero-phone.webp" width="1188" height="1020">
+      <img src="images/hero-wide.webp" width="2208" height="1282" alt="A laptop and a phone showing website designs, in front of a glowing globe with the DT logo" fetchpriority="high">
+    </picture>
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    </div>
+    <div class="slide app" aria-hidden="true">
+      <div class="stage"><div class="orbit">
+        <div class="phone">
+          <div class="side"></div><div class="side"></div><div class="side"></div><div class="side"></div><div class="side"></div><div class="side"></div>
+          <div class="glass"><div class="reel">
+            <div class="scr"><small>Good morning</small><b>What do you need today?</b><img src="images/hero-shop.webp" width="900" height="589" alt="" loading="lazy"><div class="tiles"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</span><span><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8 8a4 4 0 0 1 8 0"/></svg>Shop</span><span><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Chat</span><span><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Visit</span></div></div>
+            <div class="scr"><small>Book a visit</small><b>Pick a day</b><div class="days"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i class=sel>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i></div><div class="times"><i>9:00</i><i class="sel">10:30</i><i>14:00</i></div><div class="slot"><span>Your visit</span>Day 17, 10:30</div><u>Confirm booking</u></div>
+            <div class="scr"><small>Checkout</small><b>Pay in one tap</b><div class="paycard"><em></em><span>•••• 4242</span></div><div class="done"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div><b class="mid">All paid</b><u>Done</u></div>
+          </div><div class="notch"></div></div>
+        </div>
+        <span class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="feat"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><span class="feat"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span><span class="feat"><svg viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 21h4"/></svg></span><span class="feat"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8 8a4 4 0 0 1 8 0"/></svg></span><span class="feat"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      </div></div>
+    </div>
+    <div class="slide secure" aria-hidden="true">
+      <canvas id="guard"></canvas>
+      <span class="chip">Secure login</span><span class="chip">Data encrypted</span><span class="chip">Threat blocked</span>
+    </div>
+    <div class="slide ux" aria-hidden="true">
+      <div class="stage"><div class="board">
+        <div class="page wire"><div class="d-nav"><b></b><i></i><i></i><i></i><em></em></div><div class="d-text"><strong>Talk to someone who listens.</strong><span></span><span></span><u>Book a free call</u></div><div class="d-pic"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0l100 100M100 0L0 100" vector-effect="non-scaling-stroke"/></svg></div><div class="d-cards"><i><b></b><span></span></i><i><b></b><span></span></i><i><b></b><span></span></i></div></div>
+        <div class="page fini"><div class="d-nav"><b></b><i></i><i></i><i></i><em></em></div><div class="d-text"><strong>Talk to someone who listens.</strong><span></span><span></span><u>Book a free call</u></div><div class="d-pic"><img src="images/questions.webp" alt="" loading="lazy"></div><div class="d-cards"><i><b></b><span></span></i><i><b></b><span></span></i><i><b></b><span></span></i></div></div>
+        <div class="lens"></div>
+        <div class="panel p-colour"><span class="sw"></span><span class="sw"></span><span class="sw"></span><span class="sw"></span></div>
+        <div class="panel p-type"><b>Aa</b><span></span><span></span></div>
+        <div class="tag t-ux">UX</div><div class="tag t-ui">UI</div>
+      </div></div>
+    </div>
+    <div class="slide crm" aria-hidden="true">
+      <div class="stage"><div class="desk">
+        <div class="dk-main">
+          <div class="dk-side"><span class="dk-tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Individuals</span><span class="dk-tab"><svg viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 10l2-6h14l2 6zM10 21v-6h4v6"/></svg>Business</span><span class="dk-tab"><svg viewBox="0 0 24 24"><path d="M4 21V4h9v17M13 9h7v12M2 21h20M8 8h1M8 12h1M8 16h1M16 13h1M16 17h1"/></svg>Enterprise</span><span class="dk-tab"><svg viewBox="0 0 24 24"><path d="M2 21V9l10-6 10 6v12M7 21v-8h10v8M7 17h10"/></svg>Warehouse</span></div>
+          <div class="dk-top"><b></b><em>Customize</em></div>
+          <div class="dk-stats"><i><small></small><b></b></i><i><small></small><b></b></i><i class="dk-chart"><u></u><u></u><u></u><u></u><u></u><u></u><u></u></i></div>
+          <div class="dk-lanes"><div><b></b></div><div><b></b></div><div><b></b></div></div>
+          <div class="dk-deals"></div>
+        </div>
+        <div class="dk-note"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span></span></div>
+        <div class="dk-mods"><small>Your modules</small><span>Contacts</span><span>Tasks</span><span>Invoices</span><span>Stock</span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pitches">
+    <div class="pitch on">
+      <h1><span><b>Websites that win</b></span> <span><b>you customers, not</b></span> <span><b>just compliments.</b></span></h1>
+      <p>Digital Techware designs and builds fast, beautiful websites for businesses ready to grow — whether it’s your first site or the upgrade your old one has been begging for.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Start your project</a>
+        <a class="btn line" href="#checkup">Check my current site</a>
+      </div>
+    </div>
+    <div class="pitch" inert>
+      <h1>Put your business in every customer’s pocket.</h1>
+      <p>We design and build mobile apps for iPhone and Android that feel quick and simple, so your customers can book, buy and come back in just a few taps.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Start your project</a>
+        <a class="btn line" href="#checkup">Check my current site</a>
+      </div>
+    </div>
+    <div class="pitch" inert>
+      <h1>Strong security, built in from day one.</h1>
+      <p>Your customers trust you with their details. We protect that trust with secure logins, encrypted connections and careful updates, so you can get on with running your business.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Start your project</a>
+        <a class="btn line" href="#checkup">Check my current site</a>
+      </div>
+    </div>
+    <div class="pitch" inert>
+      <h1>Design that feels right from the first tap.</h1>
+      <p>Our UI/UX designers learn how your customers think, sketch every screen and refine the details, until finding, choosing and buying feels completely natural.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Start your project</a>
+        <a class="btn line" href="#checkup">Check my current site</a>
+      </div>
+    </div>
+    <div class="pitch" inert>
+      <h1>A CRM built around the way you work.</h1>
+      <p>We create and develop customizable CRMs for individuals, businesses, enterprises and warehouses, so you can manage your operations in one place and streamline the way your business runs.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Start your project</a>
+        <a class="btn line" href="#checkup">Check my current site</a>
+      </div>
+    </div>
+    </div>
+    <div class="steer" role="group" aria-label="Banner slides" hidden>
+      <button type="button" class="bar" aria-label="Slide 1: websites that win customers"></button>
+      <button type="button" class="bar" aria-label="Slide 2: mobile apps"></button>
+      <button type="button" class="bar" aria-label="Slide 3: cybersecurity"></button>
+      <button type="button" class="bar" aria-label="Slide 4: UI/UX design"></button>
+      <button type="button" class="bar" aria-label="Slide 5: customizable CRM"></button>
+      <button type="button" class="pause"></button>
+      <button type="button" class="back" aria-label="Previous slide"></button>
+      <button type="button" class="next" aria-label="Next slide"></button>
+    </div>
+  </div>
+</section>
+<!-- ========== END OF HERO SLIDING BANNER ========== -->
+
+<!-- ========== OUR SOLUTIONS SECTION: "Delivering excellence across 8 core capabilities" ========== -->
+<section class="offer" id="solutions">
+  <svg class="traces one" viewBox="0 0 380 440" aria-hidden="true"><g class="wire"><path d="M0 60H96l44 44h120"/><path d="M0 104H70l60 60h64"/><path d="M0 214H58l38-38h54"/><path d="M0 262H110l34 34h70"/><path d="M168 0v36l30 30h96"/><path d="M236 0v22l20 20h110"/><path d="M0 330H40l34 34v66"/></g><g class="pulse"><path pathLength="100" d="M0 60H96l44 44h120"/><path pathLength="100" d="M0 262H110l34 34h70"/><path pathLength="100" d="M168 0v36l30 30h96"/></g><circle class="t" cx="260" cy="104" r="5"/><circle class="g" cx="194" cy="164" r="5"/><circle class="t" cx="150" cy="176" r="5"/><circle class="g" cx="214" cy="296" r="5"/><circle class="g" cx="294" cy="66" r="5"/><circle class="t" cx="366" cy="42" r="5"/><circle class="t" cx="74" cy="430" r="5"/></svg>
+  <svg class="traces two" viewBox="0 0 380 440" aria-hidden="true"><g class="wire"><path d="M0 60H96l44 44h120"/><path d="M0 104H70l60 60h64"/><path d="M0 214H58l38-38h54"/><path d="M0 262H110l34 34h70"/><path d="M168 0v36l30 30h96"/><path d="M236 0v22l20 20h110"/><path d="M0 330H40l34 34v66"/></g><g class="pulse"><path pathLength="100" d="M0 60H96l44 44h120"/><path pathLength="100" d="M0 262H110l34 34h70"/><path pathLength="100" d="M168 0v36l30 30h96"/></g><circle class="t" cx="260" cy="104" r="5"/><circle class="g" cx="194" cy="164" r="5"/><circle class="t" cx="150" cy="176" r="5"/><circle class="g" cx="214" cy="296" r="5"/><circle class="g" cx="294" cy="66" r="5"/><circle class="t" cx="366" cy="42" r="5"/><circle class="t" cx="74" cy="430" r="5"/></svg>
+  <div class="wrap">
+    <h2 class="up">Delivering excellence across 8 core capabilities</h2>
+    <div class="cards">
+      <a class="card up" href="business-websites.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M6 6.5h.01M8.5 6.5h.01M7 13h5M7 16.5h3"/><rect x="14.5" y="12.5" width="3.5" height="4" rx=".6"/></svg>
+        <h3>Business websites</h3>
+        <p>A site designed around your business, with pages you can update yourself.</p>
+        <span class="go">See business websites</span>
+      </a>
+      <a class="card up" href="ui-ux-design.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.500a2.100 2.100 0 0 1 0 3L8.500 19z"/><path d="M14.500 6l3.500 3.500M13 20.500h7"/></svg>
+        <h3>UI/UX design</h3>
+        <p>Screens sketched, tested and refined until your customers find their way without thinking.</p>
+        <span class="go">See UI/UX design</span>
+      </a>
+      <a class="card up" href="online-shops.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12.5H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg>
+        <h3>Online shops</h3>
+        <p>Product pages, a simple checkout and secure payments, set up so orders are easy to manage.</p>
+        <span class="go">See online shops</span>
+      </a>
+      <a class="card up" href="mobile-apps.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3M11 18.5h2"/></svg>
+        <h3>Mobile apps</h3>
+        <p>Apps for iPhone and Android that connect to the systems you already use.</p>
+        <span class="go">See mobile apps</span>
+      </a>
+      <a class="card up" href="web-apps.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M9 20.5h6M12 16.5v4M7 13v-2M10.5 13V8.5M14 13v-3M17 13V7.5"/></svg>
+        <h3>Web apps</h3>
+        <p>Booking systems, customer portals and dashboards that take manual work off your team.</p>
+        <span class="go">See web apps</span>
+      </a>
+      <a class="card up" href="custom-crm.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><circle cx="8.500" cy="10" r="2"/><path d="M5.500 16c.3-2 1.500-3 3-3s2.700 1 3 3M14.500 9h3.500M14.500 12.500h3.500M14.500 16h2"/></svg>
+        <h3>Custom CRMs</h3>
+        <p>One place for your customers, orders and daily tasks, shaped around how you work.</p>
+        <span class="go">See custom CRMs</span>
+      </a>
+      <a class="card up" href="cybersecurity.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2.500"/></svg>
+        <h3>Cybersecurity</h3>
+        <p>Secure logins, encrypted connections and careful updates that protect your business and customers.</p>
+        <span class="go">See cybersecurity</span>
+      </a>
+      <a class="card up" href="support-and-care.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.4-7.5-10.4V5.6L12 3l7.5 2.6v5C19.5 16.600 12 21 12 21z"/><path d="M8.500 11.800l2.500 2.500 4.500-4.800"/></svg>
+        <h3>Support and care</h3>
+        <p>Updates, fixes, backups and improvements that keep your site working after launch.</p>
+        <span class="go">See support and care</span>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- ========== END OF OUR SOLUTIONS SECTION ========== -->
+
+<!-- ========== WHICH ONE ARE YOU SECTION ========== -->
+<section class="services" id="start">
+  <div class="wrap">
+    <h2 class="up">Which one are you?</h2>
+    <div class="paths">
+      <article class="path fresh up">
+        <h3>I need a new website</h3>
+        <p>Starting out, or getting by on social media? We plan, design and build the whole thing.</p>
+        <ul><li>Pages planned for your customers</li><li>A design made just for you</li><li>Works on phones and computers</li><li>Easy ways to call, book or buy</li></ul>
+        <a class="btn" href="#contact" data-type="New website">Plan my new site</a>
+      </article>
+      <article class="path redo up">
+        <h3>I need a redesign</h3>
+        <p>Your site looks its age or doesn’t bring in enquiries. We keep what works and rebuild the rest.</p>
+        <ul><li>A review of what works now</li><li>A fresh look that’s still you</li><li>Content tidied and moved over</li><li>Old links that keep working</li></ul>
+        <a class="btn" href="#contact" data-type="Redesign">Refresh my site</a>
+      </article>
+      <article class="path hand up">
+        <h3>Already live and just need a hand?</h3>
+        <p>We take on smaller jobs too, from a single fix to monthly care.</p>
+        <ul><li>Updates and new pages</li><li>Fixes when something breaks</li><li>Speed improvements</li><li>Regular upkeep</li></ul>
+        <a class="btn" href="#contact" data-type="Updates and care">Ask about updates</a>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ========== END OF WHICH ONE ARE YOU SECTION ========== -->
+
+<!-- ========== GO DIGITAL BANNER ========== -->
+<section class="digital" id="digital">
+  <div class="wrap">
+    <div class="up">
+      <h2>Your customers are already online. Is your business?</h2>
+      <p>Paper, phone calls and passing trade only take a business so far. Going digital lets people find you, book and pay at any hour, and gives you back the time you spend on admin.</p>
+      <div class="acts">
+        <a class="btn" href="#contact" data-type="New website">Take my business online</a>
+        <a class="btn line" href="#checkup">Check my current site</a>
+      </div>
+    </div>
+    <ul class="shift up" aria-label="What changes when a business goes digital">
+        <li>
+          <span class="paper">Appointment book</span>
+          <span class="link" aria-hidden="true"></span>
+          <span class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2.500"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4M9 15l2.200 2.200 4-4.400"/></svg><span><strong>Online booking</strong><small>New booking: Tuesday, 11:30</small></span></span>
+        </li>
+        <li>
+          <span class="paper">Cash and paper receipts</span>
+          <span class="link" aria-hidden="true"></span>
+          <span class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M7 15h3.500"/></svg><span><strong>Online payments</strong><small>Paid, and the receipt is sent</small></span></span>
+        </li>
+        <li>
+          <span class="paper">Word of mouth</span>
+          <span class="link" aria-hidden="true"></span>
+          <span class="live"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500l5 5"/></svg><span><strong>Found on Google</strong><small>A new customer just found you</small></span></span>
+        </li>
+    </ul>
+  </div>
+</section>
+<!-- ========== END OF GO DIGITAL BANNER ========== -->
+
+<section class="checkup" id="checkup">
+  <div class="wrap">
+    <div class="up">
+      <h2>Is it time to redesign your site?</h2>
+      <p>Open your website on your phone, then tick everything that’s true.</p>
+      <div class="result" aria-live="polite">
+        <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+        <h3 id="verdict">Nothing ticked yet</h3>
+        <p id="advice">Your result appears here as you go.</p>
+        <a class="btn" href="#contact" id="sendcheck" hidden>Send us these results</a>
+      </div>
+    </div>
+    <fieldset class="checks up" id="checks"><legend class="sr">What’s true of your website</legend></fieldset>
+  </div>
+</section>
+
+<!-- ========== OUR STYLE SECTION ========== -->
+<section class="work" id="work" aria-label="Our style">
+  <div class="wrap">
+    <div class="looks">
+      <article class="look minimal up">
+        <div class="tagline"><span aria-hidden="true">01</span><em>Less, but better</em></div>
+        <div class="art"><div class="kit"><img src="images/style-minimal.webp" width="564" height="307" alt="A laptop and phone showing a calm, white interior design website" loading="lazy">
+          <div class="lap" aria-hidden="true"><img src="images/screen-minimal-laptop.webp" alt="" loading="lazy"></div>
+          <div class="cell" aria-hidden="true"><img src="images/screen-minimal-phone.webp" alt="" loading="lazy"></div></div></div>
+        <div class="about"><h3>Minimal &amp; Clean</h3><p>Light, airy layouts with refined typography and generous white space.</p></div>
+        <div class="spec">
+          <div class="swatches" role="img" aria-label="Colours: White, silver, navy and teal"><i style="--c:#ffffff"></i><i style="--c:#d9dbe3"></i><i style="--c:#0b2341"></i><i style="--c:#1f9ea3"></i></div>
+          <div class="face"><b aria-hidden="true">Aa</b><span>Inter</span><small>Light / Regular / Medium</small></div>
+        </div>
+      </article>
+      <article class="look bold up">
+        <div class="tagline"><span aria-hidden="true">02</span><em>Make an impact</em></div>
+        <div class="art"><div class="kit"><img src="images/style-bold.webp" width="564" height="307" alt="A laptop and phone showing a colourful sports shoe website" loading="lazy">
+          <div class="lap" aria-hidden="true"><img src="images/screen-bold-laptop.webp" alt="" loading="lazy"></div>
+          <div class="cell" aria-hidden="true"><img src="images/screen-bold-phone.webp" alt="" loading="lazy"></div></div></div>
+        <div class="about"><h3>Bold &amp; Modern</h3><p>Vibrant colors, strong visuals and dynamic layouts that demand attention.</p></div>
+        <div class="spec">
+          <div class="swatches" role="img" aria-label="Colours: Midnight, teal, violet and lime"><i style="--c:#050e3a"></i><i style="--c:#23918f"></i><i style="--c:#a32cf0"></i><i style="--c:#7dfb62"></i></div>
+          <div class="face"><b aria-hidden="true">Aa</b><span>Archivo</span><small>Bold / ExtraBold</small></div>
+        </div>
+      </article>
+      <article class="look elegant up">
+        <div class="tagline"><span aria-hidden="true">03</span><em>Timeless luxury</em></div>
+        <div class="art"><div class="kit"><img src="images/style-elegant.webp" width="564" height="307" alt="A laptop and phone showing a black and gold watch website" loading="lazy">
+          <div class="lap" aria-hidden="true"><img src="images/screen-elegant-laptop.webp" alt="" loading="lazy"></div>
+          <div class="cell" aria-hidden="true"><img src="images/screen-elegant-phone.webp" alt="" loading="lazy"></div></div></div>
+        <div class="about"><h3>Elegant &amp; Premium</h3><p>Sophisticated design, rich details and a refined feel that builds trust.</p></div>
+        <div class="spec">
+          <div class="swatches" role="img" aria-label="Colours: Black, royal blue, gold and champagne"><i style="--c:#0c0c0e"></i><i style="--c:#06184d"></i><i style="--c:#cfa446"></i><i style="--c:#ecd7a4"></i></div>
+          <div class="face"><b aria-hidden="true">Aa</b><span>Playfair Display</span><small>Regular / Medium</small></div>
+        </div>
+      </article>
+    </div>
+    <ul class="values up">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500c.6 5 2.500 7 7.500 7.500-5 .6-7 2.500-7.500 7.500-.6-5-2.500-7-7.500-7.500 5-.6 7-2.500 7.500-7.500zM19 3v4M17 5h4M19.500 17.500v3M18 19h3"/></svg>User-Centered</li>
+      <li class="gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 9.500A9 9 0 1 1 14.500 3.400M16.500 10.800A5 5 0 1 1 13.200 7.200M12 12l7.500-7.500M17 4.500V7h2.500"/><circle cx="12" cy="12" r="1"/></svg>Performance Driven</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 7l-5 5 5 5M16.500 7l5 5-5 5M14 4.500l-4 15"/></svg>Pixel Perfect</li>
+    </ul>
+  </div>
+</section>
+<!-- ========== END OF OUR STYLE SECTION ========== -->
+
+<!-- ========== PACKAGES SECTION: starter packages for startups, entrepreneurs and new business ideas ========== -->
+<section class="packages" id="packages">
+  <div class="wrap">
+    <div class="packs-head up">
+      <h2>Starter packages for new businesses</h2>
+      <p>Pick the one closest to where you are now. Every package works on phones and computers, and you get a written quote before any work starts.</p>
+    </div>
+    <div class="packs">
+      <div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <article class="pack up">
+        <svg viewBox="0 0 96 88" aria-hidden="true"><g class="fly"><path d="M48 12c10 8 14 20 12 36l-6 8H42l-6-8c-2-16 2-28 12-36z"/><circle cx="48" cy="33" r="5.500"/><path d="M36 42l-9 9 2 11 10-6M60 42l9 9-2 11-10-6"/></g><path class="hot" d="M43 64v9M48 64v18M53 64v9"/></svg>
+        <h3>Startups</h3>
+        <p>New companies that need to look established and win their first customers.</p>
+        <ul><li>Website of up to 5 pages</li><li>A design built around your brand</li><li>Enquiry or sign-up form</li><li>Visitor statistics set up</li><li>Ready to grow into a shop or app</li></ul>
+        <a class="btn" href="#contact" data-type="New website" data-pack="Startup">Choose Startup</a>
+      </article>
+      <article class="pack up">
+        <svg viewBox="0 0 96 88" aria-hidden="true"><circle cx="48" cy="25" r="11"/><path d="M26 62V56a14 14 0 0 1 14-14h16a14 14 0 0 1 14 14v6"/><g class="fly"><path d="M28 54h40v22H28z" fill="#0b2450"/><path d="M20 82h56"/></g><path class="hot" d="M41 65l5 5 9-10"/></svg>
+        <h3>Entrepreneurs</h3>
+        <p>People who are the business: consultants, makers, coaches and trades.</p>
+        <ul><li>Website of up to 3 pages</li><li>Your story, services and photos</li><li>Buttons to call, book or message</li><li>Links to your social pages</li><li>Set up so Google can find you</li></ul>
+        <a class="btn" href="#contact" data-type="New website" data-pack="Entrepreneur">Choose Entrepreneur</a>
+      </article>
+      <article class="pack up">
+        <svg viewBox="0 0 96 88" aria-hidden="true"><g class="fly"><path d="M38 62c0-8-10-12-10-26a20 20 0 0 1 40 0c0 14-10 18-10 26z"/><path d="M39 69h18M42 76h12"/></g><path class="hot" d="M48 4v5M18 16l4 4M78 16l-4 4M12 40h6M78 40h6M41 40l7 7 7-7M48 47v15"/></svg>
+        <h3>New business ideas</h3>
+        <p>Ideas you want to put in front of people before you spend big.</p>
+        <ul><li>One-page website</li><li>Help putting the idea into words</li><li>A sign-up list for early interest</li><li>Looks good when shared online</li><li>Room to add more pages later</li></ul>
+        <a class="btn" href="#contact" data-type="New website" data-pack="Idea">Choose Idea</a>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ========== END OF PACKAGES SECTION ========== -->
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="up"><h2>Good questions to ask first</h2><p>Something else on your mind? <a href="#contact">Send it over</a>.</p>
+      <div class="talk">
+        <img src="images/questions.webp" width="1100" height="733" alt="Two people talking over a project at a bright table" loading="lazy">
+        <span class="bubble ask" aria-hidden="true">Where do I even start?</span>
+        <span class="bubble reply" aria-hidden="true">Right here. Tell us your idea.</span>
+      </div>
+    </div>
+    <div class="qs up">
+      <details open><summary>How much does a website cost?</summary><p>It depends on the number of pages, what the site has to do (bookings and online shops take more work than information pages) and how much content is ready. Tell us what you need and we’ll send a written quote before any work starts.</p></details>
+      <details><summary>How long does it take?</summary><p>A few pages is much quicker than a shop with hundreds of products. The quote includes a schedule. The thing that most often slows a project down is waiting for text and photos, so we’ll tell you early what we need.</p></details>
+      <details><summary>Will a redesign hurt my place in Google?</summary><p>Rankings can shift after any big change, and nobody can promise a position. We lower the risk by keeping the content that already does well, redirecting old page addresses to the new ones and checking for broken links at launch.</p></details>
+      <details><summary>Do I need to have the words and pictures ready?</summary><p>No. Bring what you have and we’ll help you work out what’s missing and how to get it.</p></details>
+      <details><summary>Can I update the site myself?</summary><p>Yes, if you’d like to. Tell us at the start what you expect to change often, such as prices, news or photos, and we’ll build it so you can.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GET A QUOTE SECTION: the brief on the left fills itself in from the form ========== -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="pitch-in up">
+      <h2>Tell us what you’re planning</h2>
+      <p>A few lines is enough to start. We’ll reply with questions or a quote, and there’s no obligation.</p>
+      <div class="direct" id="direct"></div>
+    </div>
+    <div class="qbrief up" id="brief" aria-hidden="true">
+      <div class="sheet">
+        <div class="brief-top"><span class="brief-icon"></span><div><small>Project brief</small><strong data-b="type"></strong></div></div>
+        <dl>
+          <div><dt>From</dt><dd data-b="name"></dd></div>
+          <div><dt>Business</dt><dd data-b="business"></dd></div>
+          <div><dt>Reply to</dt><dd data-b="email"></dd></div>
+          <div><dt>Mobile</dt><dd data-b="phone"></dd></div>
+        </dl>
+        <p data-b="message"></p>
+        <div class="stamp">Ready<br>to send</div>
+      </div>
+    </div>
+    <form id="form" class="up" method="post" novalidate>
+      <fieldset class="types"><legend>What do you need?</legend>
+        <label><input type="radio" name="type" value="New website" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M3 9h18M12 12v5M9.500 14.500h5"/></svg>New website</span></label>
+        <label><input type="radio" name="type" value="Redesign"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500M4 13a8 8 0 0 0 14.500 3.500M5 3.500v4.500h4.500M19 20.500V16h-4.500"/></svg>Redesign</span></label>
+        <label><input type="radio" name="type" value="Online shop"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12.500H4zM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg>Online shop</span></label>
+        <label><input type="radio" name="type" value="Web or mobile app"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M10.500 5h3M11 18.500h2"/></svg>Web or mobile app</span></label>
+        <label><input type="radio" name="type" value="Custom CRM"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><circle cx="8.500" cy="10" r="2"/><path d="M5.500 16c.3-2 1.500-3 3-3s2.700 1 3 3M14.500 9h3.500M14.500 12.500h3.500M14.500 16h2"/></svg>Custom CRM</span></label>
+        <label><input type="radio" name="type" value="UI/UX design"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.500a2.100 2.100 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500"/></svg>UI/UX design</span></label>
+        <label><input type="radio" name="type" value="Cybersecurity"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2.500"/></svg>Cybersecurity</span></label>
+        <label><input type="radio" name="type" value="Updates and care"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.500-4.400-7.500-10.400V5.600L12 3l7.500 2.600v5C19.500 16.600 12 21 12 21zM8.500 11.800l2.500 2.500 4.500-4.800"/></svg>Updates and care</span></label>
+        <label><input type="radio" name="type" value="Not sure yet"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.300 9.500a2.700 2.700 0 1 1 4 2.400c-.9.500-1.300 1-1.300 2M12 17h.01"/></svg>Not sure yet</span></label>
+      </fieldset>
+      <div class="two">
+        <div class="f"><label for="name">Your name</label><input id="name" maxlength="100" name="name" autocomplete="name" required><small class="err" id="name-e"></small></div>
+        <div class="f"><label for="business">Business name (optional)</label><input id="business" maxlength="150" name="business" autocomplete="organization"></div>
+      </div>
+      <div class="two">
+        <div class="f"><label for="email">Email</label><input id="email" maxlength="200" name="email" type="email" autocomplete="email" required><small class="err" id="email-e"></small></div>
+        <div class="f"><label for="phone">Mobile number</label><input id="phone" maxlength="40" name="phone" type="tel" autocomplete="tel" required><small class="err" id="phone-e"></small></div>
+      </div>
+      <div class="f"><label for="message">About the project</label><textarea id="message" maxlength="5000" name="message" rows="5" required></textarea><small class="err" id="message-e"></small></div>
+      <div class="trap" aria-hidden="true"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="send">Send my enquiry</button>
+      <p class="fine" id="copy-note">We’ll email you a copy of your enquiry.</p>
+      <p class="status" id="status" role="status"></p>
+      <p class="fine">We use these details only to reply to your enquiry. See our <a href="privacy.html">privacy page</a>.</p>
+    </form>
+    <ol class="qsteps up">
+      <li><strong>We read it</strong>and come back with any questions.</li>
+      <li><strong>You get a written quote</strong>that lists everything included.</li>
+      <li><strong>You decide</strong>and nothing starts until you say yes.</li>
+    </ol>
+  </div>
+</section>
+<!-- ========== END OF GET A QUOTE SECTION ========== -->
+</main>
+
+<!-- ========== FOOTER: logo and emails, menu, rotating globe (js/footer.js) ========== -->
+<footer>
+  <div class="wrap">
+    <div class="home">
+      <a class="logo" href="#top"><img src="images/logo-light.webp" width="1009" height="200" alt="Digital Techware" loading="lazy"></a>
+      <p>Websites, apps and security for businesses ready to grow.</p>
+      <dl class="mails" hidden></dl>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Menu</h2>
+      <ul>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#checkup">Site checkup</a></li>
+        <li><a href="#work">Our style</a>
+          <ul><li><a href="about.html">Our story</a></li><li><a href="statement.html">Our bold statement</a></li></ul>
+        </li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <canvas class="world" width="400" height="400" role="img" aria-label="A slowly rotating globe"></canvas>
+    <p class="legal">© <span id="year">2027</span> Digital Techware <a href="copyright.html">Copyright</a> <a href="privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="#contact">Get a quote</a></div>
+
+<script src="js/config.js?v=1226190719"></script>
+<script src="js/menu.js?v=1226190719"></script>
+<script src="js/main.js?v=1226190719"></script>
+<script src="js/globe-data.js?v=1226190719"></script>
+<script src="js/banner.js?v=1226190719"></script>
+<script src="js/slides.js?v=1226190719"></script>
+<script src="js/footer.js?v=1226190719"></script>
+<script src="js/chat.js?v=1226190719"></script>
+</body>
+</html>

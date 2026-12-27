@@ -1,0 +1,108 @@
+/* Every page: header, menu, drop-down, scroll reveals */
+{
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  $('#year').textContent = Math.max(2027, new Date().getFullYear());  // 2027, then moves on by itself each year
+
+  /* Header and mobile menu */
+  const top = $('.top'), nav = $('#nav'), burger = $('#burger'), dock = $('#dock');
+  const menu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); }
+  });
+  document.addEventListener('click', e => { if (!top.contains(e.target)) menu(false); });
+
+  /* Light on the rim of the glass bar, near the cursor */
+  top.addEventListener('pointermove', e => { top.style.setProperty('--lx', e.clientX - Math.max(8, innerWidth * .02) + 'px'); top.style.setProperty('--ly', e.clientY - 7 + 'px'); });
+  top.addEventListener('pointerleave', () => top.style.removeProperty('--lx'));
+
+  /* Menu highlight that glides between links */
+  const glider = document.createElement('span');
+  glider.className = 'glider';
+  nav.prepend(glider);
+  const glide = a => {
+    const box = nav.getBoundingClientRect(), at = a.getBoundingClientRect();
+    glider.style.setProperty('--x', at.left - box.left - nav.clientLeft + 'px');
+    glider.style.setProperty('--y', at.top - box.top - nav.clientTop + 'px');
+    glider.style.setProperty('--w', a.offsetWidth + 'px');
+    glider.style.setProperty('--h', a.offsetHeight + 'px');
+    glider.offsetWidth; // place it before fading in, so it doesn't fly in from the edge
+    nav.classList.add('gliding');
+  };
+  const unglide = () => {
+    const kept = $('a:not(.btn):focus-visible', nav);
+    if (kept) glide(kept); else nav.classList.remove('gliding');
+  };
+  $$('a:not(.btn)', nav).filter(a => !a.closest('.sub')).forEach(a => {
+    a.addEventListener('pointerenter', () => glide(a));
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) glide(a); });
+    a.addEventListener('blur', () => { if (!nav.matches(':hover')) nav.classList.remove('gliding'); });
+  });
+  nav.addEventListener('pointerleave', unglide);
+  $('.btn', nav).addEventListener('pointerenter', unglide);
+
+  /* Drop-down under "Our style": opens on hover or keyboard focus in the CSS. Here: Escape closes it,
+     and on a wide touch screen the first tap opens it and the second follows the link */
+  $$('.has-sub', nav).forEach(box => {
+    const link = $('a', box);
+    let touch = false;
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') { box.classList.add('shut'); link.focus(); } });
+    box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) box.classList.remove('shut'); });
+    box.addEventListener('pointerenter', () => { box.classList.remove('shut'); glide(link); });
+    box.addEventListener('pointerleave', () => box.classList.remove('shut'));
+    link.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; });
+    link.addEventListener('click', e => {
+      if (touch && innerWidth > 960 && !box.classList.contains('open')) { e.preventDefault(); e.stopPropagation(); box.classList.add('open'); }
+      else box.classList.remove('open');
+    });
+    document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) box.classList.remove('open'); });
+    $$('.sub a', box).forEach(a => a.addEventListener('click', () => { box.classList.remove('open'); a.blur(); }));
+  });
+
+  /* Sticky header colour, and the phone "Get a quote" bar between hero and form */
+  // The glass is dark over the banner, over a whole [data-dark] page and over the dark sections, so the menu stays readable
+  const contact = $('#contact, footer'), darkEnd = $('.hero, [data-dark]'), darkParts = $$('.digital, .checkup, .looks, .packages, .contact, .sv-show, .sv-cta, footer');
+  const onScroll = () => {
+    top.classList.toggle('stuck', scrollY > 20);
+    const overDark = darkParts.some(el => { const box = el.getBoundingClientRect(); return box.top < 40 && box.bottom > 40; });
+    top.classList.toggle('light', (darkEnd.getBoundingClientRect().bottom < 80 || darkEnd.classList.contains('pale')) && !overDark);   // .pale: the white banner slide
+    dock.classList.toggle('show', scrollY > innerHeight * .8 && contact.getBoundingClientRect().top > innerHeight * .8);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Reveal on scroll: only hides what is still below the screen */
+  if (!calm && 'IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(list => list.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.remove('wait'); seen.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    $$('.up').forEach(el => {
+      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); seen.observe(el); }
+    });
+  }
+}
+
+/* "Scroll up" button: appears at the bottom left only while the visitor scrolls down */
+{
+  const up = document.createElement('button');
+  up.type = 'button'; up.className = 'to-top'; up.setAttribute('aria-label', 'Scroll up to the top');
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg><span>Scroll up</span>';
+  up.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    document.querySelector('.top a')?.focus({ preventScroll: true });   // keyboard users continue from the top too
+  });
+  document.body.append(up);
+// Shows while scrolling down, goes when scrolling back up or after a short rest. It stays at the very bottom of the page.
+  let last = scrollY, rest;
+  const hide = () => { if (!up.matches(':hover, :focus-visible')) up.classList.remove('show'); else rest = setTimeout(hide, 1500); };
+  addEventListener('scroll', () => {
+    const y = scrollY, down = y > last + 2, back = y < last - 2, end = innerHeight + y > document.documentElement.scrollHeight - 40;
+    if (Math.abs(y - last) > 2) last = y;
+    if (y < 200 || back) { clearTimeout(rest); up.classList.remove('show'); }
+    else if (down) { clearTimeout(rest); up.classList.add('show'); if (!end) rest = setTimeout(hide, 2500); }
+  }, { passive: true });
+}
