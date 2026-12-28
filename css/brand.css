@@ -32,7 +32,7 @@ body { background: #fff6ee; }
 .digital .link { background: repeating-linear-gradient(90deg, #cb491a99 0 5px, transparent 5px 10px); }
 .digital .paper { background-color: #fff; box-shadow: 0 14px 24px -14px #5f1d6680; }
 .digital :focus-visible { outline-color: #5f1d66; }
-.contact { background: radial-gradient(760px 560px at 0 100%, #cb491a66, transparent), linear-gradient(118deg, #5f1d66, #5f1d66 70%); }
+.contact { background: radial-gradient(760px 46% at 0 50%, #cb491a66, transparent), linear-gradient(118deg, #5f1d66, #5f1d66 70%); }
 .statement { background: radial-gradient(760px 560px at 100% 100%, #cb491a80, transparent), linear-gradient(118deg, #5f1d66, #5f1d66 70%); }
 body .sv-cta { background: radial-gradient(60% 120% at 0 100%, #cb491a80, transparent), #5f1d66; }
 body .sv-hero .btn:not(.line), body .sv-cta .btn:not(.line) { background: #cb491a; border-color: #cb491a; color: #fff; }
