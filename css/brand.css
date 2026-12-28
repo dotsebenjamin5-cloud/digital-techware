@@ -93,3 +93,10 @@ body .sv-hero .btn:not(.line):hover, body .sv-cta .btn:not(.line):hover { backgr
   .sets .dusk { position: sticky; top: 0; display: grid; align-items: center; height: 100vh; padding-block: 90px 130px; }
 }
 @media (max-width: 960px) { .sun { left: auto; right: -20px; } }
+
+/* PACKAGES: a soft glow where each model will stand, until js/packages.js has it ready */
+.lively .isle canvas { opacity: 0; transition: opacity .8s; } .drawn .isle canvas { opacity: 1; }
+.lively .isle-view::before { content: ''; position: absolute; left: 22%; right: 22%; bottom: 20%; height: 15%; border-radius: 50%; background: #ffffff24; transition: opacity .5s; }
+.drawn .isle-view::before { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .lively:not(.drawn) .isle-view::before { animation: waiting 1.6s ease-in-out infinite alternate; } }
+@keyframes waiting { from { opacity: .35; } to { opacity: 1; } }

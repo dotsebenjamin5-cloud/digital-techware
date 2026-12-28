@@ -4,9 +4,54 @@
 (() => {
   const section = document.querySelector('#packages'); if (!section) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.WebGL2RenderingContext) return;   // without 3D the cards simply stay open
+
+  const worlds = [...section.querySelectorAll('.isle')].map((el, n) => {
+    const canvas = el.querySelector('canvas');
+    return { el, n, canvas, ctx: canvas.getContext('2d'), more: el.querySelector('.more'), open: false, go: 0, mx: 0, my: 0, tx: 0, ty: 0, on: false };
+  });
+
+  /* Moves only while the section is on screen */
+  let last = 0, running = false;
+  const frame = now => {
+    const t = now / 1000, dt = Math.min(.05, t - last); last = t; let any = false;
+    for (const w of worlds) if (w.on) { any = true; render(w, t, dt); }
+    running = any && !calm; if (running) requestAnimationFrame(frame);
+  };
+  const wake = () => { if (ready && !running) { running = true; requestAnimationFrame(frame); } };
+  const seen = new IntersectionObserver(es => { es.forEach(e => { worlds.find(w => w.canvas === e.target).on = e.isIntersecting; }); wake(); }, { rootMargin: '60px' });
+
+  const show = (w, open) => { if (w.open === open) return; w.open = open; w.el.classList.toggle('open', open); w.more.setAttribute('aria-expanded', open); if (open) worlds.forEach(o => { if (o !== w) show(o, false); }); wake(); };
+  let press = '';
+  addEventListener('pointerdown', e => { press = e.pointerType; if (press !== 'mouse' && !e.target.closest('.isle')) worlds.forEach(w => show(w, false)); }, { passive: true });
+  worlds.forEach(w => {
+    seen.observe(w.canvas);
+    w.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(w, true); });
+    w.el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { show(w, false); w.tx = w.ty = 0; } });
+    w.el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = w.el.getBoundingClientRect(); w.tx = (e.clientX - b.left) / b.width * 2 - 1; w.ty = (e.clientY - b.top) / b.height * 2 - 1; });
+    w.el.addEventListener('click', e => { if (!e.target.closest('a') && (press !== 'mouse' || e.detail === 0)) show(w, !w.open); });
+    w.el.addEventListener('keydown', e => { if (e.key === 'Escape') show(w, false); });
+  });
+  addEventListener('resize', wake);
+  section.classList.add('lively');
+
+  /* The models take real work to prepare, so the page opens first. A few seconds later the graphics card gets them
+     ready in the background. Browsers that cannot do that wait until the visitor is near this section.
+     The cards already open and close before the models are ready. */
+  let ready = false, begun = false, render;
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); start(); } }, { rootMargin: '1400px 0px' });
+  near.observe(section);
+  const soon = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => start(true)), 2500);
+  if (document.readyState === 'complete') soon(); else addEventListener('load', soon);
+
+  async function start(early) {
+  if (begun) return;
   const board = document.createElement('canvas');
   const gl = board.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true });
-  if (!gl) return;   // without 3D the cards simply stay open
+  if (!gl) { section.classList.remove('lively'); return; }
+  const later = gl.getExtension('KHR_parallel_shader_compile');
+  if (early && !later) return;
+  begun = true;
 
   /* ---------- 1. Light and materials ---------- */
   const NOISE = `
@@ -65,10 +110,14 @@
       else if (kind == 1) { float a = pow(max(0., 1. - d), 2.2) * A; o = vec4(vec3(1.,.62,.28) * a, a * .45); }
       else if (kind == 2) { float y = (1. - u.y) * .5, w = mix(.42, .1, y) * (1. + .12 * sin(y * 38. + seed * 9.)), n = noise(vec3(u.x * 5., y * 7. - seed * 7., seed)); float x = abs(u.x) / w; float a = smoothstep(1.25, .1, x + n * .35 * y) * smoothstep(1., .55, y + n * .3); vec3 c = mix(vec3(1.,.36,.08), vec3(1.,.93,.75), smoothstep(.95, .1, x + y * .75)); a *= A; o = vec4(c * a, a * .8); }
       else { float a = A * pow(max(0., 1. - d), 1.5); o = vec4(vec3(.06,.01,.07) * a, a); } }`;
-  const build = (v, f) => { const g = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(g, s); } gl.linkProgram(g); const u = {}; for (let i = 0; i < gl.getProgramParameter(g, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(g, i).name; u[n] = gl.getUniformLocation(g, n); } return { g, u }; };
-  const solid = build(VS, FS), puff = build(VQ, FQ), dark = build(`#version 300 es
+  const build = (v, f) => { const g = gl.createProgram(); for (const [t, src] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(g, s); } gl.linkProgram(g); return g; };
+  const finish = g => { if (!gl.getProgramParameter(g, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(g)); const u = {}; for (let i = 0; i < gl.getProgramParameter(g, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(g, i).name; u[n] = gl.getUniformLocation(g, n); } return { g, u }; };
+  const parts = [build(VS, FS), build(VQ, FQ), build(`#version 300 es
     layout(location=0) in vec3 p; uniform mat4 M, VP; void main(){ gl_Position = VP * M * vec4(p, 1.); }`, `#version 300 es
-    precision mediump float; void main(){}`);
+    precision mediump float; void main(){}`)];
+  // Where the browser allows it, the graphics card prepares these in the background while the page stays responsive
+  if (later) while (!parts.every(g => gl.getProgramParameter(g, later.COMPLETION_STATUS_KHR) || gl.isContextLost())) await new Promise(r => setTimeout(r, 40));
+  const [solid, puff, dark] = parts.map(finish);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   const SIZE = 1024, depth = gl.createTexture(), shade = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, depth); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SIZE, SIZE);
   for (const [k, v] of [[gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
@@ -197,11 +246,6 @@
   /* ---------- 4. The scenes ---------- */
   const base = lathe([[0, -.24], [1.18, -.24], [1.26, -.225], [1.33, -.17], [1.35, -.1], [1.35, -.02], [1.335, 0], [0, 0.0001]], 72), ringPaint = lathe([[.86, .002], [.9, .0021]].reverse(), 60);
   const smooth = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-  const worlds = [...section.querySelectorAll('.isle')].map((el, n) => {
-    const canvas = el.querySelector('canvas');
-    return { el, n, canvas, ctx: canvas.getContext('2d'), more: el.querySelector('.more'), open: false, go: 0, mx: 0, my: 0, tx: 0, ty: 0, on: false };
-  });
-
   const SUN = unit([-.55, .95, .7]);
   const sunView = (() => { const e = SUN.map((v, i) => v * 8 + [0, 1, 0][i]), o = lens(e, [0, 1, 0], 1, 1), z = 1 / 2.5, n = 3, f = 13; const P = new Float32Array([z, 0, 0, 0, 0, z, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]); const c = 1 / Math.tan(.5), k = 60, m = .5, Q = new Float32Array([1 / c, 0, 0, 0, 0, 1 / c, 0, 0, 0, 0, 0, (m - k) / (2 * k * m), 0, 0, -1, (k + m) / (2 * k * m)]); return mul(P, mul(Q, o)); })();
 
@@ -240,7 +284,7 @@
     for (const s of puffs) { gl.uniform3fv(q.P, s.P); if (s.kind === 2) gl.uniform3f(q.Y, 0, 1, 0); else gl.uniform3f(q.Y, 0, z[2], -z[1]); gl.uniform2fv(q.S, s.S); gl.uniform1f(q.A, s.A); gl.uniform1f(q.seed, s.seed); gl.uniform1f(q.warm, s.warm); gl.uniform1i(q.kind, s.kind); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     gl.depthMask(true);
   };
-  const render = (w, t, dt) => {
+  render = (w, t, dt) => {
     const dpr = Math.min(devicePixelRatio || 1, 1.75), x = Math.round(w.canvas.clientWidth * dpr), y = Math.round(w.canvas.clientHeight * dpr); if (!x || !y) return;
     if (w.canvas.width !== x || w.canvas.height !== y) { w.canvas.width = x; w.canvas.height = y; }
     if (board.width < x || board.height < y) { board.width = Math.max(board.width, x); board.height = Math.max(board.height, y); }
@@ -250,28 +294,7 @@
     w.ctx.clearRect(0, 0, x, y); w.ctx.drawImage(board, 0, board.height - y, x, y, 0, 0, x, y);
   };
 
-  /* Moves only while the section is on screen */
-  let last = 0, running = false;
-  const frame = now => {
-    const t = now / 1000, dt = Math.min(.05, t - last); last = t; let any = false;
-    for (const w of worlds) if (w.on) { any = true; render(w, t, dt); }
-    running = any && !calm; if (running) requestAnimationFrame(frame);
-  };
-  const wake = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
-  const seen = new IntersectionObserver(es => { es.forEach(e => { worlds.find(w => w.canvas === e.target).on = e.isIntersecting; }); wake(); }, { rootMargin: '60px' });
-
-  const show = (w, open) => { if (w.open === open) return; w.open = open; w.el.classList.toggle('open', open); w.more.setAttribute('aria-expanded', open); if (open) worlds.forEach(o => { if (o !== w) show(o, false); }); wake(); };
-  let press = '';
-  addEventListener('pointerdown', e => { press = e.pointerType; if (press !== 'mouse' && !e.target.closest('.isle')) worlds.forEach(w => show(w, false)); }, { passive: true });
-  worlds.forEach(w => {
-    seen.observe(w.canvas);
-    w.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(w, true); });
-    w.el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { show(w, false); w.tx = w.ty = 0; } });
-    w.el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const b = w.el.getBoundingClientRect(); w.tx = (e.clientX - b.left) / b.width * 2 - 1; w.ty = (e.clientY - b.top) / b.height * 2 - 1; });
-    w.el.addEventListener('click', e => { if (!e.target.closest('a') && (press !== 'mouse' || e.detail === 0)) show(w, !w.open); });
-    w.el.addEventListener('keydown', e => { if (e.key === 'Escape') show(w, false); });
-  });
   board.addEventListener('webglcontextlost', () => section.classList.remove('lively'));
-  addEventListener('resize', wake);
-  section.classList.add('lively');
+  ready = true; wake(); section.classList.add('drawn');
+  }
 })();
