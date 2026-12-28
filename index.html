@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1227172933">
-<link rel="stylesheet" href="css/brand.css?v=1227172933">
+<link rel="stylesheet" href="css/styles.css?v=1227174141">
+<link rel="stylesheet" href="css/brand.css?v=1227174141">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Techware","description":"Website design, redesign and ongoing website care for businesses."}
@@ -296,40 +296,20 @@
 <!-- ========== OUR STYLE SECTION ========== -->
 <section class="work" id="work" aria-label="Our style">
   <div class="wrap">
-    <div class="looks">
-      <article class="look minimal up">
-        <div class="tagline"><span aria-hidden="true">01</span><em>Less, but better</em></div>
-        <div class="art"><div class="kit"><img src="images/style-minimal.webp?c=4" width="564" height="307" alt="A laptop and phone showing a calm, white interior design website" loading="lazy">
-          <div class="lap" aria-hidden="true"><img src="images/screen-minimal-laptop.webp?c=4" alt="" loading="lazy"></div>
-          <div class="cell" aria-hidden="true"><img src="images/screen-minimal-phone.webp?c=4" alt="" loading="lazy"></div></div></div>
-        <div class="about"><h3>Minimal &amp; Clean</h3><p>Light, airy layouts with refined typography and generous white space.</p></div>
-        <div class="spec">
-          <div class="swatches" role="img" aria-label="Colours: Cream, plum and orange"><i style="--c:#fff6ee"></i><i style="--c:#2c0d2e"></i><i style="--c:#cb491a"></i></div>
-          <div class="face"><b aria-hidden="true">Aa</b><span>Inter</span><small>Light / Regular / Medium</small></div>
-        </div>
-      </article>
-      <article class="look bold up">
-        <div class="tagline"><span aria-hidden="true">02</span><em>Make an impact</em></div>
-        <div class="art"><div class="kit"><img src="images/style-bold.webp?c=4" width="564" height="307" alt="A laptop and phone showing a colourful sports shoe website" loading="lazy">
-          <div class="lap" aria-hidden="true"><img src="images/screen-bold-laptop.webp?c=4" alt="" loading="lazy"></div>
-          <div class="cell" aria-hidden="true"><img src="images/screen-bold-phone.webp?c=4" alt="" loading="lazy"></div></div></div>
-        <div class="about"><h3>Bold &amp; Modern</h3><p>Strong colors, big visuals and dynamic layouts that demand attention.</p></div>
-        <div class="spec">
-          <div class="swatches" role="img" aria-label="Colours: Orange, plum and cream"><i style="--c:#cb491a"></i><i style="--c:#2c0d2e"></i><i style="--c:#fff6ee"></i></div>
-          <div class="face"><b aria-hidden="true">Aa</b><span>Archivo</span><small>Bold / ExtraBold</small></div>
-        </div>
-      </article>
-      <article class="look elegant up">
-        <div class="tagline"><span aria-hidden="true">03</span><em>Timeless luxury</em></div>
-        <div class="art"><div class="kit"><img src="images/style-elegant.webp?c=4" width="564" height="307" alt="A laptop and phone showing a black and copper watch website" loading="lazy">
-          <div class="lap" aria-hidden="true"><img src="images/screen-elegant-laptop.webp?c=4" alt="" loading="lazy"></div>
-          <div class="cell" aria-hidden="true"><img src="images/screen-elegant-phone.webp?c=4" alt="" loading="lazy"></div></div></div>
-        <div class="about"><h3>Elegant &amp; Premium</h3><p>Sophisticated design, rich details and a refined feel that builds trust.</p></div>
-        <div class="spec">
-          <div class="swatches" role="img" aria-label="Colours: Plum, orange and cream"><i style="--c:#2c0d2e"></i><i style="--c:#cb491a"></i><i style="--c:#fff6ee"></i></div>
-          <div class="face"><b aria-hidden="true">Aa</b><span>Playfair Display</span><small>Regular / Medium</small></div>
-        </div>
-      </article>
+    <!-- Centre stage: one style in front, two waiting at the sides (see "Our Style" in js/main.js) -->
+    <div class="trio up">
+      <button type="button" class="shot mid" aria-label="Show Minimal &amp; Clean"><img src="images/screen-minimal-laptop.webp?c=4" width="620" height="1434" alt="" loading="lazy"></button>
+      <button type="button" class="shot right" aria-label="Show Bold &amp; Modern"><img src="images/screen-bold-laptop.webp?c=4" width="620" height="1482" alt="" loading="lazy"></button>
+      <button type="button" class="shot left" aria-label="Show Elegant &amp; Premium"><img src="images/screen-elegant-laptop.webp?c=4" width="620" height="1224" alt="" loading="lazy"></button>
+    </div>
+    <div class="captions" aria-live="polite">
+      <div class="on"><h3>Minimal &amp; Clean</h3><p>Light, airy layouts with refined typography and generous white space.</p></div>
+      <div><h3>Bold &amp; Modern</h3><p>Strong colors, big visuals and dynamic layouts that demand attention.</p></div>
+      <div><h3>Elegant &amp; Premium</h3><p>Sophisticated design, rich details and a refined feel that builds trust.</p></div>
+    </div>
+    <div class="turn">
+      <button type="button" aria-label="Previous style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" aria-label="Next style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <ul class="values up">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500c.6 5 2.500 7 7.500 7.500-5 .6-7 2.500-7.500 7.500-.6-5-2.500-7-7.500-7.500 5-.6 7-2.500 7.500-7.500zM19 3v4M17 5h4M19.500 17.500v3M18 19h3"/></svg>User-Centered</li>
@@ -480,14 +460,14 @@
 
 <div class="dock" id="dock"><a class="btn" href="#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1227172933"></script>
-<script src="js/menu.js?v=1227172933"></script>
-<script src="js/enquiry.js?v=1227172933"></script>
-<script src="js/main.js?v=1227172933"></script>
-<script src="js/globe-data.js?v=1227172933"></script>
-<script src="js/banner.js?v=1227172933"></script>
-<script src="js/slides.js?v=1227172933"></script>
-<script src="js/footer.js?v=1227172933"></script>
-<script src="js/chat.js?v=1227172933"></script>
+<script src="js/config.js?v=1227174141"></script>
+<script src="js/menu.js?v=1227174141"></script>
+<script src="js/enquiry.js?v=1227174141"></script>
+<script src="js/main.js?v=1227174141"></script>
+<script src="js/globe-data.js?v=1227174141"></script>
+<script src="js/banner.js?v=1227174141"></script>
+<script src="js/slides.js?v=1227174141"></script>
+<script src="js/footer.js?v=1227174141"></script>
+<script src="js/chat.js?v=1227174141"></script>
 </body>
 </html>

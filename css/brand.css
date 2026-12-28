@@ -18,7 +18,7 @@ body { background: #fff6ee; }
 /* Banner: all five slides share the plum of the Solutions section below */
 
 /* Calmer large areas: peach and cream, with plum only where white words sit */
-.work { background: #fff6ee; }
+.work { background: #2c0d2e; }
 .paths .path { background: #fff6ee; }
 .paths .redo { background: #2c0d2e; }
 .redo .btn:not(.line) { background: #cb491a; border-color: #cb491a; }

@@ -53,26 +53,26 @@
   if ('IntersectionObserver' in window) {
     const rest = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('away', !e.isIntersecting)));
     $$('.offer, .digital').forEach(el => rest.observe(el));
-    // The three sample fonts are fetched only when Our Style is near
-    const near = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      near.disconnect();
-      const css = document.createElement('link');
-      css.rel = 'stylesheet'; css.href = 'https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter&family=Playfair+Display&text=Aa&display=swap';
-      document.head.append(css);
-    }, { rootMargin: '800px' });
-    near.observe($('#work'));
   }
 
-  /* Our Style: the laptop and phone scroll while a card is hovered, or while it is in view on touch screens */
-  const looks = $$('.look');
-  looks.forEach(card => {
-    card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') card.classList.add('play'); });
-    card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') card.classList.remove('play'); });
+  /* Our Style: arrows, a side picture or a swipe bring another style to the front. It scrolls while hovered, or in view on touch screens */
+  const trio = $('.trio'), shots = $$('.shot', trio), captions = $$('.captions div');
+  let front = 0, startX = 0;
+  const turn = n => {
+    front = (n + 3) % 3;
+    shots.forEach((el, i) => { el.classList.remove('mid', 'right', 'left'); el.classList.add(['mid', 'right', 'left'][(i - front + 3) % 3]); });
+    captions.forEach((el, i) => el.classList.toggle('on', i === front));
+  };
+  shots.forEach((el, i) => {
+    el.addEventListener('click', () => turn(i));
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') trio.classList.toggle('play', i === front); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') trio.classList.remove('play'); });
   });
+  $$('.turn button').forEach((b, i) => b.addEventListener('click', () => turn(front + (i ? 1 : -1))));
+  trio.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  trio.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - startX; if (Math.abs(d) > 40) turn(front + (d < 0 ? 1 : -1)); });
   if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-    const watch = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('play', e.isIntersecting)), { threshold: .6 });
-    looks.forEach(card => watch.observe(card));
+    new IntersectionObserver(([e]) => trio.classList.toggle('play', e.isIntersecting), { threshold: .6 }).observe(trio);
   }
 
   /* Buttons that fill in part of the form */
