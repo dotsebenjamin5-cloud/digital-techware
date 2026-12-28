@@ -86,10 +86,10 @@
 
   /* Sticky header colour, and the phone "Get a quote" bar between hero and form */
   // The glass is dark over the banner, over a whole [data-dark] page and over the dark sections, so the menu stays readable
-  const contact = $('#contact, footer'), darkEnd = $('.hero, [data-dark]'), darkParts = $$('.offer, .checkup, .work, .packages, .contact, .sv-show, .sv-cta, footer');
+  const contact = $('#contact, footer'), darkEnd = $('.hero, [data-dark]'), darkParts = $$('.offer, .digital, .checkup, .work, .packages, .contact, .sv-show, .sv-cta, footer');
   const onScroll = () => {
     top.classList.toggle('stuck', scrollY > 20);
-    const overDark = darkParts.some(el => { const box = el.getBoundingClientRect(); return box.top < 40 && box.bottom > 40; });
+    const overDark = darkParts.some(el => { if (el.matches('.digital:not(.night)')) return false; const box = el.getBoundingClientRect(); return box.top < 40 && box.bottom > 40; });
     top.classList.toggle('light', (darkEnd.getBoundingClientRect().bottom <= 40 || darkEnd.classList.contains('pale')) && !overDark);   // .pale: the white banner slide
     dock.classList.toggle('show', scrollY > innerHeight * .8 && contact.getBoundingClientRect().top > innerHeight * .8);
   };

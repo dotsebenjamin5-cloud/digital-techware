@@ -31,6 +31,30 @@
     $('#sendcheck').hidden = !n;
   });
 
+  /* Sunset scroll: the Go Digital section goes from day to night as the visitor scrolls through it */
+  const dusk = $('.digital');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const stops = [[0, [255, 246, 238]], [.16, [255, 246, 238]], [.44, [255, 154, 94]], [.52, [203, 73, 26]], [.84, [95, 29, 102]], [1, [95, 29, 102]]];
+    const shade = p => {
+      p = Math.min(Math.max(p, 0), 1);
+      const i = Math.max(1, stops.findIndex(s => s[0] >= p)), [a, from] = stops[i - 1], [b, to] = stops[i];
+      return `rgb(${from.map((v, n) => Math.round(v + (to[n] - v) * (p - a) / (b - a))).join(' ')})`;
+    };
+    const sunset = () => {
+      const box = dusk.getBoundingClientRect(), high = innerHeight, room = box.height - high;
+      if (box.top > high || box.bottom < 0) return;
+      // Held still on computers while the sun goes down; on phones and tablets it follows the section past the screen
+      const held = getComputedStyle(dusk.firstElementChild).position === 'sticky';
+      const p = Math.min(Math.max(held ? -box.top / room : (high * .12 - box.top) / (box.height - high * .33), 0), 1);
+      dusk.style.setProperty('--p', p.toFixed(4));
+      dusk.style.setProperty('--high', shade(p + .05)); dusk.style.setProperty('--low', shade(p - .03));
+      dusk.classList.toggle('night', p > .44);
+    };
+    dusk.classList.add('sets');
+    addEventListener('scroll', sunset, { passive: true, capture: true });   // capture: before the header checks for night
+    addEventListener('resize', sunset); sunset();
+  }
+
   /* Sections that keep moving rest while they are off screen */
   if ('IntersectionObserver' in window) {
     const rest = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('away', !e.isIntersecting)));

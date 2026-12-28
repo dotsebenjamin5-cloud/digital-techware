@@ -55,3 +55,41 @@ body .sv-hero .btn:not(.line):hover, body .sv-cta .btn:not(.line):hover { backgr
 .paths .path:not(.redo) .btn.line:hover { background: #5f1d66; color: #ffffff; }
 .isle .btn.line { background: transparent; border-color: #ffffffb3; color: #ffffff; }
 @media (hover: hover) { .isle .btn.line:hover, footer .btn.line:hover { background: #ffffff; border-color: #ffffff; color: #5f1d66; } }
+
+/* LIQUID GLASS SIDE MENU (phones and tablets): clear at the rim, where js/glass.js bends the page, and deeper in the middle so the words stay easy to read.
+   js/glass.js adds .liquid only where the browser can draw it, such as Chrome on Android. iPhones keep the menu glass in styles.css */
+@media (max-width: 960px) {
+  .top nav.liquid { border-color: transparent; background: linear-gradient(90deg, #5f1d6626, #5f1d66cc 24% 76%, #5f1d6626); -webkit-backdrop-filter: url(#liquid); backdrop-filter: url(#liquid);
+    box-shadow: inset 0 0 0 1px #ffffff40, inset 1.5px 1.5px 1px #ffffffb3, inset -1px -1px 1px #ffffff66, inset 8px 0 12px -9px #ffffff99, inset -8px 0 12px -9px #ffffff80, 0 22px 44px -16px #2a0b2ecc; }
+  .top.light nav.liquid { background: linear-gradient(90deg, #fff6ee26, #fff6eee6 24% 76%, #fff6ee26);
+    box-shadow: inset 0 0 0 1px #5f1d6626, inset 1.5px 1.5px 1px #ffffff, inset -1px -1px 1px #ffffff, inset 8px 0 12px -9px #5f1d664d, inset -8px 0 12px -9px #5f1d6640, 0 22px 44px -16px #5f1d6699; }
+}
+@media (max-width: 960px) and (prefers-reduced-transparency: reduce) { .top nav.liquid { background: #5f1d66; } .top.light nav.liquid { background: #ffffff; } }
+
+/* SUNSET SCROLL: the Go Digital section */
+.digital { padding: 0; overflow: visible; background: none; }
+.dusk { position: relative; overflow: clip; padding-block: clamp(72px, 8vw, 112px) 200px; background: linear-gradient(var(--high, #fff6ee), var(--low, #fff6ee)); }
+.dusk .wrap { position: relative; }
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.sky svg { position: absolute; left: 0; bottom: -1px; width: 100%; height: 170px; }
+.sky path { fill: #5f1d66; } .sky .far { fill: #cb491a; opacity: calc(.5 - var(--p, 0) * .5); }
+.sun { position: absolute; left: 76%; top: calc(4% + var(--p, 0) * 104%); width: clamp(120px, 15vw, 210px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #fff6ee, #ff9a5e 78%); box-shadow: 0 0 90px 10px #ff9a5e73; }
+.stars { position: absolute; inset: 0 0 70%; opacity: calc((var(--p, 0) - .72) * 4); background:
+  radial-gradient(circle, #fff6ee 1.4px, transparent 2px) 20px 96px / 433px 211px, radial-gradient(circle, #ffffffb3 1px, transparent 1.6px) 140px 118px / 271px 167px, radial-gradient(circle, #ffffff80 1px, transparent 1.5px) 230px 150px / 367px 127px; }
+.digital h2, .digital h2 + p { transition: color .35s; }
+.digital .btn, .digital .btn.line { transition: background-color .35s, border-color .35s, color .35s; }
+.digital .live { box-shadow: 0 22px 40px -22px #5f1d6699; }
+.digital .paper { box-shadow: 0 14px 24px -14px #5f1d6699; }
+.digital.night { color: #ffffff; }
+.digital.night h2 + p { color: #fff6ee; }
+.digital.night .live { color: #5f1d66; }
+.digital.night .btn:not(.line) { background: #fff6ee; border-color: #fff6ee; color: #5f1d66; }
+.digital.night .btn.line { border-color: #ffffff; color: #ffffff; }
+.digital.night .link { background: repeating-linear-gradient(90deg, #fff6ee 0 5px, transparent 5px 10px); }
+.digital.night :focus-visible { outline-color: #ffffff; }
+@media (hover: hover) { .digital.night .btn:hover, .digital.night .btn.line:hover { background: #5f1d66; border-color: #5f1d66; color: #ffffff; } }
+@media (min-width: 961px) and (min-height: 640px) {
+  .digital.sets { height: 190vh; }
+  .sets .dusk { position: sticky; top: 0; display: grid; align-items: center; height: 100vh; padding-block: 90px 130px; }
+}
+@media (max-width: 960px) { .sun { left: auto; right: -20px; } }
