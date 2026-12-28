@@ -31,8 +31,8 @@
     $('#sendcheck').hidden = !n;
   });
 
-  /* Soft light that follows the cursor across the solution cards and the glass package cards */
-  $$('.card, .pack').forEach(card => card.addEventListener('pointermove', e => {
+  /* Soft light that follows the cursor across the solution cards */
+  $$('.card').forEach(card => card.addEventListener('pointermove', e => {
     const box = card.getBoundingClientRect();
     card.style.setProperty('--mx', e.clientX - box.left + 'px');
     card.style.setProperty('--my', e.clientY - box.top + 'px');
@@ -46,8 +46,6 @@
     offer.style.setProperty('--oy', e.clientY - box.top + 'px');
   });
 
-  /* Shapes behind the glass package cards drift only while they are on screen */
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => e.target.classList.toggle('on', e.isIntersecting)).observe($('.orbs'));
 
   /* Sections that keep moving rest while they are off screen */
   if ('IntersectionObserver' in window) {

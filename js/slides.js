@@ -79,7 +79,7 @@
     halo.addColorStop(0, '#cb491a59'); halo.addColorStop(.55, '#cb491a29'); halo.addColorStop(1, '#cb491a00');
     ctx.fillStyle = halo; ctx.fillRect(cx - r * 2, cy - r * 2, r * 4, r * 4);
     // Orbits
-    [[1.42, .32, '#fff6ee47', .25], [1.62, -.42, '#f0824c66', -.18]].forEach(([size, lean, colour, speed]) => {
+    [[1.42, .32, '#fff6ee47', .25], [1.62, -.42, '#ff9a5e66', -.18]].forEach(([size, lean, colour, speed]) => {
       const ring = turner(cam.x * .4, 1.22 + lean * .4 + cam.y * .2); ctx.beginPath();
       for (let a = 0; a <= 90; a++) { const v = ring([Math.cos(a / 45 * Math.PI) * size, Math.sin(a / 45 * Math.PI) * size, 0]), q = put([v[0] * Math.cos(lean) - v[1] * Math.sin(lean), v[0] * Math.sin(lean) + v[1] * Math.cos(lean), v[2]]); a ? ctx.lineTo(...q) : ctx.moveTo(...q); }
       ctx.strokeStyle = colour; ctx.lineWidth = 1.5; ctx.stroke();
@@ -105,9 +105,9 @@
     });
     const threat = h => {
       const a = put(h.v.map(c => c * h.d)), b = put(h.v.map(c => c * (h.d + .34)));
-      const g = ctx.createLinearGradient(...a, ...b); g.addColorStop(0, '#f0824c'); g.addColorStop(1, '#f0824c00');
+      const g = ctx.createLinearGradient(...a, ...b); g.addColorStop(0, '#ff9a5e'); g.addColorStop(1, '#ff9a5e00');
       ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
-      ctx.fillStyle = '#f0824c'; ctx.beginPath(); ctx.arc(...a, 5, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ff9a5e'; ctx.beginPath(); ctx.arc(...a, 5, 0, 7); ctx.fill();
     };
     const cell = c => {
       const q = c.ring.map(v => put(shell(v))), front = c.now[2], heat = c.heat, lit = c.lit;
@@ -129,7 +129,7 @@
     const slab = (scale, z) => { ctx.beginPath(); outline.forEach(([x, y], i) => { const p = put(body([x * scale, y * scale, z])); i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.closePath(); };
     for (let i = 0; i <= 12; i++) { slab(1, -.13 + i * .0217); ctx.fillStyle = `rgb(${[110 + i * 6, 38 + i * 2, 18 + i]})`; ctx.fill(); }
     const face = ctx.createLinearGradient(cx - r * .5, cy - r * .6, cx + r * .4, cy + r * .6);
-    face.addColorStop(0, '#f0824c'); face.addColorStop(.45, '#cb491a'); face.addColorStop(1, '#cb491a');
+    face.addColorStop(0, '#ff9a5e'); face.addColorStop(.45, '#cb491a'); face.addColorStop(1, '#cb491a');
     slab(1, .13); ctx.fillStyle = face; ctx.fill(); ctx.strokeStyle = '#fff6ee'; ctx.lineWidth = 2; ctx.stroke();
     slab(.82, .14); ctx.strokeStyle = '#ffffff73'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.save(); slab(1, .13); ctx.clip();       // light sliding across the face
@@ -140,8 +140,8 @@
     const hoop = [[-.115, -.02], [-.115, -.13]]; for (let a = 0; a <= 12; a++) hoop.push([-Math.cos(a / 12 * Math.PI) * .115, -.13 - Math.sin(a / 12 * Math.PI) * .115]); hoop.push([.115, -.02]);
     ctx.lineJoin = ctx.lineCap = 'round'; line(hoop, .19); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = r * .052; ctx.stroke();
     for (const [z, colour] of [[.17, '#e2d3d1'], [.19, '#e2d3d1'], [.21, '#fff6ee']]) { line([[-.18, 0], [.18, 0], [.18, .25], [-.18, .25]], z); ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = colour; ctx.lineWidth = r * .04; ctx.fill(); ctx.stroke(); }
-    const key = put(body([0, .1, .22])); ctx.fillStyle = '#2c0d2e'; ctx.beginPath(); ctx.arc(...key, r * .038, 0, 7); ctx.fill();
-    line([[0, .1], [0, .185]], .22); ctx.strokeStyle = '#2c0d2e'; ctx.lineWidth = r * .032; ctx.stroke();
+    const key = put(body([0, .1, .22])); ctx.fillStyle = '#5f1d66'; ctx.beginPath(); ctx.arc(...key, r * .038, 0, 7); ctx.fill();
+    line([[0, .1], [0, .185]], .22); ctx.strokeStyle = '#5f1d66'; ctx.lineWidth = r * .032; ctx.stroke();
 
     cells.filter(c => c.now[2] > 0).forEach(cell);
     threats.filter(h => h.v[2] >= 0).forEach(threat);
@@ -159,7 +159,7 @@
   /* ---- Slide 4: a sketch of a page. The round lens under the cursor shows the finished design,
      a click finishes the whole page, and the colour chips change its colour ---- */
   const board = hero.querySelector('.board'), done = board.querySelector('.fini'), lens = board.querySelector('.lens'), chipsUx = [...board.querySelectorAll('.sw')];
-  const HUES = ['#cb491a', '#2c0d2e', '#f0824c'];
+  const HUES = ['#cb491a', '#5f1d66', '#ff9a5e'];
   const look = { x: 0, y: 0, cx: 60, cy: 40, r: 16, full: 0, hue: 0, next: 0 };
   const paint = n => { look.hue = n; board.style.setProperty('--acc', HUES[n]); chipsUx.forEach((c, i) => c.classList.toggle('sel', i === n)); };
   const drawBoard = (t, dt) => {

@@ -90,7 +90,7 @@
   const onScroll = () => {
     top.classList.toggle('stuck', scrollY > 20);
     const overDark = darkParts.some(el => { const box = el.getBoundingClientRect(); return box.top < 40 && box.bottom > 40; });
-    top.classList.toggle('light', (darkEnd.getBoundingClientRect().bottom < 80 || darkEnd.classList.contains('pale')) && !overDark);   // .pale: the white banner slide
+    top.classList.toggle('light', (darkEnd.getBoundingClientRect().bottom <= 40 || darkEnd.classList.contains('pale')) && !overDark);   // .pale: the white banner slide
     dock.classList.toggle('show', scrollY > innerHeight * .8 && contact.getBoundingClientRect().top > innerHeight * .8);
   };
   addEventListener('scroll', onScroll, { passive: true });

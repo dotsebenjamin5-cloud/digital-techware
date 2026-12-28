@@ -57,7 +57,7 @@
 
     // Sphere: covers the still globe underneath
     const sea = ctx.createRadialGradient(c - r * .45, c - r * .4, r * .1, c, c, r * 1.006);
-    sea.addColorStop(0, '#2c0d2e'); sea.addColorStop(1, '#2c0d2e');
+    sea.addColorStop(0, '#5f1d66'); sea.addColorStop(1, '#5f1d66');
     ctx.fillStyle = sea;
     ctx.beginPath(); ctx.arc(c, c, r * 1.006, 0, 7); ctx.fill();
 
