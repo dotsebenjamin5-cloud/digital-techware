@@ -1,52 +1,50 @@
-/* BRAND COLOURS: cream, deep plum and burnt orange. Loaded after styles.css */
-:root { --ink: #250b28; --soft: #5a4a58; --hot: #c94a1a; --teal: #c94a1a; --sun: #f2b48c; --peri: #fbe0d0; --pale: #fdf1e8; }
-body { background: #fef9f3; }
+/* BRAND COLOURS: the three logo colours only. Loaded after styles.css
+   Plum #2c0d2e, orange #cb491a, cream #fff6ee.
+   #f0824c is the same orange as the logo uses on dark backgrounds, where the deeper one is hard to read. */
+:root { --ink: #2c0d2e; --soft: #5a4058; --hot: #cb491a; --teal: #cb491a; --sun: #f0824c; --peri: #fff6ee; --pale: #fff6ee; }
+body { background: #fff6ee; }
 
 /* Main buttons: burnt orange with white words */
-.btn:not(.line), .hero .btn:not(.line), .hero.gold .btn:not(.line), .top .btn, .top:not(.light) .btn, .digital .btn:not(.line), .result .btn, .pack .btn, #form .btn, .statement .btn, .team .btn, .wa-go { background: #c94a1a; border-color: #c94a1a; color: #fff; }
+.btn:not(.line), .hero .btn:not(.line), .top .btn, .top:not(.light) .btn, .digital .btn:not(.line), .result .btn, .pack .btn, #form .btn, .statement .btn, .team .btn, .wa-go { background: #cb491a; border-color: #cb491a; color: #fff; }
 @media (hover: hover) {
-  .btn:not(.line):hover, .path .btn:hover, #form .btn:hover, .top.light .btn:hover, .hero.pale .btn:not(.line):hover, .hero.gold .btn:not(.line):hover, .wa-go:hover { background: #250b28; border-color: #250b28; color: #fff; }
-  .hero:not(.pale, .gold) .btn:not(.line):hover, .top:not(.light) .btn:hover, .digital .btn:not(.line):hover, .pack .btn:hover, .result .btn:hover, .statement .btn:hover { background: #fff; border-color: #fff; color: #250b28; }
+  .btn:not(.line):hover, .path .btn:hover, #form .btn:hover, .top.light .btn:hover, .wa-go:hover { background: #2c0d2e; border-color: #2c0d2e; color: #fff; }
+  .hero .btn:not(.line):hover, .top:not(.light) .btn:hover, .digital .btn:not(.line):hover, .pack .btn:hover, .result .btn:hover, .statement .btn:hover { background: #fff; border-color: #fff; color: #2c0d2e; }
 }
 .live svg, .card:is(:hover, :focus-visible) svg { stroke: #fff; }
 .redo, .redo h3, .redo p, .redo li, .reply, .qsteps li::before { color: #fff; }
-.redo .btn:not(.line) { background: #250b28; border-color: #250b28; }
+.redo .btn:not(.line) { background: #2c0d2e; border-color: #2c0d2e; }
 .redo li::before { border-color: #fff; }
 
-/* Banner slides: plum, clay, cream, peach, aubergine */
-.hero.teal, .hero.teal + .offer { --seam: #7d2f16; }
-.hero.royal, .hero.royal + .offer { --seam: #43174a; }
-.hero.gold, .hero.gold + .offer { --seam: #f9d9c4; }
-.hero.pale, .hero.pale + .offer { --seam: #fbe9dc; }
-.app { background: radial-gradient(42% 60% at 74% 48%, #d9774a99, transparent), linear-gradient(120deg, #6d2611, #8a3617 55%, #a4461f); }
-.ux { background: radial-gradient(42% 60% at 74% 48%, #fffaf5, transparent), linear-gradient(120deg, #f8d3bc, #fbe3d5); }
-.secure { background: radial-gradient(38% 60% at 74% 50%, #fbe3d3, transparent), #fef9f3; }
-.crm { background: radial-gradient(42% 60% at 74% 48%, #7a3a80, transparent), linear-gradient(120deg, #34103a, #4d1c55); }
-.hero.teal .btn:not(.line) { background: #fff3ea; border-color: #fff3ea; color: #250b28; }
-.hero.teal .btn:not(.line):hover { background: #250b28; border-color: #250b28; color: #fff; }
-@media (max-width: 960px) {
-  .hero.teal { background: #7d2f16; } .hero.pale { background: #fef9f3; } .hero.gold { background: #f9d9c4; } .hero.royal { background: #43174a; }
-  .app { background: radial-gradient(closest-side, #d9774a99, transparent); } .secure { background: radial-gradient(closest-side, #fbe3d3, transparent); }
-  .ux { background: radial-gradient(closest-side, #fffaf5, transparent); } .crm { background: radial-gradient(closest-side, #7a3a80, transparent); }
-}
+/* Banner: all five slides share the plum of the Solutions section below */
 
 /* Calmer large areas: peach and cream, with plum only where white words sit */
-.work { background: #fef9f3; }
-.paths .path { background: #fbe5d8; }
-.paths .redo { background: #250b28; }
-.redo .btn:not(.line) { background: #c94a1a; border-color: #c94a1a; }
-.redo .btn:not(.line):hover { background: #fff; border-color: #fff; color: #250b28; }
-.digital { color: #250b28; background: linear-gradient(110deg, #fbe5d8, #fdf1e8); }
-.digital::before { background-image: radial-gradient(circle, #c94a1a4d 1.2px, transparent 1.8px); }
-.digital h2 + p, .live small { color: #5a4a58; }
-.digital .btn.line { background: transparent; border-color: #250b28; color: #250b28; }
-.digital .btn:hover, .digital .btn:not(.line):hover, .digital .btn.line:hover { background: #250b28; border-color: #250b28; color: #fff; }
-.digital .live { background: #fffdfa; border-color: #f3cdb8; box-shadow: 0 22px 40px -26px #250b2880; }
-.digital .link { background: repeating-linear-gradient(90deg, #c94a1a99 0 5px, transparent 5px 10px); }
-.digital .paper { background-color: #fff; box-shadow: 0 14px 24px -14px #250b2880; }
-.digital :focus-visible { outline-color: #250b28; }
-.contact { background: radial-gradient(760px 560px at 0 100%, #6d2a3866, transparent), linear-gradient(118deg, #35123a, #250b28 70%); }
-.statement { background: radial-gradient(760px 560px at 100% 100%, #6d2a3880, transparent), linear-gradient(118deg, #35123a, #250b28 70%); }
-body .sv-cta { background: radial-gradient(60% 120% at 0 100%, #6d2a3880, transparent), #2d0f31; }
-body .sv-hero .btn:not(.line), body .sv-cta .btn:not(.line) { background: #c94a1a; border-color: #c94a1a; color: #fff; }
-body .sv-hero .btn:not(.line):hover, body .sv-cta .btn:not(.line):hover { background: #fff; border-color: #fff; color: #250b28; }
+.work { background: #fff6ee; }
+.paths .path { background: #fff6ee; }
+.paths .redo { background: #2c0d2e; }
+.redo .btn:not(.line) { background: #cb491a; border-color: #cb491a; }
+.redo .btn:not(.line):hover { background: #fff; border-color: #fff; color: #2c0d2e; }
+.digital { color: #2c0d2e; background: linear-gradient(110deg, #fff6ee, #fff6ee); }
+.digital::before { background-image: radial-gradient(circle, #cb491a4d 1.2px, transparent 1.8px); }
+.digital h2 + p, .live small { color: #5a4058; }
+.digital .btn.line { background: transparent; border-color: #2c0d2e; color: #2c0d2e; }
+.digital .btn:hover, .digital .btn:not(.line):hover, .digital .btn.line:hover { background: #2c0d2e; border-color: #2c0d2e; color: #fff; }
+.digital .live { background: #fff6ee; border-color: #fff6ee; box-shadow: 0 22px 40px -26px #2c0d2e80; }
+.digital .link { background: repeating-linear-gradient(90deg, #cb491a99 0 5px, transparent 5px 10px); }
+.digital .paper { background-color: #fff; box-shadow: 0 14px 24px -14px #2c0d2e80; }
+.digital :focus-visible { outline-color: #2c0d2e; }
+.contact { background: radial-gradient(760px 560px at 0 100%, #cb491a66, transparent), linear-gradient(118deg, #2c0d2e, #2c0d2e 70%); }
+.statement { background: radial-gradient(760px 560px at 100% 100%, #cb491a80, transparent), linear-gradient(118deg, #2c0d2e, #2c0d2e 70%); }
+body .sv-cta { background: radial-gradient(60% 120% at 0 100%, #cb491a80, transparent), #2c0d2e; }
+body .sv-hero .btn:not(.line), body .sv-cta .btn:not(.line) { background: #cb491a; border-color: #cb491a; color: #fff; }
+body .sv-hero .btn:not(.line):hover, body .sv-cta .btn:not(.line):hover { background: #fff; border-color: #fff; color: #2c0d2e; }
+.services { padding-top: clamp(72px, 8vw, 112px); }
+
+/* JELLY BUTTONS: a soft, rounded look on every button. The squash itself is at the end of js/menu.js */
+.btn, .wa-go { transition: background-color .25s, border-color .25s, color .25s; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.btn:not(.line), .wa-go { box-shadow: inset 0 2px 1px #ffffff73, inset 0 -4px 0 #2c0d2e40, inset 0 -10px 14px -6px #2c0d2e4d, 0 12px 20px -12px #1a061c99; }
+.btn.line { box-shadow: inset 0 -4px 0 #cb491a40; }
+.btn:hover, .btn:active { transform: none; }
+/* The live chat button and the answers inside the chat squash too */
+.chat-open, .picks button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.chat-open, .chat-open:hover, .chat-open:active { transition: bottom .3s, background .3s, border-color .3s, visibility .25s; }
+.chat-open img { transform: none !important; -webkit-user-drag: none; }

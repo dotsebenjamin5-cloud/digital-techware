@@ -86,7 +86,7 @@
 
   /* Sticky header colour, and the phone "Get a quote" bar between hero and form */
   // The glass is dark over the banner, over a whole [data-dark] page and over the dark sections, so the menu stays readable
-  const contact = $('#contact, footer'), darkEnd = $('.hero, [data-dark]'), darkParts = $$('.checkup, .looks, .packages, .contact, .sv-show, .sv-cta, footer');
+  const contact = $('#contact, footer'), darkEnd = $('.hero, [data-dark]'), darkParts = $$('.offer, .checkup, .looks, .packages, .contact, .sv-show, .sv-cta, footer');
   const onScroll = () => {
     top.classList.toggle('stuck', scrollY > 20);
     const overDark = darkParts.some(el => { const box = el.getBoundingClientRect(); return box.top < 40 && box.bottom > 40; });
@@ -126,4 +126,35 @@
     if (y < 200 || back) { clearTimeout(rest); up.classList.remove('show'); }
     else if (down) { clearTimeout(rest); up.classList.add('show'); if (!end) rest = setTimeout(hide, 2500); }
   }, { passive: true });
+
+  /* JELLY BUTTONS: each button is a spring that squashes when pressed and wobbles back. Still for visitors who prefer reduced motion. */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const JELLY = '.btn, .wa-go, .chat-open, .picks button';   // every button that squashes
+    const springs = new WeakMap();
+    const jelly = (b, goal) => {
+      let s = springs.get(b); if (!s) springs.set(b, s = { y: 1, v: 0, id: 0 });
+      s.goal = goal; if (s.id) return;
+      const wide = b.offsetWidth || 1;
+      const step = () => {
+        s.v = (s.v + (s.goal - s.y) * .2) * .84; s.y += s.v;
+        if (Math.abs(s.v) + Math.abs(s.goal - s.y) < .002) { s.id = 0; s.y = s.goal; s.v = 0; if (s.goal === 1) { b.style.transform = ''; return; } }
+        else s.id = requestAnimationFrame(step);
+        const flat = 1 - s.y;   // wide buttons spread less, so they never push past the screen
+        b.style.transform = `translateY(${(flat * b.offsetHeight * .35).toFixed(2)}px) scale(${(1 + flat * Math.min(.55, 80 / wide)).toFixed(4)}, ${s.y.toFixed(4)})`;
+      };
+      s.id = requestAnimationFrame(step);
+    };
+    const on = (type, goal) => document.addEventListener(type, e => {
+      const b = e.target.closest?.(JELLY); if (!b || b.disabled) return;
+      if ((type === 'pointerover' || type === 'pointerout') && (e.pointerType === 'touch' || b.contains(e.relatedTarget))) return;
+      // A quick tap on a phone still shows the whole squash before it springs back
+      const s = springs.get(b), since = s ? performance.now() - (s.down || 0) : 999;
+      if (type === 'pointerdown') { jelly(b, goal); springs.get(b).down = performance.now(); }
+      else if (goal === 1 && since < 110) setTimeout(() => jelly(b, 1), 110 - since);
+      else jelly(b, goal);
+    });
+    on('pointerover', 1.06); on('pointerdown', .72); on('pointerup', 1); on('pointercancel', 1); on('pointerout', 1);
+    // A press that slides off the button before letting go still springs back
+    addEventListener('pointerup', e => !e.target.closest?.(JELLY) && document.querySelectorAll(`:is(${JELLY})[style*="scale"]`).forEach(b => jelly(b, 1)));
+  }
 }

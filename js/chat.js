@@ -7,8 +7,8 @@
   const NEEDS = ['A new website', 'A redesign', 'A mobile app', 'UI/UX design', 'Cybersecurity', 'Something else'];
   const WHEN = ['As soon as possible', 'In the next few months', 'Just exploring'];
   const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500a9.500 9.500 0 0 0-8.100 14.450L2.600 21.400l4.600-1.250A9.500 9.500 0 1 0 12 2.500z"/><path d="M8.700 7.700c-.9.500-1.200 1.500-.8 2.700.9 2.600 2.900 4.600 5.600 5.500 1.200.4 2.200 0 2.700-.9l-2-1.500-1 .8c-1.500-.7-2.300-1.500-3-3l.8-1z"/></svg>';
-  // The chat button's picture: replace images/chat-icon.png to change it
-  const ICON = '<img src="images/chat-icon.png" width="192" height="192" alt="">';
+  // The chat button's picture: replace images/chat-icon.png?c=4 to change it
+  const ICON = '<img src="images/chat-icon.png?c=4" width="192" height="192" alt="">';
   if (number) {
     const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text) el.textContent = text; return el; };
     const open = make('button', 'chat-open'), box = make('section', 'chat');

@@ -76,10 +76,10 @@
     }
     ctx.clearRect(0, 0, W, H);
     const halo = ctx.createRadialGradient(cx, cy, r * .2, cx, cy, r * 1.9);
-    halo.addColorStop(0, '#c288c24d'); halo.addColorStop(.55, '#d3aad338'); halo.addColorStop(1, '#ffffff00');
+    halo.addColorStop(0, '#cb491a59'); halo.addColorStop(.55, '#cb491a29'); halo.addColorStop(1, '#cb491a00');
     ctx.fillStyle = halo; ctx.fillRect(cx - r * 2, cy - r * 2, r * 4, r * 4);
     // Orbits
-    [[1.42, .32, '#753c7547', .25], [1.62, -.42, '#cb491a4d', -.18]].forEach(([size, lean, colour, speed]) => {
+    [[1.42, .32, '#fff6ee47', .25], [1.62, -.42, '#f0824c66', -.18]].forEach(([size, lean, colour, speed]) => {
       const ring = turner(cam.x * .4, 1.22 + lean * .4 + cam.y * .2); ctx.beginPath();
       for (let a = 0; a <= 90; a++) { const v = ring([Math.cos(a / 45 * Math.PI) * size, Math.sin(a / 45 * Math.PI) * size, 0]), q = put([v[0] * Math.cos(lean) - v[1] * Math.sin(lean), v[0] * Math.sin(lean) + v[1] * Math.cos(lean), v[2]]); a ? ctx.lineTo(...q) : ctx.moveTo(...q); }
       ctx.strokeStyle = colour; ctx.lineWidth = 1.5; ctx.stroke();
@@ -105,16 +105,16 @@
     });
     const threat = h => {
       const a = put(h.v.map(c => c * h.d)), b = put(h.v.map(c => c * (h.d + .34)));
-      const g = ctx.createLinearGradient(...a, ...b); g.addColorStop(0, '#e0433e'); g.addColorStop(1, '#e0433e00');
+      const g = ctx.createLinearGradient(...a, ...b); g.addColorStop(0, '#f0824c'); g.addColorStop(1, '#f0824c00');
       ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
-      ctx.fillStyle = '#d4322e'; ctx.beginPath(); ctx.arc(...a, 5, 0, 7); ctx.fill();
+      ctx.fillStyle = '#f0824c'; ctx.beginPath(); ctx.arc(...a, 5, 0, 7); ctx.fill();
     };
     const cell = c => {
       const q = c.ring.map(v => put(shell(v))), front = c.now[2], heat = c.heat, lit = c.lit;
       ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.closePath();
       const edge = 1 - Math.abs(front);
-      ctx.fillStyle = heat > .05 ? `rgba(231,119,55,${.15 + heat * .65})` : `rgba(139,72,139,${(front > 0 ? .035 : .05) + edge * .13 + lit * .42})`; ctx.fill();
-      ctx.strokeStyle = heat > .05 ? `rgba(209,92,25,${.5 + heat * .5})` : `rgba(115,59,115,${(front > 0 ? .16 : .1) + edge * .38 + lit * .6})`; ctx.lineWidth = 1 + lit + heat; ctx.stroke();
+      ctx.fillStyle = heat > .05 ? `rgba(240,130,76,${.15 + heat * .65})` : `rgba(255,246,238,${(front > 0 ? .035 : .05) + edge * .13 + lit * .42})`; ctx.fill();
+      ctx.strokeStyle = heat > .05 ? `rgba(240,130,76,${.5 + heat * .5})` : `rgba(255,246,238,${(front > 0 ? .16 : .1) + edge * .38 + lit * .6})`; ctx.lineWidth = 1 + lit + heat; ctx.stroke();
     };
     for (const c of cells) {
       c.now = shell(c.n); c.heat *= Math.exp(-dt * 1.7);
@@ -127,10 +127,10 @@
 
     // The shield, built up in slices so it has real thickness
     const slab = (scale, z) => { ctx.beginPath(); outline.forEach(([x, y], i) => { const p = put(body([x * scale, y * scale, z])); i ? ctx.lineTo(...p) : ctx.moveTo(...p); }); ctx.closePath(); };
-    for (let i = 0; i <= 12; i++) { slab(1, -.13 + i * .0217); ctx.fillStyle = `rgb(${[30 + i * 4, 9 + i * 2, 34 + i * 4]})`; ctx.fill(); }
+    for (let i = 0; i <= 12; i++) { slab(1, -.13 + i * .0217); ctx.fillStyle = `rgb(${[110 + i * 6, 38 + i * 2, 18 + i]})`; ctx.fill(); }
     const face = ctx.createLinearGradient(cx - r * .5, cy - r * .6, cx + r * .4, cy + r * .6);
-    face.addColorStop(0, '#c38bc3'); face.addColorStop(.5, '#753c75'); face.addColorStop(1, '#3a153e');
-    slab(1, .13); ctx.fillStyle = face; ctx.fill(); ctx.strokeStyle = '#f9dcc5'; ctx.lineWidth = 2; ctx.stroke();
+    face.addColorStop(0, '#f0824c'); face.addColorStop(.45, '#cb491a'); face.addColorStop(1, '#cb491a');
+    slab(1, .13); ctx.fillStyle = face; ctx.fill(); ctx.strokeStyle = '#fff6ee'; ctx.lineWidth = 2; ctx.stroke();
     slab(.82, .14); ctx.strokeStyle = '#ffffff73'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.save(); slab(1, .13); ctx.clip();       // light sliding across the face
     const gx = cx + (cam.x * .7 + Math.sin(t * .7) * .5) * r, shine = ctx.createLinearGradient(gx - r * .35, cy - r * .2, gx + r * .2, cy + r * .1);
@@ -139,15 +139,15 @@
     const line = (pts, z) => { ctx.beginPath(); pts.forEach((p, i) => { const q = put(body([...p, z])); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); };
     const hoop = [[-.115, -.02], [-.115, -.13]]; for (let a = 0; a <= 12; a++) hoop.push([-Math.cos(a / 12 * Math.PI) * .115, -.13 - Math.sin(a / 12 * Math.PI) * .115]); hoop.push([.115, -.02]);
     ctx.lineJoin = ctx.lineCap = 'round'; line(hoop, .19); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = r * .052; ctx.stroke();
-    for (const [z, colour] of [[.17, '#a54813'], [.19, '#c55e22'], [.21, '#ee935e']]) { line([[-.18, 0], [.18, 0], [.18, .25], [-.18, .25]], z); ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = colour; ctx.lineWidth = r * .04; ctx.fill(); ctx.stroke(); }
-    const key = put(body([0, .1, .22])); ctx.fillStyle = '#3a153e'; ctx.beginPath(); ctx.arc(...key, r * .038, 0, 7); ctx.fill();
-    line([[0, .1], [0, .185]], .22); ctx.strokeStyle = '#3a153e'; ctx.lineWidth = r * .032; ctx.stroke();
+    for (const [z, colour] of [[.17, '#e2d3d1'], [.19, '#e2d3d1'], [.21, '#fff6ee']]) { line([[-.18, 0], [.18, 0], [.18, .25], [-.18, .25]], z); ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = colour; ctx.lineWidth = r * .04; ctx.fill(); ctx.stroke(); }
+    const key = put(body([0, .1, .22])); ctx.fillStyle = '#2c0d2e'; ctx.beginPath(); ctx.arc(...key, r * .038, 0, 7); ctx.fill();
+    line([[0, .1], [0, .185]], .22); ctx.strokeStyle = '#2c0d2e'; ctx.lineWidth = r * .032; ctx.stroke();
 
     cells.filter(c => c.now[2] > 0).forEach(cell);
     threats.filter(h => h.v[2] >= 0).forEach(threat);
     bits = bits.filter(b => t - b.t < .8);
-    for (const b of bits) { const a = t - b.t, q = put(b.p.map((c, i) => c + b.v[i] * a * .7)); ctx.fillStyle = `rgba(224,110,40,${1 - a / .8})`; ctx.beginPath(); ctx.arc(...q, 3.2 * (1 - a / 1.1), 0, 7); ctx.fill(); }
-    for (const p of pulses) { const a = (t - p) / 1.3; ctx.beginPath(); ctx.arc(cx, cy, r * (1 + a * 1.9), 0, 7); ctx.strokeStyle = `rgba(203,73,26,${(1 - a) * .8})`; ctx.lineWidth = 4 * (1 - a) + 1; ctx.stroke(); }
+    for (const b of bits) { const a = t - b.t, q = put(b.p.map((c, i) => c + b.v[i] * a * .7)); ctx.fillStyle = `rgba(240,130,76,${1 - a / .8})`; ctx.beginPath(); ctx.arc(...q, 3.2 * (1 - a / 1.1), 0, 7); ctx.fill(); }
+    for (const p of pulses) { const a = (t - p) / 1.3; ctx.beginPath(); ctx.arc(cx, cy, r * (1 + a * 1.9), 0, 7); ctx.strokeStyle = `rgba(240,130,76,${(1 - a) * .8})`; ctx.lineWidth = 4 * (1 - a) + 1; ctx.stroke(); }
     // Notes around the shell
     chips.forEach((el, i) => {
       const [x, y] = (small ? [[-.75, -1.02], [.8, -.72], [.55, 1.08]] : [[-1.22, -.78], [1.12, -.74], [.98, .98]])[i], room = el.offsetWidth / 2 + 8;
@@ -159,7 +159,7 @@
   /* ---- Slide 4: a sketch of a page. The round lens under the cursor shows the finished design,
      a click finishes the whole page, and the colour chips change its colour ---- */
   const board = hero.querySelector('.board'), done = board.querySelector('.fini'), lens = board.querySelector('.lens'), chipsUx = [...board.querySelectorAll('.sw')];
-  const HUES = ['#793e79', '#ac3e16', '#c2452d', '#894689'];
+  const HUES = ['#cb491a', '#2c0d2e', '#f0824c'];
   const look = { x: 0, y: 0, cx: 60, cy: 40, r: 16, full: 0, hue: 0, next: 0 };
   const paint = n => { look.hue = n; board.style.setProperty('--acc', HUES[n]); chipsUx.forEach((c, i) => c.classList.toggle('sel', i === n)); };
   const drawBoard = (t, dt) => {
@@ -265,8 +265,6 @@
       moving = [out, gone, b.animate([{ transform: `translateX(${100 * dir}%)` }, { transform: 'none' }], how),
         pb.animate([{ opacity: 0, transform: `translateX(${90 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 750, delay: 240, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' })];
     }
-    // Teal and white slides recolour the text, the header and the blend into the next section
-    hero.classList.toggle('teal', n === 1); hero.classList.toggle('pale', n === 2 || n === 3); hero.classList.toggle('royal', n === 4); hero.classList.toggle('gold', n === 3);
     dispatchEvent(new Event('scroll'));
     mark(); wake();
   };

@@ -57,19 +57,19 @@
 
     // Sphere: covers the still globe underneath
     const sea = ctx.createRadialGradient(c - r * .45, c - r * .4, r * .1, c, c, r * 1.006);
-    sea.addColorStop(0, '#39163d'); sea.addColorStop(1, '#260c2a');
+    sea.addColorStop(0, '#2c0d2e'); sea.addColorStop(1, '#2c0d2e');
     ctx.fillStyle = sea;
     ctx.beginPath(); ctx.arc(c, c, r * 1.006, 0, 7); ctx.fill();
 
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = 'rgba(230,109,64,.26)'; ctx.lineWidth = 1 * scale;
+    ctx.strokeStyle = 'rgba(240,130,76,.26)'; ctx.lineWidth = 1 * scale;
     trace(grid); ctx.stroke();
 
     // Land, brighter toward the viewer
     const bands = [[], [], []];
     for (const p of dots) { const q = turn(p); if (q[2] > .03) bands[Math.min(2, q[2] * 3 | 0)].push(q); }
     bands.forEach((band, i) => {
-      ctx.fillStyle = `rgba(230,109,64,${[.26, .38, .5][i]})`;
+      ctx.fillStyle = `rgba(240,130,76,${[.26, .38, .5][i]})`;
       const s = [1.7, 2.2, 2.6][i] * scale;
       ctx.beginPath();
       for (const q of band) ctx.rect(q[0] - s / 2, q[1] - s / 2, s, s);
@@ -77,11 +77,11 @@
     });
 
     trace(coasts);
-    ctx.strokeStyle = 'rgba(246,190,150,.55)'; ctx.lineWidth = 1.4 * scale; ctx.stroke();
+    ctx.strokeStyle = 'rgba(240,130,76,.55)'; ctx.lineWidth = 1.4 * scale; ctx.stroke();
 
     // Edge, lit from the upper left
     const rim = ctx.createLinearGradient(0, 0, px, px);
-    rim.addColorStop(0, 'rgba(248,190,150,.7)'); rim.addColorStop(.6, 'rgba(240,170,125,.25)'); rim.addColorStop(1, 'rgba(240,170,125,.1)');
+    rim.addColorStop(0, 'rgba(240,130,76,.7)'); rim.addColorStop(.6, 'rgba(240,130,76,.25)'); rim.addColorStop(1, 'rgba(240,130,76,.1)');
     ctx.strokeStyle = rim; ctx.lineWidth = 1.8 * scale;
     ctx.beginPath(); ctx.arc(c, c, r, 0, 7); ctx.stroke();
   };
