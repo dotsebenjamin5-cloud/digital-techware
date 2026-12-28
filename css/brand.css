@@ -10,7 +10,7 @@ body { background: #fff6ee; }
   .btn:not(.line):hover, .path .btn:hover, #form .btn:hover, .top.light .btn:hover, .wa-go:hover { background: #5f1d66; border-color: #5f1d66; color: #fff; }
   .hero .btn:not(.line):hover, .top:not(.light) .btn:hover, .digital .btn:not(.line):hover, .isle .btn:hover, .result .btn:hover, .statement .btn:hover { background: #fff; border-color: #fff; color: #5f1d66; }
 }
-.live svg, .card:is(:hover, :focus-visible) svg { stroke: #fff; }
+.live svg { stroke: #fff; }
 .redo, .redo h3, .redo p, .redo li, .reply, .qsteps li::before { color: #fff; }
 .redo .btn:not(.line) { background: #5f1d66; border-color: #5f1d66; }
 .redo li::before { border-color: #fff; }
@@ -24,7 +24,7 @@ body { background: #fff6ee; }
 .redo .btn:not(.line) { background: #cb491a; border-color: #cb491a; }
 .redo .btn:not(.line):hover { background: #fff; border-color: #fff; color: #5f1d66; }
 .digital { color: #5f1d66; background: linear-gradient(110deg, #fff6ee, #fff6ee); }
-.digital::before { background-image: radial-gradient(circle, #cb491a4d 1.2px, transparent 1.8px); }
+.digital::before { display: none; }
 .digital h2 + p, .live small { color: #5a4058; }
 .digital .btn.line { background: transparent; border-color: #5f1d66; color: #5f1d66; }
 .digital .btn:hover, .digital .btn:not(.line):hover, .digital .btn.line:hover { background: #5f1d66; border-color: #5f1d66; color: #fff; }
@@ -32,9 +32,9 @@ body { background: #fff6ee; }
 .digital .link { background: repeating-linear-gradient(90deg, #cb491a99 0 5px, transparent 5px 10px); }
 .digital .paper { background-color: #fff; box-shadow: 0 14px 24px -14px #5f1d6680; }
 .digital :focus-visible { outline-color: #5f1d66; }
-.contact { background: radial-gradient(760px 46% at 0 50%, #cb491a66, transparent), linear-gradient(118deg, #5f1d66, #5f1d66 70%); }
-.statement { background: radial-gradient(760px 560px at 100% 100%, #cb491a80, transparent), linear-gradient(118deg, #5f1d66, #5f1d66 70%); }
-body .sv-cta { background: radial-gradient(60% 120% at 0 100%, #cb491a80, transparent), #5f1d66; }
+.contact { background: #5f1d66; }
+.statement { background: #5f1d66; }
+body .sv-cta { background: #5f1d66; }
 body .sv-hero .btn:not(.line), body .sv-cta .btn:not(.line) { background: #cb491a; border-color: #cb491a; color: #fff; }
 body .sv-hero .btn:not(.line):hover, body .sv-cta .btn:not(.line):hover { background: #fff; border-color: #fff; color: #5f1d66; }
 .services { padding-top: clamp(72px, 8vw, 112px); }
@@ -48,3 +48,10 @@ body .sv-hero .btn:not(.line):hover, body .sv-cta .btn:not(.line):hover { backgr
 .chat-open, .picks button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .chat-open, .chat-open:hover, .chat-open:active { transition: bottom .3s, background .3s, border-color .3s, visibility .25s; }
 .chat-open img { transform: none !important; -webkit-user-drag: none; }
+
+/* SOFT TILES (neumorphism): gently raised shapes, on cream sections only */
+.paths .path:not(.redo), .digital .live, .sv-feats li { border: 0; background: #fff6ee; box-shadow: 10px 12px 26px -6px #d9bfae99, -10px -10px 22px #ffffff, inset 0 1px 0 #ffffff; }
+.paths .path:not(.redo) .btn.line { background: transparent; border-color: #5f1d66; color: #5f1d66; }
+.paths .path:not(.redo) .btn.line:hover { background: #5f1d66; color: #ffffff; }
+.isle .btn.line { background: transparent; border-color: #ffffffb3; color: #ffffff; }
+@media (hover: hover) { .isle .btn.line:hover, footer .btn.line:hover { background: #ffffff; border-color: #ffffff; color: #5f1d66; } }

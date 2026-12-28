@@ -59,6 +59,8 @@
       else open.focus({ preventScroll: true });
     };
     open.addEventListener('click', () => toggle(box.hidden));
+    // Any link marked data-chat opens the chat (the footer button on the home and contact pages)
+    document.querySelectorAll('[data-chat]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toggle(true); }));
     box.querySelector('.chat-shut').addEventListener('click', () => toggle(false));
     box.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
   }

@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1227182811">
-<link rel="stylesheet" href="css/brand.css?v=1227182811">
+<link rel="stylesheet" href="css/styles.css?v=1227185717">
+<link rel="stylesheet" href="css/brand.css?v=1227185717">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Techware","description":"Website design, redesign and ongoing website care for businesses."}
@@ -53,7 +53,7 @@
   <div class="banner">
     <div class="slide on">
     <picture>
-      <source media="(max-width: 960px)" srcset="images/hero-phone.webp?c=5" width="1080" height="930">
+      <source media="(max-width: 960px)" srcset="images/hero-phone.webp?c=6" width="1080" height="930">
       <img src="images/hero-wide.webp?c=5" width="2208" height="1282" alt="A laptop and a phone showing website designs, in front of a slowly turning globe" fetchpriority="high">
     </picture>
     <canvas id="globe" aria-hidden="true"></canvas>
@@ -157,60 +157,42 @@
 </section>
 <!-- ========== END OF HERO SLIDING BANNER ========== -->
 
-<!-- ========== OUR SOLUTIONS SECTION: "Delivering excellence across 8 core capabilities" ========== -->
+<!-- ========== OUR SOLUTIONS SECTION: a bento grid, tiles of different sizes ========== -->
 <section class="offer" id="solutions">
-  <svg class="traces one" viewBox="0 0 380 440" aria-hidden="true"><g class="wire"><path d="M0 60H96l44 44h120"/><path d="M0 104H70l60 60h64"/><path d="M0 214H58l38-38h54"/><path d="M0 262H110l34 34h70"/><path d="M168 0v36l30 30h96"/><path d="M236 0v22l20 20h110"/><path d="M0 330H40l34 34v66"/></g><g class="pulse"><path pathLength="100" d="M0 60H96l44 44h120"/><path pathLength="100" d="M0 262H110l34 34h70"/><path pathLength="100" d="M168 0v36l30 30h96"/></g><circle class="t" cx="260" cy="104" r="5"/><circle class="g" cx="194" cy="164" r="5"/><circle class="t" cx="150" cy="176" r="5"/><circle class="g" cx="214" cy="296" r="5"/><circle class="g" cx="294" cy="66" r="5"/><circle class="t" cx="366" cy="42" r="5"/><circle class="t" cx="74" cy="430" r="5"/></svg>
-  <svg class="traces two" viewBox="0 0 380 440" aria-hidden="true"><g class="wire"><path d="M0 60H96l44 44h120"/><path d="M0 104H70l60 60h64"/><path d="M0 214H58l38-38h54"/><path d="M0 262H110l34 34h70"/><path d="M168 0v36l30 30h96"/><path d="M236 0v22l20 20h110"/><path d="M0 330H40l34 34v66"/></g><g class="pulse"><path pathLength="100" d="M0 60H96l44 44h120"/><path pathLength="100" d="M0 262H110l34 34h70"/><path pathLength="100" d="M168 0v36l30 30h96"/></g><circle class="t" cx="260" cy="104" r="5"/><circle class="g" cx="194" cy="164" r="5"/><circle class="t" cx="150" cy="176" r="5"/><circle class="g" cx="214" cy="296" r="5"/><circle class="g" cx="294" cy="66" r="5"/><circle class="t" cx="366" cy="42" r="5"/><circle class="t" cx="74" cy="430" r="5"/></svg>
   <div class="wrap">
-    <h2 class="up">Delivering excellence across 8 core capabilities</h2>
+    <h2 class="up">Websites, apps and security, built for your business</h2>
     <div class="cards">
-      <a class="card up" href="business-websites.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M6 6.5h.01M8.5 6.5h.01M7 13h5M7 16.5h3"/><rect x="14.5" y="12.5" width="3.5" height="4" rx=".6"/></svg>
-        <h3>Business websites</h3>
-        <p>A site designed around your business, with pages you can update yourself.</p>
-        <span class="go">See business websites</span>
+      <a class="card big up" href="business-websites.html">
+        <span class="fig" data-fig="laptop" aria-hidden="true"></span>
+        <span class="say"><h3>Business websites</h3><span class="gist">Designed around your business, and easy for you to update.</span></span>
       </a>
       <a class="card up" href="ui-ux-design.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 0l.5.500a2.100 2.100 0 0 1 0 3L8.500 19z"/><path d="M14.500 6l3.500 3.500M13 20.500h7"/></svg>
-        <h3>UI/UX design</h3>
-        <p>Screens sketched, tested and refined until your customers find their way without thinking.</p>
-        <span class="go">See UI/UX design</span>
+        <span class="fig" data-fig="exploded" aria-hidden="true"></span>
+        <span class="say"><h3>UI/UX design</h3><span class="gist">Screens people understand</span></span>
       </a>
       <a class="card up" href="online-shops.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12.5H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg>
-        <h3>Online shops</h3>
-        <p>Product pages, a simple checkout and secure payments, set up so orders are easy to manage.</p>
-        <span class="go">See online shops</span>
+        <span class="fig" data-fig="basket" aria-hidden="true"></span>
+        <span class="say"><h3>Online shops</h3><span class="gist">Sell at any hour</span></span>
       </a>
-      <a class="card up" href="mobile-apps.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 5h3M11 18.5h2"/></svg>
-        <h3>Mobile apps</h3>
-        <p>Apps for iPhone and Android that connect to the systems you already use.</p>
-        <span class="go">See mobile apps</span>
+      <a class="card wide up" href="mobile-apps.html">
+        <span class="fig" data-fig="phone" aria-hidden="true"></span>
+        <span class="say"><h3>Mobile apps</h3><span class="gist">iPhone and Android apps that connect to the systems you use.</span></span>
       </a>
       <a class="card up" href="web-apps.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M9 20.5h6M12 16.5v4M7 13v-2M10.5 13V8.5M14 13v-3M17 13V7.5"/></svg>
-        <h3>Web apps</h3>
-        <p>Booking systems, customer portals and dashboards that take manual work off your team.</p>
-        <span class="go">See web apps</span>
+        <span class="fig" data-fig="terminal" aria-hidden="true"></span>
+        <span class="say"><h3>Web apps</h3><span class="gist">Bookings and dashboards</span></span>
       </a>
       <a class="card up" href="custom-crm.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><circle cx="8.500" cy="10" r="2"/><path d="M5.500 16c.3-2 1.500-3 3-3s2.700 1 3 3M14.500 9h3.500M14.500 12.500h3.500M14.500 16h2"/></svg>
-        <h3>Custom CRMs</h3>
-        <p>One place for your customers, orders and daily tasks, shaped around how you work.</p>
-        <span class="go">See custom CRMs</span>
+        <span class="fig" data-fig="hub" aria-hidden="true"></span>
+        <span class="say"><h3>Custom CRMs</h3><span class="gist">Every customer in one place</span></span>
       </a>
       <a class="card up" href="cybersecurity.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2.500"/></svg>
-        <h3>Cybersecurity</h3>
-        <p>Secure logins, encrypted connections and careful updates that protect your business and customers.</p>
-        <span class="go">See cybersecurity</span>
+        <span class="fig" data-fig="padlock" aria-hidden="true"></span>
+        <span class="say"><h3>Cybersecurity</h3><span class="gist">Logins, updates, backups</span></span>
       </a>
       <a class="card up" href="support-and-care.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.4-7.5-10.4V5.6L12 3l7.5 2.6v5C19.5 16.600 12 21 12 21z"/><path d="M8.500 11.800l2.500 2.500 4.500-4.800"/></svg>
-        <h3>Support and care</h3>
-        <p>Updates, fixes, backups and improvements that keep your site working after launch.</p>
-        <span class="go">See support and care</span>
+        <span class="fig" data-fig="loupe" aria-hidden="true"></span>
+        <span class="say"><h3>Support and care</h3><span class="gist">Looked after once live</span></span>
       </a>
     </div>
   </div>
@@ -224,21 +206,21 @@
     <div class="paths">
       <article class="path fresh up">
         <h3>I need a new website</h3>
-        <p>Starting out, or getting by on social media? We plan, design and build the whole thing.</p>
-        <ul><li>Pages planned for your customers</li><li>A design made just for you</li><li>Works on phones and computers</li><li>Easy ways to call, book or buy</li></ul>
-        <a class="btn" href="#contact" data-type="New website">Plan my new site</a>
+        <p>We plan, design and build the whole thing.</p>
+        <ul><li>Pages planned for your customers</li><li>A design made just for you</li><li>Works on phones and computers</li></ul>
+        <a class="btn line" href="#contact" data-type="New website">Plan my new site</a>
       </article>
       <article class="path redo up">
         <h3>I need a redesign</h3>
-        <p>Your site looks its age or doesn’t bring in enquiries. We keep what works and rebuild the rest.</p>
-        <ul><li>A review of what works now</li><li>A fresh look that’s still you</li><li>Content tidied and moved over</li><li>Old links that keep working</li></ul>
+        <p>We keep what works and rebuild the rest.</p>
+        <ul><li>A review of what works now</li><li>A fresh look that’s still you</li><li>Content tidied and moved over</li></ul>
         <a class="btn" href="#contact" data-type="Redesign">Refresh my site</a>
       </article>
       <article class="path hand up">
         <h3>Already live and just need a hand?</h3>
-        <p>We take on smaller jobs too, from a single fix to monthly care.</p>
-        <ul><li>Updates and new pages</li><li>Fixes when something breaks</li><li>Speed improvements</li><li>Regular upkeep</li></ul>
-        <a class="btn" href="#contact" data-type="Updates and care">Ask about updates</a>
+        <p>From a single fix to monthly care.</p>
+        <ul><li>Updates and new pages</li><li>Fixes when something breaks</li><li>Speed improvements</li></ul>
+        <a class="btn line" href="#contact" data-type="Updates and care">Ask about updates</a>
       </article>
     </div>
   </div>
@@ -250,7 +232,7 @@
   <div class="wrap">
     <div class="up">
       <h2>Your customers are already online. Is your business?</h2>
-      <p>Paper, phone calls and passing trade only take a business so far. Going digital lets people find you, book and pay at any hour, and gives you back the time you spend on admin.</p>
+      <p>Let people find you, book and pay at any hour.</p>
       <div class="acts">
         <a class="btn" href="#contact" data-type="New website">Take my business online</a>
         <a class="btn line" href="#checkup">Check my current site</a>
@@ -303,19 +285,14 @@
       <button type="button" class="shot left" aria-label="Show Elegant &amp; Premium"><img src="images/screen-elegant-laptop.webp?c=4" width="620" height="1224" alt="" loading="lazy"></button>
     </div>
     <div class="captions" aria-live="polite">
-      <div class="on"><h3>Minimal &amp; Clean</h3><p>Light, airy layouts with refined typography and generous white space.</p></div>
-      <div><h3>Bold &amp; Modern</h3><p>Strong colors, big visuals and dynamic layouts that demand attention.</p></div>
-      <div><h3>Elegant &amp; Premium</h3><p>Sophisticated design, rich details and a refined feel that builds trust.</p></div>
+      <div class="on"><h3>Minimal &amp; Clean</h3><p>Light and airy, with room to breathe.</p></div>
+      <div><h3>Bold &amp; Modern</h3><p>Strong colors and big pictures.</p></div>
+      <div><h3>Elegant &amp; Premium</h3><p>Rich details that build trust.</p></div>
     </div>
     <div class="turn">
       <button type="button" aria-label="Previous style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" aria-label="Next style"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <ul class="values up">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.500c.6 5 2.500 7 7.500 7.500-5 .6-7 2.500-7.500 7.500-.6-5-2.500-7-7.500-7.500 5-.6 7-2.500 7.500-7.500zM19 3v4M17 5h4M19.500 17.500v3M18 19h3"/></svg>User-Centered</li>
-      <li class="gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 9.500A9 9 0 1 1 14.500 3.400M16.500 10.800A5 5 0 1 1 13.200 7.200M12 12l7.500-7.500M17 4.500V7h2.500"/><circle cx="12" cy="12" r="1"/></svg>Performance Driven</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 7l-5 5 5 5M16.500 7l5 5-5 5M14 4.500l-4 15"/></svg>Pixel Perfect</li>
-    </ul>
   </div>
 </section>
 <!-- ========== END OF OUR STYLE SECTION ========== -->
@@ -336,7 +313,7 @@
         <h3>Startup</h3>
         <p>Up to 5 pages</p>
         <button class="more" type="button" aria-expanded="false" aria-controls="facts-startup">What’s included</button>
-        <a class="btn" href="#contact" data-type="New website" data-pack="Startup">Choose Startup</a>
+        <a class="btn line" href="#contact" data-type="New website" data-pack="Startup">Choose Startup</a>
       </article>
       <article class="isle up">
         <div class="isle-view">
@@ -346,7 +323,7 @@
         <h3>Entrepreneur</h3>
         <p>Up to 3 pages</p>
         <button class="more" type="button" aria-expanded="false" aria-controls="facts-entrepreneur">What’s included</button>
-        <a class="btn" href="#contact" data-type="New website" data-pack="Entrepreneur">Choose Entrepreneur</a>
+        <a class="btn line" href="#contact" data-type="New website" data-pack="Entrepreneur">Choose Entrepreneur</a>
       </article>
       <article class="isle up">
         <div class="isle-view">
@@ -356,7 +333,7 @@
         <h3>Idea</h3>
         <p>1 page</p>
         <button class="more" type="button" aria-expanded="false" aria-controls="facts-idea">What’s included</button>
-        <a class="btn" href="#contact" data-type="New website" data-pack="Idea">Choose Idea</a>
+        <a class="btn line" href="#contact" data-type="New website" data-pack="Idea">Choose Idea</a>
       </article>
     </div>
   </div>
@@ -373,11 +350,11 @@
       </div>
     </div>
     <div class="qs up">
-      <details open><summary>How much does a website cost?</summary><p>It depends on the number of pages, what the site has to do (bookings and online shops take more work than information pages) and how much content is ready. Tell us what you need and we’ll send a written quote before any work starts.</p></details>
-      <details><summary>How long does it take?</summary><p>A few pages is much quicker than a shop with hundreds of products. The quote includes a schedule. The thing that most often slows a project down is waiting for text and photos, so we’ll tell you early what we need.</p></details>
-      <details><summary>Will a redesign hurt my place in Google?</summary><p>Rankings can shift after any big change, and nobody can promise a position. We lower the risk by keeping the content that already does well, redirecting old page addresses to the new ones and checking for broken links at launch.</p></details>
+      <details open><summary>How much does a website cost?</summary><p>It depends on the number of pages and what the site has to do. Tell us what you need and we’ll send a written quote before any work starts.</p></details>
+      <details><summary>How long does it take?</summary><p>A few pages is much quicker than a large shop. Your quote includes a schedule, and we’ll tell you early which text and photos we need.</p></details>
+      <details><summary>Will a redesign hurt my place in Google?</summary><p>Rankings can shift after any big change, and nobody can promise a position. We lower the risk by keeping what already does well and redirecting your old page addresses.</p></details>
       <details><summary>Do I need to have the words and pictures ready?</summary><p>No. Bring what you have and we’ll help you work out what’s missing and how to get it.</p></details>
-      <details><summary>Can I update the site myself?</summary><p>Yes, if you’d like to. Tell us at the start what you expect to change often, such as prices, news or photos, and we’ll build it so you can.</p></details>
+      <details><summary>Can I update the site myself?</summary><p>Yes. Tell us what you expect to change often, such as prices or photos, and we’ll build it so you can.</p></details>
     </div>
   </div>
 </section>
@@ -387,7 +364,7 @@
   <div class="wrap">
     <div class="pitch-in up">
       <h2>Tell us what you’re planning</h2>
-      <p>A few lines is enough to start. We’ll reply with questions or a quote, and there’s no obligation.</p>
+      <p>A few lines is enough to start, and there’s no obligation.</p>
       <div class="direct" id="direct"></div>
     </div>
     <div class="qbrief up" id="brief" aria-hidden="true">
@@ -445,7 +422,7 @@
   <div class="wrap">
     <a class="logo" href="#top"><img src="images/logo-light.svg?c=3" width="990" height="200" alt="Digital Techware" loading="lazy"></a>
     <h2>Ready when you are.</h2>
-    <a class="btn" href="#contact">Start your project</a>
+    <a class="btn" href="#contact" data-chat>Chat with us</a>
     <nav aria-label="Footer">
       <ul>
         <li><a href="#solutions">Solutions</a></li>
@@ -464,15 +441,16 @@
 
 <div class="dock" id="dock"><a class="btn" href="#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1227182811"></script>
-<script src="js/menu.js?v=1227182811"></script>
-<script src="js/enquiry.js?v=1227182811"></script>
-<script src="js/main.js?v=1227182811"></script>
-<script src="js/globe-data.js?v=1227182811"></script>
-<script src="js/packages.js?v=1227182811"></script>
-<script src="js/banner.js?v=1227182811"></script>
-<script src="js/slides.js?v=1227182811"></script>
-<script src="js/footer.js?v=1227182811"></script>
-<script src="js/chat.js?v=1227182811"></script>
+<script src="js/config.js?v=1227185717"></script>
+<script src="js/menu.js?v=1227185717"></script>
+<script src="js/enquiry.js?v=1227185717"></script>
+<script src="js/main.js?v=1227185717"></script>
+<script src="js/globe-data.js?v=1227185717"></script>
+<script src="js/drawings.js?v=1227185717" defer></script>
+<script src="js/packages.js?v=1227185717"></script>
+<script src="js/banner.js?v=1227185717"></script>
+<script src="js/slides.js?v=1227185717"></script>
+<script src="js/footer.js?v=1227185717"></script>
+<script src="js/chat.js?v=1227185717"></script>
 </body>
 </html>

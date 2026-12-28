@@ -32,7 +32,7 @@
       ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.stroke();
     };
     ctx.clearRect(0, 0, w, h); ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = '#4d1553'; ctx.shadowColor = '#ff9a5e'; ctx.shadowBlur = 34; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = '#4d1553'; ctx.shadowColor = '#ff9a5e'; ctx.shadowBlur = 16; ctx.fill(); ctx.shadowBlur = 0;
     grid.forEach(line => path(line, '#ff9a5e26', 1));
     const s = Math.max(1.6, r / 210); ctx.fillStyle = '#ff9a5e';
     for (const p of land) { const q = turn(p); if (q[2] > .02 && q[1] < h) { ctx.globalAlpha = .35 + q[2] * .65; ctx.fillRect(q[0] - s / 2, q[1] - s / 2, s, s); } }

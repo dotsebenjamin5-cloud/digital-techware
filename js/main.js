@@ -31,22 +31,6 @@
     $('#sendcheck').hidden = !n;
   });
 
-  /* Soft light that follows the cursor across the solution cards */
-  $$('.card').forEach(card => card.addEventListener('pointermove', e => {
-    const box = card.getBoundingClientRect();
-    card.style.setProperty('--mx', e.clientX - box.left + 'px');
-    card.style.setProperty('--my', e.clientY - box.top + 'px');
-  }));
-
-  /* Gold dots around the cursor in the Our Solutions section */
-  const offer = $('.offer');
-  offer.addEventListener('pointermove', e => {
-    const box = offer.getBoundingClientRect();
-    offer.style.setProperty('--ox', e.clientX - box.left + 'px');
-    offer.style.setProperty('--oy', e.clientY - box.top + 'px');
-  });
-
-
   /* Sections that keep moving rest while they are off screen */
   if ('IntersectionObserver' in window) {
     const rest = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle('away', !e.isIntersecting)));
