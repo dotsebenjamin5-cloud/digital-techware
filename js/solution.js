@@ -164,4 +164,44 @@
       else tell('There they all are', 'If an email makes you hurry, stop. Then go to the company’s own website yourself.');
     });
   }
+
+  /* Web apps: one bike repair seen by the customer, the mechanic and the owner. All invented, nothing is sent */
+  const desk = $('.wk-app');
+  if (desk) {
+    const view = $('.wk-view', desk), who = $$('.wk-who button', desk), list = $('.wk-log ul', desk), next = $('.wk-next', desk);
+    let me = 'priya', stage = 0, job = 'Squeaky brakes';
+    const did = ['', 'Sent Priya a confirmation and put her bike on Dan’s list.', 'Showed Priya that work has started.', 'Told Priya her bike is ready.', 'Filed the job and finished Lena’s daily report.'];
+    const news = [[], ['dan', 'lena'], ['priya', 'lena'], ['priya', 'lena'], ['dan', 'lena']];
+    const hint = () => [
+      'You’re Priya. Tell the shop what’s wrong.',
+      me === 'dan' ? 'You’re Dan. Start on Priya’s bike.' : 'It’s booked. Now be Dan, the mechanic.',
+      me === 'dan' ? 'Tap “Finished” when the bike’s done.' : 'Work has started. Be Dan again to finish it.',
+      me === 'priya' ? 'It’s ready. Go and collect it.' : 'All fixed. Be Priya again.',
+      me === 'lena' ? 'The day added itself up, and nobody typed anything twice.' : 'Now be Lena. See how her day looks.'][stage];
+    const screens = {
+      priya: () => stage === 0
+        ? `<h4>What’s wrong with your bike?</h4><div class="wk-pick">${['Squeaky brakes', 'Flat tyre', 'Full service'].map(t => `<label><input type="radio" name="wk-job" value="${t}"${t === job ? ' checked' : ''}>${t}</label>`).join('')}</div><button type="button" class="wk-do">Book it in</button>`
+        : `<h4>${['', 'Thanks, Priya', 'Dan’s on it', 'Your bike’s ready', 'Enjoy the ride'][stage]}</h4><ol class="wk-track">${['Booked in', 'Being fixed', 'Ready to collect'].map((t, i) => `<li${i < stage ? ' class="past"' : ''}>${t}</li>`).join('')}</ol>${stage === 3 ? '<button type="button" class="wk-do">I’ve collected it</button>' : `<p>${['', 'We’ll let you know as soon as Dan starts.', 'No need to ring. This page updates itself.', '', 'Bike collected. See you next time.'][stage]}</p>`}`,
+      dan: () => `<h4>Today’s jobs</h4><ul class="wk-jobs">${stage ? `<li class="hers"><span><b>Priya, blue bike</b><small>${job}</small></span>${stage < 3 ? `<button type="button" class="wk-do">${stage === 1 ? 'Start' : 'Finished'}</button>` : `<em>${stage === 3 ? 'Ready' : 'Collected'}</em>`}</li>` : ''}<li><span><b>Mr Okafor, red bike</b><small>Flat tyre</small></span><em>Ready</em></li><li><span><b>Tom, folding bike</b><small>New gears</small></span><em>Waiting for parts</em></li></ul>`,
+      lena: () => { const n = [1 + (stage === 1), +(stage === 2), 1 + (stage === 3)], fixed = 4 + (stage >= 3), hot = stage && stage < 4 ? stage - 1 : -1;
+        return `<h4>The shop today</h4><div class="wk-sums">${['Waiting', 'Being fixed', 'Ready'].map((t, i) => `<div${i === hot ? ' class="hot"' : ''}><b>${n[i]}</b><span>${t}</span></div>`).join('')}</div><h5>Bikes fixed this week</h5><div class="wk-week">${[['Mon', 6], ['Tue', 4], ['Wed', 7], ['Thu', 5], ['Today', fixed]].map(([d, v]) => `<div>${v}<i style="height:${v * 12}px"></i>${d}</div>`).join('')}</div>`; }
+    };
+    const show = () => {
+      who.forEach(b => { const on = b.dataset.who === me; b.setAttribute('aria-pressed', on); if (on) b.classList.remove('wk-new'); });
+      view.innerHTML = screens[me](); next.textContent = hint();
+    };
+    const logged = () => {
+      list.replaceChildren(...(stage ? did.slice(1, stage + 1) : ['Nothing yet. Book the bike in.']).map(t => Object.assign(document.createElement('li'), { textContent: t, className: stage ? '' : 'none' })));
+      $('.again', desk)?.remove();
+      if (stage === 4) { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'again', textContent: 'Start again' }); b.onclick = () => { stage = 0; me = 'priya'; job = 'Squeaky brakes'; who.forEach(x => x.classList.remove('wk-new')); logged(); show(); }; $('.wk-log', desk).append(b); }
+    };
+    who.forEach(b => b.addEventListener('click', () => { me = b.dataset.who; show(); }));
+    view.addEventListener('change', e => { job = e.target.value; });
+    view.addEventListener('click', e => {
+      if (!e.target.closest('.wk-do')) return;
+      stage++; who.forEach(b => { if (news[stage].includes(b.dataset.who)) b.classList.add('wk-new'); });
+      logged(); show(); view.focus({ preventScroll: true });
+    });
+    logged(); show();
+  }
 }

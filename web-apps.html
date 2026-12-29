@@ -7,18 +7,18 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web apps | Digital Techware</title>
-<meta name="description" content="Custom web apps such as booking systems, customer portals and dashboards that take repetitive work off your team.">
+<meta name="description" content="Web apps for growing businesses: bookings, jobs and customers in one place, open in any browser. Try a small example app as the customer, the mechanic and the owner.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Web apps | Digital Techware">
-<meta property="og:description" content="Custom web apps such as booking systems, customer portals and dashboards that take repetitive work off your team.">
+<meta property="og:description" content="Web apps for growing businesses: bookings, jobs and customers in one place, open in any browser. Try a small example app as the customer, the mechanic and the owner.">
 <link rel="icon" href="images/icon.png?c=3" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1228181930">
-<link rel="stylesheet" href="css/brand.css?v=1228181930">
-<link rel="stylesheet" href="css/solutions.css?v=1228181930">
+<link rel="stylesheet" href="css/styles.css?v=1228182859">
+<link rel="stylesheet" href="css/brand.css?v=1228182859">
+<link rel="stylesheet" href="css/solutions.css?v=1228182859">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="top" style="--a:#5f1d66;--b:#cb491a">
@@ -46,64 +46,81 @@
 
 <main id="main">
 <!-- ========== WEB APPS: OPENING ========== -->
-<section class="sv-hero" data-dark>
+<section class="sv-hero wb-hero" data-dark>
   <div class="wrap">
     <div>
       <a class="sv-back" href="index.html#solutions">All solutions</a>
-      <h1>Swap the spreadsheets for something better</h1>
-      <p>We build booking systems, customer portals and dashboards that run in any browser and take repetitive work off your team.</p>
-      <div class="acts"><a class="btn" href="index.html?need=Web%20or%20mobile%20app#contact">Start your project</a><a class="btn line" href="#included">See what’s included</a></div>
+      <h1>Your business has outgrown its spreadsheet</h1>
+      <p>We build web apps around the way you already work: bookings, jobs and customers in one place, open in any browser.</p>
+      <div class="acts"><a class="btn" href="index.html?need=Web%20or%20mobile%20app#contact">Start your project</a><a class="btn line" href="#try">Try a small one</a></div>
     </div>
-    <div class="sv-pic"><img src="images/sol-webapps.webp?c=4" width="1040" height="800" alt="A laptop on a table showing charts and tables" fetchpriority="high">
-      <div class="sv-note" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></svg><span><b>Report ready</b>No copying and pasting</span></div><div class="sv-note" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg><span><b>Booked online</b>Added to the calendar</span></div>
+    <div class="sv-pic wb-pic sh-pic"><img src="images/work-mechanic.webp?c=1" width="1000" height="831" alt="A smiling bike mechanic at work in his repair shop" fetchpriority="high">
+      <div class="wk-day" aria-hidden="true"><b>Today’s repairs</b><span class="ok">Priya<em>Ready</em></span><span class="on">Mr Okafor<em>Being fixed</em></span><span>Tom<em>Waiting</em></span></div>
+      <div class="sv-note" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>Brakes fixed</b>Priya’s been told</span></div>
     </div>
   </div>
 </section>
 
-<!-- ========== WHY IT MATTERS ========== -->
-<section class="sv-why">
+<!-- ========== THE SPREADSHEET EVERYONE KNOWS (invented names) ========== -->
+<section class="wk-mess">
   <div class="wrap">
-    <div class="sv-photo up"><img src="images/sol-webapps-2.webp?c=4" width="1040" height="800" alt="Three colleagues talking beside their desks in an office" loading="lazy"></div>
-    <div class="up"><h2>When off-the-shelf tools don’t quite fit</h2><p>Most businesses run on a mix of spreadsheets, emails and one person who knows how it all works. It does the job until you get busy.</p>
-      <h3>This is for you if</h3><ul class="sv-ticks"><li>The same details get typed in more than once</li><li>Customers have to ring to book or check progress</li><li>You pay for several tools that don’t talk to each other</li></ul></div>
+    <div class="up"><h2>You know this spreadsheet</h2><p>It started as a quick list. Now the whole business leans on it, and only one person really knows how it works.</p>
+      <img src="images/work-puzzle.webp?c=1" width="900" height="600" alt="Two colleagues puzzling over something on a laptop" loading="lazy"></div>
+    <div class="wk-sheet up" role="img" aria-label="A messy spreadsheet of bike repairs, with the same customers listed twice, missing answers and an error">
+      <div class="wk-file">Repairs FINAL v7 (use this one)</div>
+      <div class="wk-grid"><b></b><b>A</b><b>B</b><b>C</b><b>D</b><b>E</b><b>1</b><strong>Name</strong><strong>Bike</strong><strong>Problem</strong><strong>Done?</strong><strong>Paid</strong><b>2</b><span>Priya S</span><span>blue one</span><span>brakes squeek</span><span class="c-y">??</span><span></span><b>3</b><span>Mr Okafor</span><span>red</span><span>puncture</span><span class="c-g">yes</span><span>yes?</span><b>4</b><span class="c-y">PRIYA SHAH</span><span>Blue</span><span>brakes</span><span>ask Dan</span><span class="c-r">#REF!</span><b>5</b><span>Tom</span><span>folding??</span><span>gears</span><span>no</span><span></span><b>6</b><span class="c-r">?????</span><span>black</span><span></span><span class="c-o">collected?</span><span>40</span><b>7</b><span>Okafor</span><span>red</span><span>puncture</span><span class="c-g">DONE</span><span class="c-r">no</span></div>
+      <div class="wk-tabs"><span>Sheet1</span><span>DO NOT DELETE</span><span>March old</span></div>
+      <i class="wk-tag t1">Is this the same Priya?</i><i class="wk-tag t2">Dan’s on holiday</i><i class="wk-tag t3">Whose bike is this?</i>
+    </div>
   </div>
 </section>
 
-<!-- ========== HOW IT LOOKS IN PRACTICE ========== -->
-<section class="sv-show">
+<!-- ========== TRY IT: one repair seen by three people. Nothing is really booked or sent (see js/solution.js) ========== -->
+<section class="sv-show" id="try">
   <div class="wrap">
-    <div class="sv-head up"><h2>The same job, with less running around</h2><p>Here’s how a few everyday tasks can change.</p></div>
-    <div class="sv-swap up"><table><thead><tr><th scope="col">The task</th><th scope="col">Before</th><th scope="col">With a web app</th></tr></thead><tbody>
-      <tr><th scope="row">Taking a booking</th><td>A phone call, a diary and a text to confirm</td><td>The customer picks a time and gets a confirmation</td></tr>
-      <tr><th scope="row">Checking progress</th><td>“I’ll find out and call you back”</td><td>They sign in and see it for themselves</td></tr>
-      <tr><th scope="row">Weekly report</th><td>Copying figures between spreadsheets</td><td>Open the dashboard</td></tr>
-      <tr><th scope="row">Getting approval</th><td>A long email chain nobody can find later</td><td>One button, with a record of who approved it</td></tr>
-    </tbody></table></div>
+    <div class="sv-head up"><h2>Now type it in once</h2><p>Follow one repair through a small example app. You get to be everybody.</p></div>
+    <div class="wk-app up">
+      <div class="wk-who" role="group" aria-label="Choose who you are">
+        <button type="button" aria-pressed="true" data-who="priya"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c0-4.200 3.400-6.500 7.500-6.500s7.500 2.300 7.500 6.500"/></svg><span><b>Priya</b><small>Customer</small></span></button>
+        <button type="button" aria-pressed="false" data-who="dan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 5.700-4.300L17.500 5l1.500 1.500 2.800-2.700a4.500 4.500 0 0 1-6 5.700L7 18.300a2.100 2.100 0 0 1-3-3l8.800-8.800"/></svg><span><b>Dan</b><small>Mechanic</small></span></button>
+        <button type="button" aria-pressed="false" data-who="lena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></svg><span><b>Lena</b><small>Owner</small></span></button>
+      </div>
+      <div class="wk-screen"><div class="wk-bar" aria-hidden="true"><i></i><i></i><i></i><span>Spoke &amp; Chain, a made-up shop</span></div><div class="wk-view" tabindex="-1"></div></div>
+      <div class="wk-log" aria-live="polite"><p class="wk-next"></p><h3>What the app did by itself</h3><ul></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== OTHER BUSINESSES ========== -->
+<section class="wk-more">
+  <div class="wrap">
+    <div class="sv-head up"><h2>It doesn’t have to be bikes</h2><p>If people do it in steps, an app can probably carry it.</p></div>
+    <ul class="wk-tiles up"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><h3>A music school</h3><p>Parents book lessons and see what to practise this week.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l-3 9M8 12h7l2.500 9h-12z M9.500 17v4M13.500 17v4"/></svg><h3>A cleaning company</h3><p>Everyone’s shifts, addresses and keys, on the phone in their pocket.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg><h3>A letting agent</h3><p>Tenants report a leak with a photo, then follow the repair.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8.500 4.500v9L12 21l-8.500-4.500v-9zM3.500 7.500L12 12l8.500-4.500M12 12v9"/></svg><h3>A wholesaler</h3><p>Shops place their own orders, at midnight if they like.</p></li></ul>
   </div>
 </section>
 
 <!-- ========== WHAT'S INCLUDED ========== -->
-<section class="sv-get" id="included">
+<section class="sv-get wb-get" id="included">
   <div class="wrap">
-    <div class="sv-head up"><h2>What we can include</h2></div>
+    <div class="sv-head up"><h2>What your app can do</h2><p>Start with one of these. Add the rest when you’re ready.</p></div>
     <div class="sv-bento"><div class="sv-draw up"><span class="fig" data-fig="terminal" data-play="1" aria-hidden="true"></span></div>
-    <ul class="sv-feats"><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg><h3>Booking systems</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.7 3.500 2.700 3.500 5.500"/></svg><h3>Customer portals</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></svg><h3>Dashboards</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500M4 13a8 8 0 0 0 14.500 3.500M5 3.500V8h4.500M19 20.500V16h-4.500"/></svg><h3>Automatic steps</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><h3>Connected tools</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2.500"/></svg><h3>The right access</h3></li></ul></div>
+    <ul class="sv-feats"><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.500"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg><h3>Booking systems</h3><p>Customers pick a time, and it lands in your calendar.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.7 3.500 2.700 3.500 5.500"/></svg><h3>Customer portals</h3><p>People sign in to see their own orders, files or progress.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></svg><h3>Dashboards</h3><p>Today’s numbers, without anyone adding them up.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500M4 13a8 8 0 0 0 14.500 3.500M5 3.500V8h4.500M19 20.500V16h-4.500"/></svg><h3>Automatic steps</h3><p>Reminders, confirmations and reports send themselves.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><h3>Connected tools</h3><p>It can share details with many of the tools you already use.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10.500" rx="2.500"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v2.500"/></svg><h3>The right access</h3><p>Everyone sees what they need, and nothing they shouldn’t.</p></li></ul></div>
   </div>
 </section>
 
 <!-- ========== HOW WE WORK ========== -->
 <section class="sv-how">
   <div class="wrap">
-    <div class="sv-head up"><h2>How we get there</h2></div>
-    <ol class="sv-steps up"><li><strong>Follow the work</strong>We learn how the job gets done today, step by step.</li><li><strong>Start small</strong>We agree the one part that would save the most time.</li><li><strong>Build and try</strong>Your team uses an early version and tells us what’s missing.</li><li><strong>Grow</strong>We add the next part once the first is working well.</li></ol>
+    <div class="sv-head up"><h2>From spreadsheet to app</h2></div>
+    <ol class="sv-steps up"><li><strong>We follow the work</strong>Show us how the job gets done today, workarounds and all.</li><li><strong>We start small</strong>Together we pick the one part that would save the most time.</li><li><strong>Your team tries it</strong>They use an early version and tell us what’s missing.</li><li><strong>It grows</strong>We add the next part once the first is working well.</li></ol>
   </div>
 </section>
 
 <!-- ========== QUESTIONS ========== -->
 <section class="faq sv-faq">
   <div class="wrap">
-    <div class="up"><h2>Questions people ask</h2><p><a href="index.html?need=Web%20or%20mobile%20app#contact">Ask us something else</a></p></div>
-    <div class="qs up"><details open><summary>What’s the difference between a website and a web app?</summary><p>A website mainly tells people things. A web app lets them do things: book, sign in, upload, approve or track.</p></details><details><summary>Can you move our existing data across?</summary><p>Usually, yes. We’ll look at what you have, clean it up with you and test the move before anyone relies on it.</p></details><details><summary>Does it work on phones?</summary><p>Yes. It runs in the browser, so it can be used on phones, tablets and computers.</p></details></div>
+    <div class="up"><h2>Before you ask</h2><p>Something else on your mind? <a href="index.html?need=Web%20or%20mobile%20app#contact">Ask us</a>.</p></div>
+    <div class="qs up"><details open><summary>What’s the difference between a website and a web app?</summary><p>A website mainly tells people things. A web app lets them do things: book, sign in, upload, approve or track.</p></details><details><summary>Can you move our spreadsheet across?</summary><p>Usually, yes. We’ll look at what you have, clean it up with you and test the move before anyone relies on it.</p></details><details><summary>Does it work on phones?</summary><p>Yes. It opens in the browser on phones, tablets and computers, so there’s nothing to install.</p></details><details><summary>How much will it cost?</summary><p>It depends on what it needs to do, which is why we start small. You’ll have a written quote before any work starts.</p></details></div>
   </div>
 </section>
 
@@ -174,12 +191,12 @@
 
 <div class="dock" id="dock"><a class="btn" href="index.html?need=Web%20or%20mobile%20app#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1228181930"></script>
-<script src="js/drawings.js?v=1228181930"></script>
-<script src="js/solution.js?v=1228181930"></script>
-<script src="js/menu.js?v=1228181930"></script>
-<script src="js/glass.js?v=1228181930"></script>
-<script src="js/footer.js?v=1228181930"></script>
-<script src="js/chat.js?v=1228181930"></script>
+<script src="js/config.js?v=1228182859"></script>
+<script src="js/drawings.js?v=1228182859"></script>
+<script src="js/solution.js?v=1228182859"></script>
+<script src="js/menu.js?v=1228182859"></script>
+<script src="js/glass.js?v=1228182859"></script>
+<script src="js/footer.js?v=1228182859"></script>
+<script src="js/chat.js?v=1228182859"></script>
 </body>
 </html>
