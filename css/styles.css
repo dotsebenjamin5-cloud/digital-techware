@@ -462,17 +462,22 @@ figcaption { margin-top: 14px; font-size: var(--t-note); line-height: 1.5; }
 .checks input:checked::before { transform: rotate(-45deg) scale(1); }
 @media (hover: hover) { .checks label:hover { padding-left: 10px; } }
 
-/* ========== OUR STYLE SECTION: three styles on a centre stage ========== */
+/* ========== OUR STYLE SECTION: four styles on a centre stage ========== */
 .work { padding-block: clamp(56px, 5.500vw, 80px); background: #ffffff; }
 .work { overflow: hidden; color: #ffffff; }
 .trio { --w: min(640px, 76vw); position: relative; height: calc(var(--w) * .625); perspective: 1400px; }
-.shot { position: absolute; left: 50%; top: 0; width: var(--w); height: 100%; margin-left: calc(var(--w) / -2); padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #5f1d66; box-shadow: 0 40px 60px -30px #000000; cursor: pointer; transition: transform .8s var(--ease), filter .8s; }
+.shot { position: absolute; left: 50%; top: 0; width: var(--w); height: 100%; margin-left: calc(var(--w) / -2); padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #5f1d66; box-shadow: 0 40px 60px -30px #000000; cursor: pointer; transition: transform .8s var(--ease), filter .8s, opacity .6s, visibility .6s; }
 .shot img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; }
 .shot.mid { z-index: 2; cursor: default; }
 .shot.left { transform: translateX(-56%) translateZ(-260px) rotateY(34deg); filter: brightness(.45); }
 .shot.right { transform: translateX(56%) translateZ(-260px) rotateY(-34deg); filter: brightness(.45); }
 @media (hover: hover) { .shot.left:hover, .shot.right:hover { filter: brightness(.7); } }
-.captions { display: grid; margin-top: 40px; text-align: center; }
+.shot.back { transform: translateZ(-520px); opacity: 0; visibility: hidden; }
+/* Opens the café, the one style that is a full website. It shows only while the café is in front */
+.peek { position: absolute; z-index: 3; left: 0; right: 0; bottom: -24px; width: max-content; margin-inline: auto; }
+.trio:not(.has-site) .peek { opacity: 0; visibility: hidden; }
+@media (max-width: 640px) { .trio .peek { bottom: -30px; min-height: 44px; padding: 8px 20px; font-size: var(--t-small); } }
+.captions { display: grid; margin-top: 52px; text-align: center; }
 .captions div { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .5s, transform .5s var(--ease), visibility .5s; }
 .captions .on { opacity: 1; visibility: visible; transform: none; }
 .captions h3 { font-size: clamp(32px, 4vw, 54px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
