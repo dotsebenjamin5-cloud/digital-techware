@@ -204,4 +204,44 @@
     });
     logged(); show();
   }
+
+  /* Support and care: twelve months of two identical websites, one left alone and one looked after. All invented */
+  const year = $('.ca-year');
+  if (year) {
+    const drag = $('#ca-range'), play = $('.ca-play'), ticks = $$('.ca-ticks span'), alone = $('.alone', year), cared = $('.cared', year);
+    const months = [
+      ['January', 'Launch day. Everything works.', 'Launch day. Everything works.'],
+      ['February', 'Still looks fine. Nobody’s checked.', 'Software updated, and a fresh copy saved.'],
+      ['March', 'The shop opens longer now. The website doesn’t say so.', 'You told us the new hours, so we changed them.'],
+      ['April', 'An update is waiting. And waiting.', 'Update installed, then every page checked.'],
+      ['May', 'The main picture has vanished.', 'A picture broke. We put it back.'],
+      ['June', 'Somebody finally adds the summer sale.', 'Summer sale added, ready for the first day.'],
+      ['July', 'The enquiry button stops working. Nobody knows.', 'We tested the enquiry button. It works.'],
+      ['August', 'The sale is over. The banner isn’t.', 'Sale over, banner down.'],
+      ['September', 'Visitors now see a security warning.', 'Security certificate renewed in good time.'],
+      ['October', 'Fewer people get in touch. It’s hard to say why.', 'We found a slow page and made it faster.'],
+      ['November', 'Somebody got in. Strange adverts appear.', 'Logins checked. An old one switched off.'],
+      ['December', 'And then, one morning, it’s gone.', 'A year old, and better than the day it launched.']];
+    const set = () => {
+      const m = +drag.value, on = (el, name, yes) => el.classList.toggle(name, yes);
+      $('.ca-month').textContent = months[m][0]; drag.setAttribute('aria-valuetext', `${months[m][0]}. Left alone: ${months[m][1]} Looked after: ${months[m][2]}`);
+      ticks.forEach((t, i) => t.classList.toggle('now', i === m));
+      drag.style.setProperty('--at', `${m / 11 * 100}%`);
+      $('.ca-say', alone).textContent = months[m][1]; $('.ca-say', cared).textContent = months[m][2];
+      alone.style.setProperty('--w', (m / 11).toFixed(2));
+      on(alone, 'oldhours', m >= 2); on(alone, 'nopic', m >= 4); on(alone, 'sale', m >= 5); on(alone, 'stuck', m >= 6); on(alone, 'late', m >= 7); on(alone, 'unsafe', m >= 8); on(alone, 'hacked', m === 10); on(alone, 'gone', m === 11);
+      $('.ca-ask', alone).textContent = m >= 6 ? 'Message not sent' : 'Ask us about a plant';
+      on(cared, 'sale', m === 5 || m === 6); $('.ca-hours', cared).textContent = m >= 2 ? 'Open 8 to 6' : 'Open 9 to 5';
+    };
+    let timer = 0;
+    const stop = () => { clearInterval(timer); timer = 0; play.textContent = +drag.value === 11 ? 'Play it again' : 'Play the year'; };
+    drag.addEventListener('input', () => { stop(); set(); });
+    play.addEventListener('click', () => {
+      if (timer) return stop();
+      if (+drag.value === 11) { drag.value = 0; set(); }
+      play.textContent = 'Pause';
+      timer = setInterval(() => { drag.value = +drag.value + 1; set(); if (+drag.value === 11) stop(); }, 2200);
+    });
+    set();
+  }
 }

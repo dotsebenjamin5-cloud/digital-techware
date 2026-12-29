@@ -7,18 +7,18 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Support and care | Digital Techware</title>
-<meta name="description" content="Ongoing website support: updates, fixes, backups, small changes and improvements that keep your site working after launch.">
+<meta name="description" content="Website support and care: updates, fixes, backups and small changes that keep your site working. See what a year does to a website nobody looks after.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Support and care | Digital Techware">
-<meta property="og:description" content="Ongoing website support: updates, fixes, backups, small changes and improvements that keep your site working after launch.">
+<meta property="og:description" content="Website support and care: updates, fixes, backups and small changes that keep your site working. See what a year does to a website nobody looks after.">
 <link rel="icon" href="images/icon.png?c=3" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1228182859">
-<link rel="stylesheet" href="css/brand.css?v=1228182859">
-<link rel="stylesheet" href="css/solutions.css?v=1228182859">
+<link rel="stylesheet" href="css/styles.css?v=1228183957">
+<link rel="stylesheet" href="css/brand.css?v=1228183957">
+<link rel="stylesheet" href="css/solutions.css?v=1228183957">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="top" style="--a:#cb491a;--b:#cb491a">
@@ -46,65 +46,102 @@
 
 <main id="main">
 <!-- ========== SUPPORT AND CARE: OPENING ========== -->
-<section class="sv-hero" data-dark>
+<section class="sv-hero wb-hero" data-dark>
   <div class="wrap">
     <div>
       <a class="sv-back" href="index.html#solutions">All solutions</a>
-      <h1>Launch day is only the beginning</h1>
-      <p>We look after your website once it’s live, with updates, fixes, backups and small improvements, so you can get on with your business.</p>
-      <div class="acts"><a class="btn" href="index.html?need=Updates%20and%20care#contact">Start your project</a><a class="btn line" href="#included">See what’s included</a></div>
+      <h1>A website is a plant, not a poster</h1>
+      <p>Leave it alone and it slowly stops working. We look after the updates, fixes, backups and small changes, so yours keeps growing.</p>
+      <div class="acts"><a class="btn" href="index.html?need=Updates%20and%20care#contact">Start your project</a><a class="btn line" href="#try">See a year go by</a></div>
     </div>
-    <div class="sv-pic"><img src="images/sol-care.webp?c=4" width="1040" height="800" alt="A headset resting beside an open laptop" fetchpriority="high">
-      <div class="sv-note" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg><span><b>Update installed</b>Checked and working</span></div><div class="sv-note" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M7 9h10M7 12.500h7M7 16h4"/></svg><span><b>Change made</b>New opening hours</span></div>
+    <div class="sv-pic wb-pic sh-pic"><img src="images/care-plant.webp?c=1" width="1000" height="831" alt="A laughing woman in a greenhouse, holding up a leafy plant in a purple pot" fetchpriority="high">
+      <div class="ca-card" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c3.500 4.500 6 7.500 6 11a6 6 0 0 1-12 0c0-3.500 2.500-6.500 6-11z"/></svg><b>Watered this month</b><span>Software updated</span><span>Copy saved</span><span>Form tested</span></div>
+      <div class="sv-note" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M7 9h10M7 12.500h7M7 16h4"/></svg><span><b>New hours are up</b>Just as you asked</span></div>
     </div>
   </div>
 </section>
 
-<!-- ========== WHY IT MATTERS ========== -->
-<section class="sv-why">
+<!-- ========== TRY IT: a year in the life of two identical websites (an invented plant shop, see js/solution.js) ========== -->
+<section class="sv-show" id="try">
   <div class="wrap">
-    <div class="sv-photo up"><img src="images/sol-care-2.webp?c=4" width="1040" height="800" alt="Two people pointing at something on a laptop screen" loading="lazy"></div>
-    <div class="up"><h2>Websites need looking after</h2><p>Software gets old, links break and information goes out of date. Left alone, a good site slowly turns into the one you’re embarrassed to share.</p>
-      <h3>This is for you if</h3><ul class="sv-ticks"><li>Nobody is looking after your site at the moment</li><li>Small changes take weeks or never get done</li><li>You’d like someone to call when something breaks</li></ul></div>
+    <div class="sv-head up"><h2>Two websites. One gets looked after.</h2><p>They launch on the same day in January. Drag through the year.</p></div>
+    <div class="ca-year up">
+      <div class="ca-time"><output class="ca-month" for="ca-range">January</output><label class="ca-drag"><span class="ca-hide">Month</span><input type="range" id="ca-range" min="0" max="11" value="0" step="1"></label><div class="ca-ticks" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div><button type="button" class="ca-play">Play the year</button></div>
+      <div class="ca-site alone">
+        <div class="ca-label"><h3>Left alone</h3><svg class="ca-pot" viewBox="-78 -80 156 116" aria-hidden="true"><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:-68deg;--d:-52deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:68deg;--d:58deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:-40deg;--d:-72deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:40deg;--d:76deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:-13deg;--d:-84deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:14deg;--d:90deg"/><path class="tub" d="M-27 0h54l-7 34h-40z"/><path class="rim" d="M-31-5h62v11h-62z"/></svg></div>
+        <div class="ca-win" aria-hidden="true">
+          <div class="ca-addr"><i></i><span class="safe">fernandfield.example</span><span class="risk">Not secure</span></div>
+          <div class="ca-page"><div class="ca-sale">Summer sale, ends 31 July</div><div class="ca-name"><b>Fern &amp; Field</b><span class="ca-hours">Open 9 to 5</span></div>
+            <div class="ca-pic"><img src="images/care-shelf.webp?c=2" width="640" height="320" alt="" loading="lazy"><em>Picture not found</em></div>
+            <div class="ca-ask">Ask us about a plant</div>
+            <div class="ca-ad"><b>You’ve won a prize!</b>Click here now</div><div class="ca-gone"><b>This site can’t be reached</b></div></div>
+        </div>
+        <p class="ca-say"></p>
+      </div>
+      <div class="ca-site cared">
+        <div class="ca-label"><h3>Looked after</h3><svg class="ca-pot" viewBox="-78 -80 156 116" aria-hidden="true"><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:-68deg;--d:-52deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:68deg;--d:58deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:-40deg;--d:-72deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:40deg;--d:76deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:-13deg;--d:-84deg"/><path d="M0 0C-15-22-13-54 0-74C13-54 15-22 0 0Z" style="--r:14deg;--d:90deg"/><path class="tub" d="M-27 0h54l-7 34h-40z"/><path class="rim" d="M-31-5h62v11h-62z"/></svg></div>
+        <div class="ca-win" aria-hidden="true">
+          <div class="ca-addr"><i></i><span class="safe">fernandfield.example</span><span class="risk">Not secure</span></div>
+          <div class="ca-page"><div class="ca-sale">Summer sale, ends 31 July</div><div class="ca-name"><b>Fern &amp; Field</b><span class="ca-hours">Open 9 to 5</span></div>
+            <div class="ca-pic"><img src="images/care-shelf.webp?c=2" width="640" height="320" alt="" loading="lazy"><em>Picture not found</em></div>
+            <div class="ca-ask">Ask us about a plant</div>
+            <div class="ca-ad"><b>You’ve won a prize!</b>Click here now</div><div class="ca-gone"><b>This site can’t be reached</b></div></div>
+        </div>
+        <p class="ca-say"></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ========== HOW IT LOOKS IN PRACTICE ========== -->
-<section class="sv-show">
+<!-- ========== SMALL JOBS (invented messages) ========== -->
+<section class="ca-jobs">
   <div class="wrap">
-    <div class="sv-head up"><h2>What a month of care can look like</h2><p>An example. We’ll agree what suits your site and how often.</p></div>
-    <ol class="sv-weeks"><li class="up"><span>Week 1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500M4 13a8 8 0 0 0 14.500 3.500M5 3.500V8h4.500M19 20.500V16h-4.500"/></svg><strong>Updates</strong>Software brought up to date, then the site is checked.</li><li class="up"><span>Week 2</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M7 9h10M7 12.500h7M7 16h4"/></svg><strong>Your changes</strong>New photos, prices or pages you’ve asked for.</li><li class="up"><span>Week 3</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.5-9 6 6 0 0 1 11.500 1.500 3.800 3.800 0 0 1-.5 7.500zM12 16v-4.500M10 13.500l2-2 2 2"/></svg><strong>Safety</strong>Backups checked and logins reviewed.</li><li class="up"><span>Week 4</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></svg><strong>Health check</strong>Forms, links and speed tested, with ideas for what’s next.</li></ol>
+    <div class="up"><h2>“Could you just…?” Yes, we could.</h2><p>Most of what a website needs is small. It only becomes a problem when nobody’s there to do it.</p>
+      <img src="images/care-call.webp?c=1" width="900" height="600" alt="A smiling man on the phone at his laptop" loading="lazy"></div>
+    <div class="ca-chat up" role="img" aria-label="Example messages: a customer asks for new Monday hours, a different photo and a check on the contact form, and each one gets done">
+      <p>We’re closed on Mondays now. Could you change it?</p><p class="us">Done, on every page it appears.</p>
+      <p>Sam says his photo looks like a passport.</p><p class="us">It did. The new one’s up.</p>
+      <p>It’s gone quiet. Is the form working?</p><p class="us">It wasn’t. It’s fixed, and we’ve sent a test to check.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BUILT BY SOMEONE ELSE ========== -->
+<section class="ca-rescue">
+  <div class="wrap">
+    <img class="up" src="images/care-dry.webp?c=1" width="900" height="600" alt="A dried-out plant hanging over the edge of its pot" loading="lazy">
+    <div class="up"><h2>Somebody else built it? Bring it in anyway.</h2><p>We’ll look it over first and tell you honestly what shape it’s in. Many sites only need some attention. If yours is past saving, we’ll say so.</p><a class="btn" href="index.html?need=Updates%20and%20care#contact">Ask about your site</a></div>
   </div>
 </section>
 
 <!-- ========== WHAT'S INCLUDED ========== -->
-<section class="sv-get" id="included">
+<section class="sv-get wb-get" id="included">
   <div class="wrap">
-    <div class="sv-head up"><h2>What we can include</h2></div>
+    <div class="sv-head up"><h2>What we look after</h2><p>Choose the care you want, and how often.</p></div>
     <div class="sv-bento"><div class="sv-draw up"><span class="fig" data-fig="loupe" data-play="1" aria-hidden="true"></span></div>
-    <ul class="sv-feats"><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500M4 13a8 8 0 0 0 14.500 3.500M5 3.500V8h4.500M19 20.500V16h-4.500"/></svg><h3>Software updates</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M7 9h10M7 12.500h7M7 16h4"/></svg><h3>Small changes</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.5-9 6 6 0 0 1 11.500 1.500 3.800 3.800 0 0 1-.5 7.500zM12 16v-4.500M10 13.500l2-2 2 2"/></svg><h3>Backups</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 6-3l-3 3 .5 2 2 .5 3-3a4.500 4.500 0 0 1-6 6L8 21a2.500 2.500 0 0 1-3.500-3.500z" transform="translate(-1 0)"/></svg><h3>Fixes</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500L5 13.500h6l-1 8 8-11h-6z"/></svg><h3>Speed and health checks</h3></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></svg><h3>Ideas for improvement</h3></li></ul></div>
+    <ul class="sv-feats"><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-3.500M4 13a8 8 0 0 0 14.500 3.500M5 3.500V8h4.500M19 20.500V16h-4.500"/></svg><h3>Software updates</h3><p>Installed carefully, then the site is checked.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="M7 9h10M7 12.500h7M7 16h4"/></svg><h3>Small changes</h3><p>New prices, photos, hours or pages. Just ask.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a4.500 4.500 0 0 1-.5-9 6 6 0 0 1 11.500 1.500 3.800 3.800 0 0 1-.5 7.500zM12 16v-4.500M10 13.500l2-2 2 2"/></svg><h3>Backups</h3><p>A recent copy kept somewhere safe, ready to put back.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 6-3l-3 3 .5 2 2 .5 3-3a4.500 4.500 0 0 1-6 6L8 21a2.500 2.500 0 0 1-3.500-3.500z" transform="translate(-1 0)"/></svg><h3>Fixes</h3><p>Broken links, stuck forms and odd-looking pages, sorted.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.500L5 13.500h6l-1 8 8-11h-6z"/></svg><h3>Speed and health checks</h3><p>We look for slow pages and faults before customers find them.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></svg><h3>Ideas for improvement</h3><p>What’s working, what isn’t, and what to try next.</p></li></ul></div>
   </div>
 </section>
 
 <!-- ========== HOW WE WORK ========== -->
 <section class="sv-how">
   <div class="wrap">
-    <div class="sv-head up"><h2>How we get there</h2></div>
-    <ol class="sv-steps up"><li><strong>Look it over</strong>We check the condition of your site, even if someone else built it.</li><li><strong>Agree the care</strong>You choose what’s covered and how often. It’s all in writing.</li><li><strong>Look after it</strong>We do the regular work and handle your requests.</li><li><strong>Review</strong>We talk now and then about what’s working and what to improve.</li></ol>
+    <div class="sv-head up"><h2>How we take it on</h2></div>
+    <ol class="sv-steps up"><li><strong>We look it over</strong>We check the condition of your site, whoever built it.</li><li><strong>We agree the care</strong>You choose what’s covered and how often. It’s all in writing.</li><li><strong>We look after it</strong>We do the regular work and handle your requests.</li><li><strong>We talk</strong>Now and then, we go through what’s working and what to improve.</li></ol>
   </div>
 </section>
 
 <!-- ========== QUESTIONS ========== -->
 <section class="faq sv-faq">
   <div class="wrap">
-    <div class="up"><h2>Questions people ask</h2><p><a href="index.html?need=Updates%20and%20care#contact">Ask us something else</a></p></div>
-    <div class="qs up"><details open><summary>Can you look after a site you didn’t build?</summary><p>In most cases, yes. We’ll look it over first and tell you if anything needs fixing before we take it on.</p></details><details><summary>What if I only need help once?</summary><p>That’s fine. Tell us what needs doing and we’ll quote for that job on its own.</p></details><details><summary>How do I ask for a change?</summary><p>Send us a message that says what to change and where. A screenshot helps.</p></details></div>
+    <div class="up"><h2>Good to know</h2><p>Something else on your mind? <a href="index.html?need=Updates%20and%20care#contact">Ask us</a>.</p></div>
+    <div class="qs up"><details open><summary>Can you look after a site you didn’t build?</summary><p>In most cases, yes. We’ll look it over first and tell you if anything needs fixing before we take it on.</p></details><details><summary>What if I only need help once?</summary><p>That’s fine. Tell us what needs doing and we’ll quote for that job on its own.</p></details><details><summary>How do I ask for a change?</summary><p>Send us a message that says what to change and where. A screenshot helps.</p></details><details><summary>How much will it cost?</summary><p>It depends on your site and how much care it needs. You’ll have a written quote before anything starts.</p></details></div>
   </div>
 </section>
 
 <!-- ========== CALL TO ACTION ========== -->
 <section class="sv-cta">
-  <div class="wrap up"><h2>Need a hand with your website?</h2><p>Tell us what’s bothering you, however small.</p>
+  <div class="wrap up"><h2>What’s been bothering you about your website?</h2><p>Tell us, however small.</p>
     <div class="acts"><a class="btn" href="index.html?need=Updates%20and%20care#contact">Get a quote</a><a class="btn line" href="index.html#packages">See starter packages</a></div></div>
 </section>
 
@@ -169,12 +206,12 @@
 
 <div class="dock" id="dock"><a class="btn" href="index.html?need=Updates%20and%20care#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1228182859"></script>
-<script src="js/drawings.js?v=1228182859"></script>
-<script src="js/solution.js?v=1228182859"></script>
-<script src="js/menu.js?v=1228182859"></script>
-<script src="js/glass.js?v=1228182859"></script>
-<script src="js/footer.js?v=1228182859"></script>
-<script src="js/chat.js?v=1228182859"></script>
+<script src="js/config.js?v=1228183957"></script>
+<script src="js/drawings.js?v=1228183957"></script>
+<script src="js/solution.js?v=1228183957"></script>
+<script src="js/menu.js?v=1228183957"></script>
+<script src="js/glass.js?v=1228183957"></script>
+<script src="js/footer.js?v=1228183957"></script>
+<script src="js/chat.js?v=1228183957"></script>
 </body>
 </html>
