@@ -62,21 +62,22 @@
   }
 
   /* Our Style: arrows, a side picture or a swipe bring another style to the front. It scrolls while hovered, or in view on touch screens */
-  const trio = $('.trio'), shots = $$('.shot', trio), captions = $$('.captions div'), peek = $('.peek');
+  const trio = $('.trio'), shots = $$('.shot', trio), captions = $$('.captions div');
   let front = 0, startX = 0;
   const turn = n => {
-    const all = shots.length, places = ['mid', 'right', 'back', 'left'];
+    const all = shots.length, places = ['mid', 'right', 'back', 'left'], place = i => i === 0 ? 'mid' : i === 1 ? 'right' : i === all - 1 ? 'left' : 'back';
     front = (n + all) % all;
-    shots.forEach((el, i) => { el.classList.remove(...places); el.classList.add(places[(i - front + all) % all]); });
-    trio.classList.toggle('has-site', !front);
+    shots.forEach((el, i) => { const at = place((i - front + all) % all), img = $('img', el);
+      el.classList.remove(...places); el.classList.add(at);
+      if (at !== 'back' && img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+    });
     captions.forEach((el, i) => el.classList.toggle('on', i === front));
   };
   shots.forEach((el, i) => {
     el.addEventListener('click', () => turn(i));
     el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') trio.classList.toggle('play', i === front); });
-    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && e.relatedTarget !== peek) trio.classList.remove('play'); });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') trio.classList.remove('play'); });
   });
-  peek.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !shots[front].contains(e.relatedTarget)) trio.classList.remove('play'); });
   $$('.turn button').forEach((b, i) => b.addEventListener('click', () => turn(front + (i ? 1 : -1))));
   trio.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
   trio.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - startX; if (Math.abs(d) > 40) turn(front + (d < 0 ? 1 : -1)); });
