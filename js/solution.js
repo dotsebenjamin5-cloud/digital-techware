@@ -69,4 +69,38 @@
       draw(); line.replaceChildren(make('b', 'Thank you!'), 'Your order is on its way to the shop.');
     });
   }
+
+  /* Mobile apps: a small example booking app. Booking on the phone fills the salon's diary. Nothing is sent anywhere */
+  const app = $('.ap-phone');
+  if (app) {
+    const pages = $$('.ap-page', app), steps = $$('.ap-steps li'), back = $('.ap-back', app), push = $('.ap-push', app), remind = $('input', app);
+    const diary = $$('.ap-diary li').map(el => ({ el, at: el.dataset.at, was: $('span', el).textContent }));
+    let page = 0, service = '', time = '', timer;
+    const show = (n, focus = true) => {
+      page = n;
+      pages.forEach((p, i) => { p.hidden = i !== n; });
+      steps.forEach((s, i) => { s.className = i < n ? 'ok' : i === n ? 'on' : ''; });
+      back.hidden = n < 1 || n > 2;
+      $$('.ap-sum', app).forEach(s => { $('b', s).textContent = service; $('span', s).textContent = 'Thursday at ' + time; });
+      if (focus) $('h3', pages[n]).focus({ preventScroll: true });
+    };
+    $$('[data-service]', app).forEach(b => b.addEventListener('click', () => { service = b.dataset.service; show(1); }));
+    $$('[data-time]', app).forEach(b => b.addEventListener('click', () => { time = b.dataset.time; show(2); }));
+    back.addEventListener('click', () => show(page - 1));
+    $('.ap-go', app).addEventListener('click', () => {
+      const row = diary.find(d => d.at === time);
+      row.el.className = 'new'; $('span', row.el).textContent = 'Maya, ' + service.toLowerCase();
+      show(3);
+      if (remind.checked) timer = setTimeout(() => {
+        const note = document.createElement('div'), words = document.createElement('span'), title = document.createElement('b');
+        note.className = 'ap-note'; title.textContent = 'Wednesday: see you tomorrow'; words.append(title, service + ' at ' + time);
+        note.append($('.ap-note svg').cloneNode(true), words); push.replaceChildren(note);
+      }, 1400);
+    });
+    $('.ap-again', app).addEventListener('click', () => {
+      clearTimeout(timer); push.replaceChildren();
+      diary.forEach(d => { if (d.el.className === 'new') { d.el.className = 'free'; $('span', d.el).textContent = d.was; } });
+      show(0);
+    });
+  }
 }
