@@ -125,4 +125,23 @@
       log.replaceChildren(...first.map(n => n.cloneNode(true)));
     });
   });
+
+  /* UI/UX design: each switch fixes one thing on the example booking screen, and the face cheers up. Nothing is sent */
+  const fixes = $$('.ux-switches button');
+  if (fixes.length) {
+    const screen = $('.ux-screen'), mind = $('.ux-mind'), all = $('.ux-all');
+    const says = ['Where do I even start?', 'Hmm. A bit better.', 'I think I see it now.', 'Nearly there.', 'Done. That was easy.'];
+    const mouths = ['M27 56q13 -12 26 0', 'M28 54q12 -6 24 0', 'M28 52q12 0 24 0', 'M28 50q12 8 24 0', 'M26 48q14 18 28 0'];
+    const show = () => {
+      const n = fixes.filter(b => b.getAttribute('aria-checked') === 'true').length;
+      fixes.forEach(b => screen.classList.toggle(b.dataset.fix, b.getAttribute('aria-checked') === 'true'));
+      $('p', mind).textContent = '“' + says[n] + '”';
+      $('.mouth', mind).setAttribute('d', mouths[n]);
+      $$('.ux-count i', mind).forEach((dot, i) => dot.classList.toggle('on', i < n));
+      mind.classList.toggle('happy', n === 4);
+      all.textContent = n === 4 ? 'Break it again' : 'Fix it all';
+    };
+    fixes.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); show(); }));
+    all.addEventListener('click', () => { const on = !mind.classList.contains('happy'); fixes.forEach(b => b.setAttribute('aria-checked', on)); show(); });
+  }
 }
