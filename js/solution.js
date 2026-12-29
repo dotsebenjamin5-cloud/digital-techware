@@ -144,4 +144,24 @@
     fixes.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'); show(); }));
     all.addEventListener('click', () => { const on = !mind.classList.contains('happy'); fixes.forEach(b => b.setAttribute('aria-checked', on)); show(); });
   }
+
+  /* Cybersecurity: find the five warning signs in the example email. Nothing in it is real, and nothing is sent */
+  const clues = $$('.cy-mail .clue');
+  if (clues.length) {
+    const why = $('.cy-why'), rest = $('.cy-rest'), intro = [...why.childNodes].map(n => n.cloneNode(true));
+    const tell = (title, text) => { $('b', why).textContent = title; $('p', why).textContent = text; };
+    const found = () => clues.filter(c => c.getAttribute('aria-pressed') === 'true').length;
+    const count = () => { $('.cy-count strong').textContent = found(); rest.textContent = found() === clues.length ? 'Start again' : 'Show me the rest'; };
+    clues.forEach(c => c.addEventListener('click', () => {
+      c.setAttribute('aria-pressed', 'true'); count();
+      tell(c.dataset.title, c.dataset.why + (found() === clues.length ? ' That’s all five.' : ''));
+    }));
+    $$('.cy-mail p').forEach(p => p.addEventListener('click', () => { if (found() < clues.length) tell('That part’s fine', 'Fakes mix ordinary sentences in with the tricks. Keep looking.'); }));
+    rest.addEventListener('click', () => {
+      const again = found() === clues.length;
+      clues.forEach(c => c.setAttribute('aria-pressed', !again)); count();
+      if (again) why.replaceChildren(...intro.map(n => n.cloneNode(true)));
+      else tell('There they all are', 'If an email makes you hurry, stop. Then go to the company’s own website yourself.');
+    });
+  }
 }
