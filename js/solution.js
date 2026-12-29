@@ -38,4 +38,35 @@
       e.preventDefault(); pick(tabs[(to + tabs.length) % tabs.length], true);
     });
   });
+
+  /* Online shops: a small example shop. Ordering on the customer's side updates the owner's side. Nothing is sent anywhere */
+  const demo = $('.sh-demo');
+  if (demo) {
+    const items = $$('.sh-shelf li').map(el => ({ el, name: el.dataset.name, price: +el.dataset.price, left: +el.dataset.stock, start: +el.dataset.stock, inBasket: 0 }));
+    const line = $('.sh-basket p'), place = $('.sh-basket button'), orders = $('.sh-orders');
+    let number = 101;
+    const make = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el; };
+    const list = () => items.filter(i => i.inBasket).map(i => i.inBasket + ' × ' + i.name).join(', ');
+    const draw = () => {
+      const count = items.reduce((n, i) => n + i.inBasket, 0), total = items.reduce((n, i) => n + i.inBasket * i.price, 0);
+      $('.sh-top u').textContent = count;
+      place.disabled = !count;
+      if (count) line.replaceChildren(make('b', list()), 'Total $' + total);
+      items.forEach(i => {
+        const b = $('button', i.el), row = $$('.sh-stock li').find(r => r.dataset.for === i.name), out = i.inBasket >= i.left;
+        b.disabled = out; b.textContent = out ? (i.left ? 'That’s all' : 'Sold out') : 'Add';
+        $('b', row).textContent = i.left; $('s', row).style.width = i.left / 6 * 100 + '%';
+      });
+    };
+    items.forEach(i => $('button', i.el).addEventListener('click', () => { i.inBasket++; draw(); }));
+    place.addEventListener('click', () => {
+      const row = make('li', ''), sent = make('button', 'Mark as sent');
+      row.className = 'new'; sent.type = 'button';
+      row.append(make('b', 'Order ' + ++number), make('span', list() + ', paid'), sent);
+      sent.addEventListener('click', () => { row.className = ''; sent.replaceWith(make('em', 'Sent')); });
+      orders.prepend(row); while (orders.children.length > 3) orders.lastChild.remove();
+      items.forEach(i => { i.left -= i.inBasket; i.inBasket = 0; });
+      draw(); line.replaceChildren(make('b', 'Thank you!'), 'Your order is on its way to the shop.');
+    });
+  }
 }
