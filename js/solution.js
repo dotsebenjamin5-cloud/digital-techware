@@ -103,4 +103,26 @@
       show(0);
     });
   }
+
+  /* Custom CRMs: tap a card and it moves to the next stage. The strip below says what the CRM did by itself. Nothing is saved */
+  $$('.cr-tabs [role=tabpanel]').forEach(board => {
+    const lanes = $$('.cr-lane', board), log = $('.cr-log p', board), first = [...log.childNodes].map(n => n.cloneNode(true));
+    const cards = $$('.cr-lane li', board).map(el => ({ el, start: el.closest('.cr-lane') }));
+    const tell = (title, text) => { const b = document.createElement('b'); b.textContent = title; log.replaceChildren(b, text); };
+    cards.forEach(({ el }) => {
+      const button = $('button', el);
+      button.addEventListener('click', () => {
+        const next = lanes[lanes.indexOf(el.closest('.cr-lane')) + 1];
+        if (!next) return tell('All done', button.dataset.name + ' has reached the last stage.');
+        $('ul', next).prepend(el); el.className = '';
+        void el.offsetWidth; el.className = 'moved';
+        button.focus({ preventScroll: true });
+        tell('Done for you', next.dataset.say.replace('{n}', button.dataset.name));
+      });
+    });
+    $('.cr-again', board).addEventListener('click', () => {
+      cards.forEach(({ el, start }) => { el.className = ''; $('ul', start).append(el); });
+      log.replaceChildren(...first.map(n => n.cloneNode(true)));
+    });
+  });
 }
