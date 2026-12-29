@@ -155,7 +155,6 @@ section { padding-block: clamp(72px, 9vw, 128px); }
 .tilt-ask { position: absolute; left: 16px; bottom: 16px; z-index: 2; min-height: 44px; padding: 8px 18px; border: 1px solid #ffffff47; border-radius: 99px; background: #5f1d6699; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #ffffff; font: 500 var(--t-note)/1.2 var(--display); cursor: pointer; }
 /* Slide 1, website design: a live drawing of a website, with its owner in front of it (js/banner.js moves them).
    Every size is counted in --u, so the scene keeps its shape: 1 unit = 1 pixel of a 2048 x 1152 picture. */
-@font-face { font-family: 'Amberly'; src: url(amberly.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 @property --tint { syntax: '<color>'; inherits: true; initial-value: #cb491a; }
 .owner { container-type: size; }
 .ow-set { --u: calc(100cqw / 2208); --x: 0; --y: 0; position: absolute; left: calc(100cqw - 2048 * var(--u)); top: calc(50cqh - 511 * var(--u)); width: calc(2048 * var(--u)); height: calc(1152 * var(--u)); font: 500 calc(14 * var(--u))/1.3 var(--display); color: #2c0d2e; }
