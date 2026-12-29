@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tansy Row Bakehouse (sample website by Digital Techware)</title>
+<meta name="description" content="A sample café website designed by Digital Techware. Tansy Row Bakehouse is not a real business.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Grenze:wght@400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cafe.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<p class="notice"><span>Sample website. This café isn’t real.</span> <a href="../../index.html">Designed by Digital Techware</a></p>
+
+<header class="nav">
+  <a class="mark" href="#top">Tansy Row</a>
+  <nav aria-label="Main"><a href="#bake">Today’s bake</a><a href="#menu">Menu</a><a href="#visit">Visit</a></nav>
+  <a class="btn btn--ghost" href="#keep">Keep me a loaf</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero__text">
+      <h1>Worth getting up for</h1>
+      <p class="lead">Bread, cake and good coffee, from seven in the morning.</p>
+      <div class="actions"><a class="btn btn--primary" href="#keep">Keep me a loaf</a><a class="btn btn--ghost" href="#menu">See the menu</a></div>
+      <p class="today" data-open>Open Tuesday to Sunday, 7 to 3</p>
+    </div>
+    <figure class="hero__photo" data-slot="hero" data-alt="The café’s own bread, fresh from the oven">
+      <img src="images/rolls.webp" srcset="images/rolls-960.webp 900w, images/rolls.webp 1600w" sizes="(min-width: 60rem) 58vw, 100vw" width="1600" height="1032" alt="Crusty bread rolls dusted with flour, heaped in a striped linen cloth" fetchpriority="high">
+    </figure>
+  </section>
+
+  <section class="bake container" id="bake">
+    <div class="bake__head">
+      <h2>Out of the oven <span data-dayname>this week</span></h2>
+      <div class="days" role="group" aria-label="Choose a day">
+        <button type="button" data-day="2">Tue</button><button type="button" data-day="3">Wed</button><button type="button" data-day="4">Thu</button><button type="button" data-day="5">Fri</button><button type="button" data-day="6">Sat</button><button type="button" data-day="0">Sun</button>
+      </div>
+    </div>
+    <table class="ledger">
+      <caption class="visually-hidden">What is baked on the chosen day</caption>
+      <thead><tr><th scope="col">Out at</th><th scope="col">Bread</th><th scope="col">What’s in it</th></tr></thead>
+      <tbody data-ledger aria-live="polite">
+        <tr><td class="time">7:00</td><th scope="row">Row sourdough</th><td>Wheat, rye, sea salt</td></tr>
+        <tr><td class="time">7:30</td><th scope="row">Floury rolls</th><td>Soft white, by the half dozen</td></tr>
+        <tr><td class="time">8:15</td><th scope="row">Seeded rye</th><td>Sunflower, flax, treacle</td></tr>
+        <tr><td class="time">9:00</td><th scope="row">Cardamom knots</th><td>Butter, sugar, a lot of cardamom</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="keep" id="keep">
+    <form class="container keep__in" novalidate>
+      <div class="keep__pick">
+        <h2>We’ll keep you one on Saturday</h2>
+        <fieldset class="cells cells--2"><legend>Which bread?</legend>
+          <input type="radio" name="loaf" id="l1" value="sourdough" data-many="sourdoughs" checked><label for="l1">Row sourdough</label>
+          <input type="radio" name="loaf" id="l2" value="flatbread" data-many="flatbreads"><label for="l2">Rosemary flatbread</label>
+          <input type="radio" name="loaf" id="l3" value="half dozen rolls" data-many="half dozens of rolls"><label for="l3">Half dozen rolls</label>
+          <input type="radio" name="loaf" id="l4" value="cardamom knot" data-many="cardamom knots"><label for="l4">Cardamom knot</label>
+        </fieldset>
+        <div class="keep__row">
+          <fieldset class="cells cells--3"><legend>How many?</legend>
+            <input type="radio" name="n" id="n1" value="1" checked><label for="n1">1</label>
+            <input type="radio" name="n" id="n2" value="2"><label for="n2">2</label>
+            <input type="radio" name="n" id="n3" value="3"><label for="n3">3</label>
+          </fieldset>
+          <fieldset class="cells cells--3"><legend>Keep it until</legend>
+            <input type="radio" name="when" id="w1" value="10 am" checked><label for="w1">10 am</label>
+            <input type="radio" name="when" id="w2" value="noon"><label for="w2">Noon</label>
+            <input type="radio" name="when" id="w3" value="2 pm"><label for="w3">2 pm</label>
+          </fieldset>
+        </div>
+      </div>
+      <div class="keep__sum">
+        <p class="sum" aria-live="polite"><span data-sum>One sourdough,</span> <span data-when>kept until 10 am</span></p>
+        <label class="name" for="name">Name for the bag</label>
+        <input id="name" name="name" type="text" autocomplete="given-name" required aria-describedby="keep-help">
+        <button class="btn btn--paper" type="submit">Keep it for me</button>
+        <p class="help" id="keep-help" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section class="slow container">
+    <p class="statement">Flour, water, salt and a slow night. That’s the whole recipe.</p>
+    <figure class="slow__photo" data-slot="hands" data-alt="The baker’s hands at the bench">
+      <img src="images/hands.webp" width="1280" height="1108" alt="Hands kneading a ball of dough on a floured pine board" loading="lazy">
+    </figure>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="container menu__in">
+      <figure class="menu__photo" data-slot="menu" data-alt="A dish from the chosen part of the menu">
+        <img src="images/croissant.webp" width="1280" height="964" alt="Almond croissant dusted with sugar on a plate" loading="lazy" data-pic="morning">
+        <img src="images/cake.webp" width="1280" height="853" alt="Slice of apple cake with cream on a gingham cloth" loading="lazy" data-pic="cake" hidden>
+        <img src="images/espresso.webp" width="900" height="1348" alt="Espresso streaming into two glass cups" loading="lazy" data-pic="coffee" hidden>
+      </figure>
+      <div class="menu__list">
+        <h2>Stay a while</h2>
+        <div class="tabs" role="tablist" aria-label="Menu">
+          <button role="tab" id="t-morning" aria-controls="p-morning" aria-selected="true">Morning</button><button role="tab" id="t-cake" aria-controls="p-cake" aria-selected="false" tabindex="-1">Cake</button><button role="tab" id="t-coffee" aria-controls="p-coffee" aria-selected="false" tabindex="-1">Coffee</button>
+        </div>
+        <div class="panels">
+          <dl role="tabpanel" id="p-morning" aria-labelledby="t-morning"><div><dt>Almond croissant</dt><dd>4.50</dd></div><div><dt>Rolls, butter and jam</dt><dd>5.00</dd></div><div><dt>Eggs on seeded rye</dt><dd>9.50</dd></div><div><dt>Porridge, brown sugar</dt><dd>6.50</dd></div></dl>
+          <dl role="tabpanel" id="p-cake" aria-labelledby="t-cake" hidden><div><dt>Apple cake and cream</dt><dd>6.00</dd></div><div><dt>Cardamom knot</dt><dd>4.00</dd></div><div><dt>Lemon loaf</dt><dd>4.50</dd></div><div><dt>Whatever’s cooling</dt><dd>Ask</dd></div></dl>
+          <dl role="tabpanel" id="p-coffee" aria-labelledby="t-coffee" hidden><div><dt>Espresso</dt><dd>3.00</dd></div><div><dt>Flat white</dt><dd>4.25</dd></div><div><dt>Filter, bottomless</dt><dd>4.00</dd></div><div><dt>Pot of tea for two</dt><dd>5.50</dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="container visit__in">
+      <div class="visit__text">
+        <h2>Come and sit down</h2>
+        <p class="lead">4 Tansy Row, behind the green door. Dogs and muddy boots are fine.</p>
+        <table class="hours">
+          <caption class="visually-hidden">Opening hours</caption>
+          <tbody>
+            <tr data-hours="1"><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr data-hours="2,3,4,5"><th scope="row">Tuesday to Friday</th><td>7 to 3</td></tr>
+            <tr data-hours="6"><th scope="row">Saturday</th><td>7 to 4</td></tr>
+            <tr data-hours="0"><th scope="row">Sunday</th><td>8 to 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="visit__photo" data-slot="window" data-alt="The best seat in the café">
+        <img src="images/window.webp" width="1000" height="1229" alt="Open window framing green hills, with potted plants on the sill" loading="lazy">
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p class="bye">See you in the morning.</p>
+    <p class="sign">Tansy Row Bakehouse</p>
+    <nav aria-label="Footer"><a href="#bake">Today’s bake</a><a href="#menu">Menu</a><a href="#keep">Keep me a loaf</a><a href="#visit">Visit</a></nav>
+    <div class="small">
+      <p>This is a sample website by Digital Techware. The café, its menu, prices and hours are made up. <a href="../../contact.html">Ask us about one for your café</a></p>
+      <p data-credits>Photographs, cropped and toned: <a href="https://commons.wikimedia.org/wiki/File:Home_made_sour_dough_bread.jpg">Tomascastelazo</a> (CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Almond_croissant_-_Workshop_Coffee_Lab_2025-06-27.jpg">Andy Li</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg">W.carter</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg">Shixart1985</a> (CC BY 2.0), <a href="https://commons.wikimedia.org/wiki/File:Kneading_bread_by_hand.jpg">Anna.Massini</a> (CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:Window_in_a_cafe_in_San_Gimignano_(02182)2.jpg">Rhododendrites</a> (CC BY-SA 4.0), via Wikimedia Commons.</p>
+    </div>
+  </div>
+</footer>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth && i.loading !== 'lazy') i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="cafe.js?v=4"></script>
+</body>
+</html>
