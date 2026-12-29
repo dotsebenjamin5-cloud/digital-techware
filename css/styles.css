@@ -642,7 +642,7 @@ form .btn { justify-self: start; }
 .fine { font-size: var(--t-note); color: var(--soft); }
 
 /* ========== OUR STORY PAGE (about.html) and OUR BOLD STATEMENT PAGE (statement.html) ========== */
-.opening { margin-top: -80px; padding-block: clamp(150px, 17vw, 230px) clamp(64px, 8vw, 110px); color: #ffffff; background: linear-gradient(90deg, #5f1d66 30%, #5f1d66b3 55%, #5f1d6640), linear-gradient(#5f1d6600 70%, #5f1d66), url(../images/hero-wide.webp?c=5) 100% 45% / cover #5f1d66; }
+.opening { margin-top: -80px; padding-block: clamp(150px, 17vw, 230px) clamp(64px, 8vw, 110px); color: #ffffff; background: url(../images/story-street.webp?c=1) 100% 72% / max(64%, 700px) auto no-repeat #5f1d66; }   /* one lit shop at night; its edges are already plum */
 .opening h1 { max-width: 9.500em; }
 .opening p { margin-top: 22px; max-width: 34ch; font-size: var(--t-lead); line-height: 1.5; }
 .story { overflow: hidden; color: #ffffff; background: radial-gradient(760px 420px at 50% 78%, #5f1d6680, transparent), linear-gradient(#5f1d66, #5f1d66); }
@@ -690,7 +690,8 @@ form .btn { justify-self: start; }
 .statement .btn, .team .btn { background: var(--hot); border-color: var(--hot); color: var(--ink); }
 .statement .btn:hover, .team .btn:hover { background: #ffffff; border-color: #ffffff; }
 .statement :focus-visible, .team :focus-visible, .opening :focus-visible { outline-color: #ffffff; }
-@media (max-width: 760px) { .opening { background: linear-gradient(#5f1d66cc, #5f1d66e6), url(../images/hero-wide.webp?c=5) 85% 45% / cover #5f1d66; } .story .wrap:first-child, .stand { grid-template-columns: minmax(0, 1fr); } #dots { aspect-ratio: 4 / 3; } .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } }
+@media (max-width: 1000px) { .opening { padding-bottom: min(84vw, 560px); background-position: 40% 100%; background-size: min(136vw, 900px) auto; } }
+@media (max-width: 760px) { .story .wrap:first-child, .stand { grid-template-columns: minmax(0, 1fr); } #dots { aspect-ratio: 4 / 3; } .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; } }
 
 /* ========== FOOTER ========== */
 /* An explorer under a dusk sky, with the turning globe in the visor and a dark glass card in front */
