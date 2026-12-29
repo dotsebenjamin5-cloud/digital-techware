@@ -61,6 +61,9 @@
     open.addEventListener('click', () => toggle(box.hidden));
     // Any link marked data-chat opens the chat (the footer button on the home and contact pages)
     document.querySelectorAll('[data-chat]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toggle(true); }));
+    // The box in the footer: what the visitor types becomes their first chat message
+    const ask = document.querySelector('.f-ask');
+    if (ask) { ask.hidden = false; ask.addEventListener('submit', e => { e.preventDefault(); const field = ask.querySelector('input'), text = field.value.trim(); toggle(true); if (text) { field.value = ''; input.value = text; form.requestSubmit(); } }); }
     box.querySelector('.chat-shut').addEventListener('click', () => toggle(false));
     box.addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
   }

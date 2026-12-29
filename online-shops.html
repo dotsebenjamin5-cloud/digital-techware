@@ -16,9 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1228134202">
-<link rel="stylesheet" href="css/brand.css?v=1228134202">
-<link rel="stylesheet" href="css/solutions.css?v=1228134202">
+<link rel="stylesheet" href="css/styles.css?v=1228172903">
+<link rel="stylesheet" href="css/brand.css?v=1228172903">
+<link rel="stylesheet" href="css/solutions.css?v=1228172903">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="top" style="--a:#cb491a;--b:#ff9a5e">
@@ -125,34 +125,61 @@
 
 <!-- ========== FOOTER: logo and emails, menu, rotating globe (js/footer.js) ========== -->
 <footer>
-  <div class="wrap">
-    <a class="logo" href="index.html"><img src="images/logo-light.svg?c=3" width="990" height="200" alt="Digital Techware"></a>
-    <h2>Ready when you are.</h2>
-    <a class="btn line" href="index.html#contact">Start your project</a>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="index.html#solutions">Solutions</a></li>
-        <li><a href="index.html#work">Our style</a></li>
-        <li><a href="index.html#packages">Packages</a></li>
-        <li><a href="about.html">Our story</a></li>
-        <li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <dl class="mails" hidden></dl>
+  <img class="f-cloud" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
+  <img class="f-cloud two" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
+  <div class="f-say wrap">
+    <a class="logo" href="index.html"><img src="images/logo-light.svg?c=3" width="990" height="200" alt="Digital Techware" loading="lazy"></a>
+    <h2>Ready when <br>you are.</h2>
+    <div class="f-note">
+      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you look after it.</p>
+      <a href="index.html#contact">Start your project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
-  <canvas class="world" width="1200" height="400" role="img" aria-label="The edge of a slowly turning globe"></canvas>
-  <p class="legal">© <span id="year">2027</span> Digital Techware <a href="copyright.html">Copyright</a> <a href="privacy.html">Privacy</a></p>
+  <div class="f-explorer" aria-hidden="true">
+    <img src="images/footer-explorer.webp?c=1" width="900" height="1163" alt="" loading="lazy">
+    <canvas class="world" width="300" height="300"></canvas>
+  </div>
+  <p class="f-giant" aria-hidden="true">Techware</p>
+  <div class="f-card">
+    <div class="f-talk">
+      <h3>Talk to us</h3>
+      <dl class="mails" hidden></dl>
+      <form class="f-ask" hidden>
+        <label for="f-ask">What can we build for you?</label>
+        <span><input id="f-ask" maxlength="600" autocomplete="off" placeholder="Type a few words"><button type="submit">Start chat</button></span>
+      </form>
+    </div>
+    <nav aria-label="Footer">
+      <div>
+        <h3>Menu</h3>
+        <ul>
+          <li><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="index.html#work">Our style</a></li>
+          <li><a href="index.html#packages">Packages</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="statement.html">Our bold statement</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="legal"><span>© <span id="year">2027</span> Digital Techware</span><a href="copyright.html">Copyright</a> <a href="privacy.html">Privacy</a></p>
+  </div>
 </footer>
 
 <div class="dock" id="dock"><a class="btn" href="index.html?need=Online%20shop#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1228134202"></script>
-<script src="js/drawings.js?v=1228134202"></script>
-<script src="js/solution.js?v=1228134202"></script>
-<script src="js/menu.js?v=1228134202"></script>
-<script src="js/glass.js?v=1228134202"></script>
-<script src="js/footer.js?v=1228134202"></script>
-<script src="js/chat.js?v=1228134202"></script>
+<script src="js/config.js?v=1228172903"></script>
+<script src="js/drawings.js?v=1228172903"></script>
+<script src="js/solution.js?v=1228172903"></script>
+<script src="js/menu.js?v=1228172903"></script>
+<script src="js/glass.js?v=1228172903"></script>
+<script src="js/footer.js?v=1228172903"></script>
+<script src="js/chat.js?v=1228172903"></script>
 </body>
 </html>

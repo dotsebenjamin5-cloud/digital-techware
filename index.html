@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Security: only this site's own files, Google Fonts and Formspree may be used by the page -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Techware | Website design and redesign</title>
@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1228134202">
-<link rel="stylesheet" href="css/brand.css?v=1228134202">
+<link rel="stylesheet" href="css/styles.css?v=1228172903">
+<link rel="stylesheet" href="css/brand.css?v=1228172903">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Techware","description":"Website design, redesign and ongoing website care for businesses."}
@@ -51,13 +51,21 @@
 <!-- ========== HERO SLIDING BANNER: slide 1 globe, slide 2 mobile app, slide 3 cybersecurity, slide 4 UI/UX design ========== -->
 <section class="hero">
   <div class="banner">
-    <div class="slide on">
-    <picture>
-      <source media="(max-width: 960px)" srcset="images/hero-phone.webp?c=6" width="1080" height="930">
-      <img src="images/hero-wide.webp?c=5" width="2208" height="1282" alt="A laptop and a phone showing website designs, in front of a slowly turning globe" fetchpriority="high">
-    </picture>
-    <canvas id="globe" aria-hidden="true"></canvas>
-    <canvas id="scene" aria-hidden="true"></canvas>
+    <!-- Slide 1, website design: a business owner in front of her website while it is being designed. "Amberly" is made up. -->
+    <div class="slide on owner">
+      <div class="ow-set" role="img" aria-label="A smiling business owner holding a tablet, in front of her new website">
+        <div class="ow-site">
+          <div class="ow-bar"><i></i><i></i><i></i><span>yourbusiness</span></div>
+          <div class="ow-nav"><b>Amberly</b><span>Rooms</span><span>Projects</span><span>Visit us</span></div>
+          <div class="ow-arch"></div>
+          <div class="ow-head"><strong>Rooms that feel like you.</strong><i></i><i></i><i></i><i></i></div>
+          <div class="ow-line">Interior design for homes, cafes and small hotels.</div>
+          <div class="ow-btn">Book a visit</div>
+          <div class="ow-pics"><img src="images/hero-room-1.webp" width="312" height="274" alt=""><img src="images/hero-room-3.webp" width="243" height="217" alt=""></div>
+        </div>
+        <div class="ow-tints"><span>Your colours</span><i></i><i></i><i></i><svg viewBox="0 0 24 24"><path d="M4 2l16 8-7 2.500L9.500 20z"/></svg></div>
+        <img class="ow-boss" src="images/hero-owner.webp" srcset="images/hero-owner-small.webp 647w, images/hero-owner.webp 1113w" sizes="(max-width: 960px) 70vw, 38vw" width="1113" height="1390" alt="" fetchpriority="high">
+      </div>
     </div>
     <div class="slide app" aria-hidden="true">
       <div class="stage"><div class="orbit">
@@ -423,39 +431,65 @@
 
 <!-- ========== FOOTER: logo and emails, menu, rotating globe (js/footer.js) ========== -->
 <footer>
-  <div class="wrap">
+  <img class="f-cloud" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
+  <img class="f-cloud two" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
+  <div class="f-say wrap">
     <a class="logo" href="#top"><img src="images/logo-light.svg?c=3" width="990" height="200" alt="Digital Techware" loading="lazy"></a>
-    <h2>Ready when you are.</h2>
-    <a class="btn" href="#contact" data-chat>Chat with us</a>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="#solutions">Solutions</a></li>
-        <li><a href="#work">Our style</a></li>
-        <li><a href="#packages">Packages</a></li>
-        <li><a href="about.html">Our story</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <dl class="mails" hidden></dl>
+    <h2>Ready when <br>you are.</h2>
+    <div class="f-note">
+      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you look after it.</p>
+      <a href="#contact" data-chat>Chat with us<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
-  <canvas class="world" width="1200" height="400" role="img" aria-label="The edge of a slowly turning globe"></canvas>
-  <p class="legal">© <span id="year">2027</span> Digital Techware <a href="copyright.html">Copyright</a> <a href="privacy.html">Privacy</a></p>
+  <div class="f-explorer" aria-hidden="true">
+    <img src="images/footer-explorer.webp?c=1" width="900" height="1163" alt="" loading="lazy">
+    <canvas class="world" width="300" height="300"></canvas>
+  </div>
+  <p class="f-giant" aria-hidden="true">Techware</p>
+  <div class="f-card">
+    <div class="f-talk">
+      <h3>Talk to us</h3>
+      <dl class="mails" hidden></dl>
+      <form class="f-ask" hidden>
+        <label for="f-ask">What can we build for you?</label>
+        <span><input id="f-ask" maxlength="600" autocomplete="off" placeholder="Type a few words"><button type="submit">Start chat</button></span>
+      </form>
+    </div>
+    <nav aria-label="Footer">
+      <div>
+        <h3>Menu</h3>
+        <ul>
+          <li><a href="#solutions">Solutions</a></li>
+          <li><a href="#work">Our style</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">Our story</a></li>
+          <li><a href="statement.html">Our bold statement</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <p class="legal"><span>© <span id="year">2027</span> Digital Techware</span><a href="copyright.html">Copyright</a> <a href="privacy.html">Privacy</a></p>
+  </div>
 </footer>
 
 <div class="dock" id="dock"><a class="btn" href="#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1228134202"></script>
-<script src="js/menu.js?v=1228134202"></script>
-<script src="js/glass.js?v=1228134202"></script>
-<script src="js/enquiry.js?v=1228134202"></script>
-<script src="js/main.js?v=1228134202"></script>
-<script src="js/globe-data.js?v=1228134202"></script>
-<script src="js/drawings.js?v=1228134202" defer></script>
-<script src="js/packages.js?v=1228134202"></script>
-<script src="js/banner.js?v=1228134202"></script>
-<script src="js/slides.js?v=1228134202"></script>
-<script src="js/footer.js?v=1228134202"></script>
-<script src="js/chat.js?v=1228134202"></script>
+<script src="js/config.js?v=1228172903"></script>
+<script src="js/menu.js?v=1228172903"></script>
+<script src="js/glass.js?v=1228172903"></script>
+<script src="js/enquiry.js?v=1228172903"></script>
+<script src="js/main.js?v=1228172903"></script>
+<script src="js/drawings.js?v=1228172903" defer></script>
+<script src="js/packages.js?v=1228172903"></script>
+<script src="js/banner.js?v=1228172903"></script>
+<script src="js/slides.js?v=1228172903"></script>
+<script src="js/footer.js?v=1228172903"></script>
+<script src="js/chat.js?v=1228172903"></script>
 </body>
 </html>

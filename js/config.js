@@ -5,7 +5,7 @@ window.SITE = {
   // With only this set, the form opens the visitor's email app with the message filled in.
   email: "",
 
-  // Email addresses in the footer. Shown publicly. Leave one as "" to hide it on the live site.
+  // Email addresses in the footer. Shown publicly. Leave one as "" to hide it.
   emails: { info: "", support: "", tech: "" },
 
   // Optional: a form service address (for example from Formspree), so enquiries
