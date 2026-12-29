@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dotsebenjamin5-cloud.github.io/digital-techware/sitemap.xml
