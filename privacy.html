@@ -2,13 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!--
+  DIGITAL TECHWARE: PRIVACY
+
+  In this file, from top to bottom (press Ctrl + F and search for the name):
+    HEADER AND MENU
+    PRIVACY TEXT
+    FOOTER
+  How to edit the site: see EDITING-GUIDE.md in the main folder.
+-->
 <!-- Security: only this site's own files, Google Fonts and Formspree may be used by the page -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Title: shown on the browser tab and in Google. The description under it is the text Google shows below the title. -->
 <title>Privacy | Digital Techware</title>
 <meta name="description" content="What information the Digital Techware website collects, why, and the choices you have.">
 <meta name="theme-color" content="#ffffff">
+<!-- What people see when this page is shared on WhatsApp, Facebook or LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Privacy | Digital Techware">
 <meta property="og:site_name" content="Digital Techware">
@@ -22,16 +33,18 @@
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:description" content="What information the Digital Techware website collects, why, and the choices you have.">
 <link rel="icon" href="images/icon.png?c=3" type="image/png">
+<!-- Lettering, then styles: styles.css (everything), brand.css (colors) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1228193746">
-<link rel="stylesheet" href="css/brand.css?v=1228193746">
+<link rel="stylesheet" href="css/styles.css?v=1230200643">
+<link rel="stylesheet" href="css/brand.css?v=1230200643">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- ========== HEADER AND MENU: the same on every page. Change a link here, then in the other pages too ========== -->
 <header class="top">
   <a class="logo" href="index.html"><img src="images/logo.svg?c=3" width="990" height="200" alt="Digital Techware"><img class="light" src="images/logo-light.svg?c=3" width="990" height="200" alt=""></a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
@@ -64,26 +77,72 @@
 <!-- ========== PRIVACY TEXT ========== -->
 <section class="terms">
   <div class="wrap">
-    <p class="date">Last updated: 26 December 2026</p>
-    <h2>The short version</h2>
-    <p>You can read this whole website without telling us who you are. We only receive your details when you send us an enquiry or a WhatsApp message. We don’t use advertising or tracking cookies, and we don’t sell your information.</p>
-    <h2>What you send us</h2>
-    <p>Our enquiry and contact forms ask for:</p>
-    <ul><li>your name, email address and mobile number</li><li>what you need and a few lines about the project</li><li>your business name, current website and how you found us, if you choose to add them</li></ul>
-    <p>We use this to reply by email or phone, send you a copy of your enquiry, prepare a quote and, if you go ahead, do the work. Please don’t put passwords or payment details in the form.</p>
-    <h2>Chat and WhatsApp</h2>
-    <p>The chat on our pages is an automated assistant. What you type stays in your browser and disappears when you leave the page. If you choose “Continue on WhatsApp”, your answers are passed to WhatsApp, and once you press send there we receive your message, phone number and profile name. <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noopener">WhatsApp’s privacy policy</a> covers how it handles them.</p>
-    <h2>What happens automatically</h2>
-    <ul><li><strong>Hosting:</strong> like most websites, the company that hosts ours may record technical details such as your IP address, browser and the time of your visit, to keep the site running and secure.</li><li><strong>Fonts:</strong> our lettering loads from Google Fonts, so Google receives your IP address when a page opens. <a href="https://policies.google.com/privacy" rel="noopener">Google’s privacy policy</a> explains how it handles this.</li><li><strong>Movement effects:</strong> on some devices the banner follows your cursor or the tilt of your phone. This happens on your device and is never sent to us.</li></ul>
-    <h2>Who else sees your details</h2>
-    <p>Only the people at Digital Techware who handle your enquiry, and the email, form and hosting services that carry it to us. We may also share information if the law requires it.</p>
-    <h2>How long we keep it</h2>
-    <p>We keep enquiries for as long as we need them to reply and to work with you, and to meet any legal duties. You can ask us to delete yours sooner.</p>
-    <h2>Your choices</h2>
-    <p>You can ask to see the details we hold about you, correct them or have them deleted. You may have further rights under the law where you live, including the right to complain to your data protection authority.</p>
-    <p>Send us a message through the <a href="contact.html">contact page</a> and say it’s about privacy.</p>
-    <h2>Changes to this page</h2>
-    <p>If the way we handle information changes, we’ll update this page and the date at the top.</p>
+    <nav class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol><li><a href="#covers">What this page covers</a></li><li><a href="#collect">What we collect, and when</a></li><li><a href="#use">How we use it</a></li><li><a href="#cookies">Cookies and tracking</a></li><li><a href="#share">Who else handles it</a></li><li><a href="#keep">How long we keep it</a></li><li><a href="#protect">How we protect it</a></li><li><a href="#choices">Your choices and rights</a></li><li><a href="#children">Children</a></li><li><a href="#links">Links to other websites</a></li><li><a href="#changes">Changes and questions</a></li></ol>
+    </nav>
+    <div class="terms-text">
+      <p class="date">Last updated: December 30, 2026</p>
+      <ul class="gist"><li><strong>No cookies</strong>No ads, trackers or analytics.</li><li><strong>Never sold</strong>We use your details to help you.</li><li><strong>Your call</strong>Ask to see, fix or delete them.</li></ul>
+      <section id="covers">
+        <h2>What this page covers</h2>
+<p>This page explains how Digital Techware (“we”) handles personal information when you visit this website, send us a form, chat, call or email. Personal information means anything that can identify you, such as your name or phone number.</p>
+        <p>It doesn’t cover websites and apps we build for clients. Those belong to their owners, who have their own privacy policies.</p>
+      </section>
+      <section id="collect">
+        <h2>What we collect, and when</h2>
+<ul class="rows"><li><strong>When you send a form</strong><span>Your name, email and mobile number, what you need and your message. Your business name, current website and how you found us are optional. WhatsApp opens with your answers written out, and we receive them once you press send there.</span></li><li><strong>When you use the chat</strong><span>The chat is an automated assistant. What you type stays in your browser and disappears when you leave the page. If you choose “Continue on WhatsApp” and press send there, we receive your message, phone number and profile name.</span></li><li><strong>When you call or email</strong><span>Your phone number or email address, and whatever you choose to tell us.</span></li><li><strong>When you just visit</strong><span>The company that hosts our website may record technical details such as your IP address, browser and the time of your visit.</span></li></ul>
+        <p>Please don’t send us passwords, payment details or other sensitive information through a form or the chat.</p>
+      </section>
+      <section id="use">
+        <h2>How we use it</h2>
+<ul><li>To answer you, ask questions and prepare a quote.</li><li>To plan and do the work, if you go ahead.</li><li>To keep the website safe and working, and to stop spam.</li><li>To meet our legal and accounting obligations.</li></ul>
+        <p>Some laws ask us to name our reason for using your information. We use it because you asked us to do something, because we have a fair interest in running a safe business, or because the law requires it.</p>
+        <p>We don’t add you to a mailing list unless you ask, and no computer makes decisions about you.</p>
+      </section>
+      <section id="cookies">
+        <h2>Cookies and tracking</h2>
+<p>Our pages don’t set cookies. We don’t use advertising, visitor tracking or analytics tools, so there’s nothing for you to accept or switch off.</p>
+        <p>Because we don’t track you, the site works the same way if your browser sends a “Do Not Track” or “Global Privacy Control” signal.</p>
+        <p>On some devices the banner follows your cursor or the tilt of your phone. That happens on your device and is never sent to us.</p>
+      </section>
+      <section id="share">
+        <h2>Who else handles it</h2>
+<p>The people at Digital Techware who deal with your inquiry see it, along with the services we rely on:</p>
+        <ul class="rows"><li><strong>GitHub and Hostinger</strong><span>GitHub hosts this version of our website. Hostinger runs our email.</span></li><li><strong>WhatsApp</strong><span>Carries your message if you choose to chat there. <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noopener">Read its privacy policy</a>.</span></li><li><strong>Google Fonts</strong><span>Supplies our lettering, so Google receives your IP address when a page opens. <a href="https://policies.google.com/privacy" rel="noopener">Read its privacy policy</a>.</span></li></ul>
+        <p>We don’t sell your information or share it for advertising. We’d only pass it to anyone else if you asked us to, if the law required it, or to protect somebody’s rights or safety.</p>
+        <p>These services may store information in the United States or other countries, where privacy laws can differ from yours.</p>
+      </section>
+      <section id="keep">
+        <h2>How long we keep it</h2>
+<p>We keep inquiries for as long as we need them to reply and to work with you. We may keep records of paid work for longer where tax or other laws require it. You can ask us to delete your details sooner.</p>
+      </section>
+      <section id="protect">
+        <h2>How we protect it</h2>
+<p>The connection to our website is encrypted, our forms limit repeated sending, and only the people who need your details to help you should see them.</p>
+        <p>No website or email can be perfectly secure. If something went wrong and put your information at risk, we’d tell you and the authorities where the law requires it.</p>
+      </section>
+      <section id="choices">
+        <h2>Your choices and rights</h2>
+<p>Wherever you live, you can ask us to:</p>
+        <ul><li>show you the details we hold about you, or send you a copy</li><li>correct anything that’s wrong</li><li>delete your details</li><li>stop using them in a certain way</li></ul>
+        <p>Email <a href="mailto:support@digital-techware.com">support@digital-techware.com</a> and say it’s about privacy. It’s free, and we won’t treat you differently for asking. We may need to check it’s really you first, and the law sometimes requires us to keep certain records. If so, we’ll explain.</p>
+        <p>Depending on where you live, you may have more rights, including the right to complain to your state attorney general or data protection authority.</p>
+      </section>
+      <section id="children">
+        <h2>Children</h2>
+<p>This website is for businesses and adults planning a project. It isn’t meant for children under 13, and we don’t knowingly collect their information. If you think a child has sent us their details, tell us and we’ll delete them.</p>
+      </section>
+      <section id="links">
+        <h2>Links to other websites</h2>
+<p>We link to a few websites we don’t run. Their own privacy policies apply once you’re there.</p>
+      </section>
+      <section id="changes">
+        <h2>Changes and questions</h2>
+<p>If the way we handle information changes, we’ll update this page and the date at the top.</p>
+        <p>Have a question? Email <a href="mailto:support@digital-techware.com">support@digital-techware.com</a> or use the <a href="contact.html">contact page</a>.</p>
+      </section>
+    </div>
   </div>
 </section>
 <!-- ========== END OF PRIVACY TEXT ========== -->
@@ -98,8 +157,8 @@
     <a class="logo" href="index.html"><img src="images/logo-light.svg?c=3" width="990" height="200" alt="Digital Techware" loading="lazy"></a>
     <h2>Ready when <br>you are.</h2>
     <div class="f-note">
-      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you look after it.</p>
-      <a href="index.html#contact">Start your project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you take care of it.</p>
+      <a class="btn" href="index.html#contact">Start your project</a>
     </div>
   </div>
   <div class="f-explorer" aria-hidden="true">
@@ -111,6 +170,7 @@
     <div class="f-talk">
       <h3>Talk to us</h3>
       <dl class="mails" hidden></dl>
+      <!-- What is typed here starts the chat -->
       <form class="f-ask" hidden>
         <label for="f-ask">What can we build for you?</label>
         <span><input id="f-ask" maxlength="600" autocomplete="off" placeholder="Type a few words"><button type="submit">Start chat</button></span>
@@ -120,12 +180,14 @@
   </div>
 </footer>
 
+<!-- "Get a quote" bar at the bottom of phones (shown by js/menu.js) -->
 <div class="dock" id="dock"><a class="btn" href="index.html#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1228193746"></script>
-<script src="js/menu.js?v=1228193746"></script>
-<script src="js/glass.js?v=1228193746"></script>
-<script src="js/footer.js?v=1228193746"></script>
-<script src="js/chat.js?v=1228193746"></script>
+<!-- Scripts. config.js holds your email, phone and chat settings -->
+<script src="js/config.js?v=1230200643"></script>
+<script src="js/menu.js?v=1230200643"></script>
+<script src="js/glass.js?v=1230200643"></script>
+<script src="js/footer.js?v=1230200643"></script>
+<script src="js/chat.js?v=1230200643"></script>
 </body>
 </html>

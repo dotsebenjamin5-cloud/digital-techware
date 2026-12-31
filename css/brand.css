@@ -1,81 +1,262 @@
-/* BRAND COLOURS: the three logo colours only. Loaded after styles.css
+/* ==========================================================================
+   DIGITAL TECHWARE: BRAND COLORS (loaded after styles.css, so what is here wins)
+
    Plum #5f1d66, orange #cb491a, cream #fff6ee.
-   #ff9a5e is the same orange as the logo uses on dark backgrounds, where the deeper one is hard to read. */
-:root { --ink: #5f1d66; --soft: #5a4058; --hot: #cb491a; --teal: #cb491a; --sun: #ff9a5e; --peri: #fff6ee; --pale: #fff6ee; }
+   #ff9a5e is the same orange as the logo uses on dark backgrounds, where the deeper one is hard to read.
+
+   TO CHANGE A COLOR EVERYWHERE: change it below, then use Find and Replace on the same code
+   in the three files in the css folder. Some styles name the color directly.
+   ========================================================================== */
+
+:root {
+  --ink: #5f1d66;  /* plum: headings, text, dark sections */
+  --soft: #5a4058;  /* quieter text */
+  --hot: #cb491a;  /* orange: main buttons and highlights */
+  --teal: #cb491a;  /* the same orange (the name is from an earlier design) */
+  --sun: #ff9a5e;  /* light orange, for dark backgrounds */
+  --peri: #fff6ee;  /* cream */
+  --pale: #fff6ee;  /* cream: page background */
+}
 body { background: #fff6ee; }
 
 /* Main buttons: burnt orange with white words */
-.btn:not(.line), .hero .btn:not(.line), .top .btn, .top:not(.light) .btn, .digital .btn:not(.line), .result .btn, .isle .btn, #form .btn, .statement .btn, .team .btn, .wa-go { background: #cb491a; border-color: #cb491a; color: #fff; }
+.btn:not(.line),
+.hero .btn:not(.line),
+.top .btn,
+.top:not(.light) .btn,
+.digital .btn:not(.line),
+.result .btn,
+.isle .btn,
+#form .btn,
+.statement .btn,
+.team .btn,
+.wa-go {
+  background: #cb491a;
+  border-color: #cb491a;
+  color: #fff;
+}
 @media (hover: hover) {
-  .btn:not(.line):hover, .path .btn:hover, #form .btn:hover, .top.light .btn:hover, .wa-go:hover { background: #5f1d66; border-color: #5f1d66; color: #fff; }
-  .hero .btn:not(.line):hover, .top:not(.light) .btn:hover, .digital .btn:not(.line):hover, .isle .btn:hover, .result .btn:hover, .statement .btn:hover { background: #fff; border-color: #fff; color: #5f1d66; }
+  .btn:not(.line):hover, .path .btn:hover, #form .btn:hover, .top.light .btn:hover, .wa-go:hover {
+    background: #5f1d66;
+    border-color: #5f1d66;
+    color: #fff;
+  }
+  .hero .btn:not(.line):hover,
+  .top:not(.light) .btn:hover,
+  .digital .btn:not(.line):hover,
+  .isle .btn:hover,
+  .result .btn:hover,
+  .statement .btn:hover {
+    background: #fff;
+    border-color: #fff;
+    color: #5f1d66;
+  }
 }
 .live svg { stroke: #fff; }
 .redo, .redo h3, .redo p, .redo li, .reply, .qsteps li::before { color: #fff; }
-.redo .btn:not(.line) { background: #5f1d66; border-color: #5f1d66; }
+.redo .btn:not(.line) {
+  background: #5f1d66;
+  border-color: #5f1d66;
+}
 .redo li::before { border-color: #fff; }
-
-/* Banner: all five slides share the plum of the Solutions section below */
 
 /* Calmer large areas: peach and cream, with plum only where white words sit */
 .work { background: #5f1d66; }
 .paths .path { background: #fff6ee; }
 .paths .redo { background: #5f1d66; }
-.redo .btn:not(.line) { background: #cb491a; border-color: #cb491a; }
-.redo .btn:not(.line):hover { background: #fff; border-color: #fff; color: #5f1d66; }
-.digital { color: #5f1d66; background: linear-gradient(110deg, #fff6ee, #fff6ee); }
+.redo .btn:not(.line) {
+  background: #cb491a;
+  border-color: #cb491a;
+}
+.redo .btn:not(.line):hover {
+  background: #fff;
+  border-color: #fff;
+  color: #5f1d66;
+}
+.digital {
+  color: #5f1d66;
+  background: linear-gradient(110deg, #fff6ee, #fff6ee);
+}
 .digital::before { display: none; }
 .digital h2 + p, .live small { color: #5a4058; }
-.digital .btn.line { background: transparent; border-color: #5f1d66; color: #5f1d66; }
-.digital .btn:hover, .digital .btn:not(.line):hover, .digital .btn.line:hover { background: #5f1d66; border-color: #5f1d66; color: #fff; }
-.digital .live { background: #fff6ee; border-color: #fff6ee; box-shadow: 0 22px 40px -26px #5f1d6680; }
+.digital .btn.line {
+  background: transparent;
+  border-color: #5f1d66;
+  color: #5f1d66;
+}
+.digital .btn:hover, .digital .btn:not(.line):hover, .digital .btn.line:hover {
+  background: #5f1d66;
+  border-color: #5f1d66;
+  color: #fff;
+}
+.digital .live {
+  background: #fff6ee;
+  border-color: #fff6ee;
+  box-shadow: 0 22px 40px -26px #5f1d6680;
+}
 .digital .link { background: repeating-linear-gradient(90deg, #cb491a99 0 5px, transparent 5px 10px); }
-.digital .paper { background-color: #fff; box-shadow: 0 14px 24px -14px #5f1d6680; }
+.digital .paper {
+  background-color: #fff;
+  box-shadow: 0 14px 24px -14px #5f1d6680;
+}
 .digital :focus-visible { outline-color: #5f1d66; }
 .contact { background: #5f1d66; }
 .statement { background: #5f1d66; }
 body .sv-cta { background: #5f1d66; }
-body .sv-hero .btn:not(.line), body .sv-cta .btn:not(.line) { background: #cb491a; border-color: #cb491a; color: #fff; }
-body .sv-hero .btn:not(.line):hover, body .sv-cta .btn:not(.line):hover { background: #fff; border-color: #fff; color: #5f1d66; }
+body .sv-hero .btn:not(.line), body .sv-cta .btn:not(.line) {
+  background: #cb491a;
+  border-color: #cb491a;
+  color: #fff;
+}
+body .sv-hero .btn:not(.line):hover, body .sv-cta .btn:not(.line):hover {
+  background: #fff;
+  border-color: #fff;
+  color: #5f1d66;
+}
 .services { padding-top: clamp(72px, 8vw, 112px); }
 
 /* JELLY BUTTONS: a soft, rounded look on every button. The squash itself is at the end of js/menu.js */
-.btn, .wa-go { transition: background-color .25s, border-color .25s, color .25s; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.btn:not(.line), .wa-go { box-shadow: inset 0 2px 1px #ffffff73, inset 0 -4px 0 #5f1d6640, inset 0 -10px 14px -6px #5f1d664d, 0 12px 20px -12px #1a061c99; }
+.btn, .wa-go {
+  transition: background-color .25s, border-color .25s, color .25s;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.btn:not(.line), .wa-go {
+  box-shadow:
+    inset 0 2px 1px #ffffff73,
+    inset 0 -4px 0 #5f1d6640,
+    inset 0 -10px 14px -6px #5f1d664d,
+    0 12px 20px -12px #1a061c99;
+}
 .btn.line { box-shadow: inset 0 -4px 0 #cb491a40; }
 .btn:hover, .btn:active { transform: none; }
+
 /* The live chat button and the answers inside the chat squash too */
-.chat-open, .picks button { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
-.chat-open, .chat-open:hover, .chat-open:active { transition: bottom .3s, background .3s, border-color .3s, visibility .25s; }
-.chat-open img { transform: none !important; -webkit-user-drag: none; }
+.chat-open, .picks button {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.chat-open, .chat-open:hover, .chat-open:active {
+  transition: bottom .3s, background .3s, border-color .3s, visibility .25s;
+}
+.chat-open img {
+  transform: none !important;
+  -webkit-user-drag: none;
+}
 
 /* SOFT TILES (neumorphism): gently raised shapes, on cream sections only */
-.paths .path:not(.redo), .digital .live, .sv-feats li { border: 0; background: #fff6ee; box-shadow: 10px 12px 26px -6px #d9bfae99, -10px -10px 22px #ffffff, inset 0 1px 0 #ffffff; }
-.paths .path:not(.redo) .btn.line { background: transparent; border-color: #5f1d66; color: #5f1d66; }
-.paths .path:not(.redo) .btn.line:hover { background: #5f1d66; color: #ffffff; }
-.isle .btn.line { background: transparent; border-color: #ffffffb3; color: #ffffff; }
-@media (hover: hover) { .isle .btn.line:hover, footer .btn.line:hover { background: #ffffff; border-color: #ffffff; color: #5f1d66; } }
+.paths .path:not(.redo), .digital .live, .sv-feats li {
+  border: 0;
+  background: #fff6ee;
+  box-shadow: 10px 12px 26px -6px #d9bfae99, -10px -10px 22px #ffffff, inset 0 1px 0 #ffffff;
+}
+.paths .path:not(.redo) .btn.line {
+  background: transparent;
+  border-color: #5f1d66;
+  color: #5f1d66;
+}
+.paths .path:not(.redo) .btn.line:hover {
+  background: #5f1d66;
+  color: #ffffff;
+}
+.isle .btn.line {
+  background: transparent;
+  border-color: #ffffffb3;
+  color: #ffffff;
+}
+@media (hover: hover) {
+  .isle .btn.line:hover, footer .btn.line:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #5f1d66;
+  }
+}
 
 /* LIQUID GLASS SIDE MENU (phones and tablets): clear at the rim, where js/glass.js bends the page, and deeper in the middle so the words stay easy to read.
    js/glass.js adds .liquid only where the browser can draw it, such as Chrome on Android. iPhones keep the menu glass in styles.css */
 @media (max-width: 960px) {
-  .top nav.liquid { border-color: transparent; background: linear-gradient(90deg, #5f1d6626, #5f1d66cc 24% 76%, #5f1d6626); -webkit-backdrop-filter: url(#liquid); backdrop-filter: url(#liquid);
-    box-shadow: inset 0 0 0 1px #ffffff40, inset 1.5px 1.5px 1px #ffffffb3, inset -1px -1px 1px #ffffff66, inset 8px 0 12px -9px #ffffff99, inset -8px 0 12px -9px #ffffff80, 0 22px 44px -16px #2a0b2ecc; }
-  .top.light nav.liquid { background: linear-gradient(90deg, #fff6ee26, #fff6eee6 24% 76%, #fff6ee26);
-    box-shadow: inset 0 0 0 1px #5f1d6626, inset 1.5px 1.5px 1px #ffffff, inset -1px -1px 1px #ffffff, inset 8px 0 12px -9px #5f1d664d, inset -8px 0 12px -9px #5f1d6640, 0 22px 44px -16px #5f1d6699; }
+  .top nav.liquid {
+    border-color: transparent;
+    background: linear-gradient(90deg, #5f1d6626, #5f1d66cc 24% 76%, #5f1d6626);
+    -webkit-backdrop-filter: url(#liquid);
+    backdrop-filter: url(#liquid);
+    box-shadow:
+      inset 0 0 0 1px #ffffff40,
+      inset 1.5px 1.5px 1px #ffffffb3,
+      inset -1px -1px 1px #ffffff66,
+      inset 8px 0 12px -9px #ffffff99,
+      inset -8px 0 12px -9px #ffffff80,
+      0 22px 44px -16px #2a0b2ecc;
+  }
+  .top.light nav.liquid {
+    background: linear-gradient(90deg, #fff6ee26, #fff6eee6 24% 76%, #fff6ee26);
+    box-shadow:
+      inset 0 0 0 1px #5f1d6626,
+      inset 1.5px 1.5px 1px #ffffff,
+      inset -1px -1px 1px #ffffff,
+      inset 8px 0 12px -9px #5f1d664d,
+      inset -8px 0 12px -9px #5f1d6640,
+      0 22px 44px -16px #5f1d6699;
+  }
 }
-@media (max-width: 960px) and (prefers-reduced-transparency: reduce) { .top nav.liquid { background: #5f1d66; } .top.light nav.liquid { background: #ffffff; } }
+@media (max-width: 960px) and (prefers-reduced-transparency: reduce) {
+  .top nav.liquid { background: #5f1d66; }
+  .top.light nav.liquid { background: #ffffff; }
+}
 
 /* SUNSET SCROLL: the Go Digital section */
-.digital { padding: 0; overflow: visible; background: none; }
-.dusk { position: relative; overflow: clip; padding-block: clamp(72px, 8vw, 112px) 200px; background: linear-gradient(var(--high, #fff6ee), var(--low, #fff6ee)); }
+.digital {
+  padding: 0;
+  overflow: visible;
+  background: none;
+}
+.dusk {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(72px, 8vw, 112px) 200px;
+  background: linear-gradient(var(--high, #fff6ee), var(--low, #fff6ee));
+}
 .dusk .wrap { position: relative; }
-.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.sky svg { position: absolute; left: 0; bottom: -1px; width: 100%; height: 170px; }
-.sky path { fill: #5f1d66; } .sky .far { fill: #cb491a; opacity: calc(.5 - var(--p, 0) * .5); }
-.sun { position: absolute; left: 76%; top: calc(4% + var(--p, 0) * 104%); width: clamp(120px, 15vw, 210px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #fff6ee, #ff9a5e 78%); box-shadow: 0 0 90px 10px #ff9a5e73; }
-.stars { position: absolute; inset: 0 0 70%; opacity: calc((var(--p, 0) - .72) * 4); background:
-  radial-gradient(circle, #fff6ee 1.4px, transparent 2px) 20px 96px / 433px 211px, radial-gradient(circle, #ffffffb3 1px, transparent 1.6px) 140px 118px / 271px 167px, radial-gradient(circle, #ffffff80 1px, transparent 1.5px) 230px 150px / 367px 127px; }
+.sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sky svg {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 170px;
+}
+.sky path { fill: #5f1d66; }
+.sky .far {
+  fill: #cb491a;
+  opacity: calc(.5 - var(--p, 0) * .5);
+}
+.sun {
+  position: absolute;
+  left: 76%;
+  top: calc(4% + var(--p, 0) * 104%);
+  width: clamp(120px, 15vw, 210px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #fff6ee, #ff9a5e 78%);
+  box-shadow: 0 0 90px 10px #ff9a5e73;
+}
+.stars {
+  position: absolute;
+  inset: 0 0 70%;
+  opacity: calc((var(--p, 0) - .72) * 4);
+  background:
+    radial-gradient(circle, #fff6ee 1.4px, transparent 2px) 20px 96px / 433px 211px,
+    radial-gradient(circle, #ffffffb3 1px, transparent 1.6px) 140px 118px / 271px 167px,
+    radial-gradient(circle, #ffffff80 1px, transparent 1.5px) 230px 150px / 367px 127px;
+}
 .digital h2, .digital h2 + p { transition: color .35s; }
 .digital .btn, .digital .btn.line { transition: background-color .35s, border-color .35s, color .35s; }
 .digital .live { box-shadow: 0 22px 40px -22px #5f1d6699; }
@@ -83,20 +264,66 @@ body .sv-hero .btn:not(.line):hover, body .sv-cta .btn:not(.line):hover { backgr
 .digital.night { color: #ffffff; }
 .digital.night h2 + p { color: #fff6ee; }
 .digital.night .live { color: #5f1d66; }
-.digital.night .btn:not(.line) { background: #fff6ee; border-color: #fff6ee; color: #5f1d66; }
-.digital.night .btn.line { border-color: #ffffff; color: #ffffff; }
-.digital.night .link { background: repeating-linear-gradient(90deg, #fff6ee 0 5px, transparent 5px 10px); }
+.digital.night .btn:not(.line) {
+  background: #fff6ee;
+  border-color: #fff6ee;
+  color: #5f1d66;
+}
+.digital.night .btn.line {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+.digital.night .link {
+  background: repeating-linear-gradient(90deg, #fff6ee 0 5px, transparent 5px 10px);
+}
 .digital.night :focus-visible { outline-color: #ffffff; }
-@media (hover: hover) { .digital.night .btn:hover, .digital.night .btn.line:hover { background: #5f1d66; border-color: #5f1d66; color: #ffffff; } }
+@media (hover: hover) {
+  .digital.night .btn:hover, .digital.night .btn.line:hover {
+    background: #5f1d66;
+    border-color: #5f1d66;
+    color: #ffffff;
+  }
+}
 @media (min-width: 961px) and (min-height: 640px) {
   .digital.sets { height: 190vh; }
-  .sets .dusk { position: sticky; top: 0; display: grid; align-items: center; height: 100vh; padding-block: 90px 130px; }
+  .sets .dusk {
+    position: sticky;
+    top: 0;
+    display: grid;
+    align-items: center;
+    height: 100vh;
+    padding-block: 90px 130px;
+  }
 }
-@media (max-width: 960px) { .sun { left: auto; right: -20px; } }
+@media (max-width: 960px) {
+  .sun {
+    left: auto;
+    right: -20px;
+  }
+}
 
 /* PACKAGES: a soft glow where each model will stand, until js/packages.js has it ready */
-.lively .isle canvas { opacity: 0; transition: opacity .8s; } .drawn .isle canvas { opacity: 1; }
-.lively .isle-view::before { content: ''; position: absolute; left: 22%; right: 22%; bottom: 20%; height: 15%; border-radius: 50%; background: #ffffff24; transition: opacity .5s; }
+.lively .isle canvas {
+  opacity: 0;
+  transition: opacity .8s;
+}
+.drawn .isle canvas { opacity: 1; }
+.lively .isle-view::before {
+  content: '';
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 20%;
+  height: 15%;
+  border-radius: 50%;
+  background: #ffffff24;
+  transition: opacity .5s;
+}
 .drawn .isle-view::before { opacity: 0; }
-@media (prefers-reduced-motion: no-preference) { .lively:not(.drawn) .isle-view::before { animation: waiting 1.6s ease-in-out infinite alternate; } }
-@keyframes waiting { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lively:not(.drawn) .isle-view::before { animation: waiting 1.6s ease-in-out infinite alternate; }
+}
+@keyframes waiting {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}

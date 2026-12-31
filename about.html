@@ -2,13 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!--
+  DIGITAL TECHWARE: OUR STORY AND TEAM
+
+  In this file, from top to bottom (press Ctrl + F and search for the name):
+    HEADER AND MENU
+    OUR STORY OPENING
+    OUR STORY SECTION
+    OUR TEAM SECTION
+    FOOTER
+  How to edit the site: see EDITING-GUIDE.md in the main folder.
+-->
 <!-- Security: only this site's own files, Google Fonts and Formspree may be used by the page -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Title: shown on the browser tab and in Google. The description under it is the text Google shows below the title. -->
 <title>Our story and team | Digital Techware</title>
 <meta name="description" content="Meet Digital Techware: why we build websites, and the designers, developers and security people who plan, build and protect yours.">
 <meta name="theme-color" content="#ffffff">
+<!-- What people see when this page is shared on WhatsApp, Facebook or LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Our story and team | Digital Techware">
 <meta property="og:site_name" content="Digital Techware">
@@ -22,20 +35,22 @@
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:description" content="Meet Digital Techware: why we build websites, and the designers, developers and security people who plan, build and protect yours.">
 <link rel="icon" href="images/icon.png?c=3" type="image/png">
+<!-- Lettering, then styles: styles.css (everything), brand.css (colors) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1228193746">
-<link rel="stylesheet" href="css/brand.css?v=1228193746">
+<link rel="stylesheet" href="css/styles.css?v=1230200643">
+<link rel="stylesheet" href="css/brand.css?v=1230200643">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Tells Google what this page and the business are -->
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "name": "Our story and team | Digital Techware", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/about.html", "about": {"@type": "Organization", "@id": "https://dotsebenjamin5-cloud.github.io/digital-techware/#business", "name": "Digital Techware", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/", "logo": "https://dotsebenjamin5-cloud.github.io/digital-techware/images/share-logo.png", "description": "Digital Techware designs and builds websites, online shops, mobile apps and custom CRMs for growing businesses. Get a written quote before any work starts."}}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "name": "Our story and team | Digital Techware", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/about.html", "about": {"@type": "Organization", "@id": "https://dotsebenjamin5-cloud.github.io/digital-techware/#business", "name": "Digital Techware", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/", "logo": "https://dotsebenjamin5-cloud.github.io/digital-techware/images/share-logo.png", "description": "Digital Techware designs and builds websites, online stores, mobile apps and custom CRMs for growing businesses. Get a written quote before any work starts."}}]}
 </script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- ========== HEADER AND MENU: the same on every page. Change a link here, then in the other pages too ========== -->
 <header class="top">
   <a class="logo" href="index.html"><img src="images/logo.svg?c=3" width="990" height="200" alt="Digital Techware"><img class="light" src="images/logo-light.svg?c=3" width="990" height="200" alt=""></a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
@@ -58,10 +73,21 @@
 
 <main id="main" data-dark>
 
-<section class="opening">
+<!-- ========== OUR STORY OPENING: point at a person and the headline names their trade (js/story.js) ========== -->
+<section class="opening owners">
   <div class="wrap">
-    <h1>Good businesses<br>deserve better<br>websites</h1>
-    <p>That belief is behind everything we design and build.</p>
+    <h1>Good <span class="who">businesses</span><br>deserve better websites</h1>
+    <div class="belief">
+      <p>That belief is behind everything we design and build.</p>
+      <a href="#team">Meet the team<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <div class="windows" role="group" aria-label="People who run good businesses">
+      <button type="button" class="potter" data-word="potters" aria-pressed="false" aria-label="Good potters"><img src="images/owner-potter.webp?c=1" width="620" height="620" alt=""></button>
+      <button type="button" class="mechanic" data-word="mechanics" aria-pressed="false" aria-label="Good mechanics"><img src="images/owner-mechanic.webp?c=1" width="620" height="620" alt=""></button>
+      <button type="button" class="stylist" data-word="stylists" aria-pressed="false" aria-label="Good stylists"><img src="images/owner-stylist.webp?c=1" width="620" height="620" alt=""></button>
+      <button type="button" class="grower" data-word="growers" aria-pressed="false" aria-label="Good growers"><img src="images/owner-grower.webp?c=1" width="620" height="620" alt=""></button>
+      <button type="button" class="store" data-word="store owners" aria-pressed="false" aria-label="Good store owners"><img src="images/owner-store.webp?c=1" width="620" height="620" alt=""></button>
+    </div>
   </div>
 </section>
 
@@ -79,7 +105,7 @@
     </div>
   </div>
   <div class="wrap field up">
-    <canvas id="dots" role="img" aria-label="Dots that form a light bulb, then a shop, then a website, then a map of the world"></canvas>
+    <canvas id="dots" role="img" aria-label="Dots that form a light bulb, then a store, then a website, then a map of the world"></canvas>
     <div class="chapters">
       <button type="button" aria-pressed="true"><strong>An idea</strong><span>It starts in someone’s head.</span></button>
       <button type="button" aria-pressed="false"><strong>A business</strong><span>Doors open. The work is good.</span></button>
@@ -99,7 +125,7 @@
     </div>
     <ul class="people">
       <li class="person up">
-        <div class="photo"><img src="images/team-benjamin-dotse.svg?c=5" width="600" height="600" alt="" loading="lazy"></div>
+        <div class="photo"><img src="images/team-benjamin-dotse.webp?c=1" width="640" height="640" alt="" loading="lazy"></div>
         <h3>Benjamin Dotse</h3>
         <p>Web Developer</p>
       </li>
@@ -111,7 +137,7 @@
       <li class="person up">
         <div class="photo"><img src="images/team-sammy-young.svg?c=5" width="600" height="600" alt="" loading="lazy"></div>
         <h3>Sammy Young</h3>
-        <p>Mobile App &amp; Cyber Security Champion</p>
+        <p>Mobile App &amp; Cybersecurity Champion</p>
       </li>
       <li class="person up">
         <div class="photo"><img src="images/team-uriah-tehodah.svg?c=5" width="600" height="600" alt="" loading="lazy"></div>
@@ -131,7 +157,7 @@
 
 </main>
 
-<!-- ========== FOOTER: logo and emails, menu, rotating globe (js/footer.js) ========== -->
+<!-- ========== FOOTER: logo and emails, menu, rotating globe (js/footer.js). The same on every page ========== -->
 <footer>
   <img class="f-cloud" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
   <img class="f-cloud two" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
@@ -139,8 +165,8 @@
     <a class="logo" href="index.html"><img src="images/logo-light.svg?c=3" width="990" height="200" alt="Digital Techware" loading="lazy"></a>
     <h2>Ready when <br>you are.</h2>
     <div class="f-note">
-      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you look after it.</p>
-      <a href="index.html#contact">Start your project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you take care of it.</p>
+      <a class="btn" href="index.html#contact">Start your project</a>
     </div>
   </div>
   <div class="f-explorer" aria-hidden="true">
@@ -152,16 +178,32 @@
     <div class="f-talk">
       <h3>Talk to us</h3>
       <dl class="mails" hidden></dl>
+      <!-- What is typed here starts the chat -->
       <form class="f-ask" hidden>
         <label for="f-ask">What can we build for you?</label>
         <span><input id="f-ask" maxlength="600" autocomplete="off" placeholder="Type a few words"><button type="submit">Start chat</button></span>
       </form>
     </div>
+    <!-- Footer links -->
     <nav aria-label="Footer">
-      <div>
-        <h3>Menu</h3>
+      <div class="f-solutions">
+        <h3>Solutions</h3>
         <ul>
-          <li><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="business-websites.html">Business websites</a></li>
+          <li><a href="online-shops.html">Online stores</a></li>
+          <li><a href="mobile-apps.html">Mobile apps</a></li>
+          <li><a href="web-apps.html">Web apps</a></li>
+          <li><a href="custom-crm.html">Custom CRMs</a></li>
+          <li><a href="ui-ux-design.html">UI/UX design</a></li>
+          <li><a href="cybersecurity.html">Cybersecurity</a></li>
+          <li><a href="support-and-care.html">Support and care</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li class="f-small"><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="index.html#checkup">Site checkup</a></li>
           <li><a href="index.html#work">Our style</a></li>
           <li><a href="index.html#packages">Packages</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
@@ -170,7 +212,7 @@
       <div>
         <h3>Company</h3>
         <ul>
-          <li><a href="about.html">Our story</a></li>
+          <li><a href="about.html" aria-current="page">Our story</a></li>
           <li><a href="statement.html">Our bold statement</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -180,13 +222,15 @@
   </div>
 </footer>
 
+<!-- "Get a quote" bar at the bottom of phones (shown by js/menu.js) -->
 <div class="dock" id="dock"><a class="btn" href="index.html#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1228193746"></script>
-<script src="js/menu.js?v=1228193746"></script>
-<script src="js/glass.js?v=1228193746"></script>
-<script src="js/story.js?v=1228193746"></script>
-<script src="js/footer.js?v=1228193746"></script>
-<script src="js/chat.js?v=1228193746"></script>
+<!-- Scripts. config.js holds your email, phone and chat settings -->
+<script src="js/config.js?v=1230200643"></script>
+<script src="js/menu.js?v=1230200643"></script>
+<script src="js/glass.js?v=1230200643"></script>
+<script src="js/story.js?v=1230200643"></script>
+<script src="js/footer.js?v=1230200643"></script>
+<script src="js/chat.js?v=1230200643"></script>
 </body>
 </html>

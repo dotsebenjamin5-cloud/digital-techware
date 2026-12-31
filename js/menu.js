@@ -8,8 +8,10 @@
 
   /* Header and mobile menu */
   const top = $('.top'), nav = $('#nav'), burger = $('#burger'), dock = $('#dock');
+  // Opens or closes the phone menu
   const menu = open => {
-    nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open);
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
     if (!open) $$('.has-sub', nav).forEach(box => box.classList.remove('open'));
   };
   // Phones and tablets show each link as an icon with a short label. Desktop keeps the full words. [part of the address, label, icon]
@@ -33,18 +35,25 @@
   burger.addEventListener('click', () => menu(!nav.classList.contains('open')));
   nav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); }
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      menu(false);
+      burger.focus();
+    }
   });
   document.addEventListener('click', e => { if (!top.contains(e.target)) menu(false); });
 
   /* Light on the rim of the glass bar, near the cursor */
-  top.addEventListener('pointermove', e => { top.style.setProperty('--lx', e.clientX - Math.max(8, innerWidth * .02) + 'px'); top.style.setProperty('--ly', e.clientY - 7 + 'px'); });
+  top.addEventListener('pointermove', e => {
+    top.style.setProperty('--lx', e.clientX - Math.max(8, innerWidth * .02) + 'px');
+    top.style.setProperty('--ly', e.clientY - 7 + 'px');
+  });
   top.addEventListener('pointerleave', () => top.style.removeProperty('--lx'));
 
   /* Menu highlight that glides between links */
   const glider = document.createElement('span');
   glider.className = 'glider';
   nav.prepend(glider);
+  // Moves the highlight to link a
   const glide = a => {
     const box = nav.getBoundingClientRect(), at = a.getBoundingClientRect();
     glider.style.setProperty('--x', at.left - box.left - nav.clientLeft + 'px');
@@ -54,6 +63,7 @@
     glider.offsetWidth; // place it before fading in, so it doesn't fly in from the edge
     nav.classList.add('gliding');
   };
+  // Takes the highlight away, unless a link is selected with the keyboard
   const unglide = () => {
     const kept = $('a:not(.btn):focus-visible', nav);
     if (kept) glide(kept); else nav.classList.remove('gliding');
@@ -71,25 +81,47 @@
   $$('.has-sub', nav).forEach(box => {
     const link = $('a', box);
     let touch = false;
-    box.addEventListener('keydown', e => { if (e.key === 'Escape') { box.classList.add('shut'); link.focus(); } });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        box.classList.add('shut');
+        link.focus();
+      }
+    });
     box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) box.classList.remove('shut'); });
-    box.addEventListener('pointerenter', () => { box.classList.remove('shut'); glide(link); });
+    box.addEventListener('pointerenter', () => {
+      box.classList.remove('shut');
+      glide(link);
+    });
     box.addEventListener('pointerleave', () => box.classList.remove('shut'));
     link.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; });
     link.addEventListener('click', e => {
-      if ((touch || innerWidth <= 960) && !box.classList.contains('open')) { e.preventDefault(); e.stopPropagation(); box.classList.add('open'); }
+      if ((touch || innerWidth <= 960) && !box.classList.contains('open')) {
+        e.preventDefault();
+        e.stopPropagation();
+        box.classList.add('open');
+      }
       else box.classList.remove('open');
     });
     document.addEventListener('pointerdown', e => { if (!box.contains(e.target)) box.classList.remove('open'); });
-    $$('.sub a', box).forEach(a => a.addEventListener('click', () => { box.classList.remove('open'); a.blur(); }));
+    $$('.sub a', box).forEach(a => a.addEventListener('click', () => {
+      box.classList.remove('open');
+      a.blur();
+    }));
   });
 
   /* Sticky header colour, and the phone "Get a quote" bar between hero and form */
   // The glass is dark over the banner, over a whole [data-dark] page and over the dark sections, so the menu stays readable
-  const contact = $('#contact, footer'), darkEnd = $('.hero, [data-dark]'), darkParts = $$('.offer, .digital, .checkup, .work, .packages, .contact, .sv-show, .sv-cta, footer');
+  const contact = $('#contact, footer'),
+    darkEnd = $('.hero, [data-dark]'),
+    darkParts = $$('.offer, .digital, .checkup, .work, .packages, .contact, .sv-show, .sv-cta, footer');
+  // Runs on every scroll: picks the light or dark header
   const onScroll = () => {
     top.classList.toggle('stuck', scrollY > 20);
-    const overDark = darkParts.some(el => { if (el.matches('.digital:not(.night)')) return false; const box = el.getBoundingClientRect(); return box.top < 40 && box.bottom > 40; });
+    const overDark = darkParts.some(el => {
+      if (el.matches('.digital:not(.night)')) return false;
+      const box = el.getBoundingClientRect();
+      return box.top < 40 && box.bottom > 40;
+    });
     top.classList.toggle('light', (darkEnd.getBoundingClientRect().bottom <= 40 || darkEnd.classList.contains('pale')) && !overDark);   // .pale: the white banner slide
     dock.classList.toggle('show', scrollY > innerHeight * .8 && contact.getBoundingClientRect().top > innerHeight * .8);
   };
@@ -99,10 +131,16 @@
   /* Reveal on scroll: only hides what is still below the screen */
   if (!calm && 'IntersectionObserver' in window) {
     const seen = new IntersectionObserver(list => list.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.remove('wait'); seen.unobserve(e.target); }
+      if (e.isIntersecting) {
+        e.target.classList.remove('wait');
+        seen.unobserve(e.target);
+      }
     }), { rootMargin: '0px 0px -8% 0px' });
     $$('.up').forEach(el => {
-      if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); seen.observe(el); }
+      if (el.getBoundingClientRect().top > innerHeight) {
+        el.classList.add('wait');
+        seen.observe(el);
+      }
     });
   }
 }
@@ -110,50 +148,85 @@
 /* "Scroll up" button: appears at the bottom left only while the visitor scrolls down */
 {
   const up = document.createElement('button');
-  up.type = 'button'; up.className = 'to-top'; up.setAttribute('aria-label', 'Scroll up to the top');
+  up.type = 'button';
+  up.className = 'to-top';
+  up.setAttribute('aria-label', 'Scroll up to the top');
   up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg><span>Scroll up</span>';
   up.addEventListener('click', () => {
     scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     document.querySelector('.top a')?.focus({ preventScroll: true });   // keyboard users continue from the top too
   });
   document.body.append(up);
-// Shows while scrolling down, goes when scrolling back up or after a short rest. It stays at the very bottom of the page.
+  // Shows while scrolling down, goes when scrolling back up or after a short rest. It stays at the very bottom of the page.
   let last = scrollY, rest;
-  const hide = () => { if (!up.matches(':hover, :focus-visible')) up.classList.remove('show'); else rest = setTimeout(hide, 1500); };
+  const hide = () => {
+    if (!up.matches(':hover, :focus-visible')) up.classList.remove('show'); else rest = setTimeout(hide, 1500);
+  };
   addEventListener('scroll', () => {
-    const y = scrollY, down = y > last + 2, back = y < last - 2, end = innerHeight + y > document.documentElement.scrollHeight - 40;
+    const y = scrollY,
+      down = y > last + 2,
+      back = y < last - 2,
+      end = innerHeight + y > document.documentElement.scrollHeight - 40;
     if (Math.abs(y - last) > 2) last = y;
-    if (y < 200 || back) { clearTimeout(rest); up.classList.remove('show'); }
-    else if (down) { clearTimeout(rest); up.classList.add('show'); if (!end) rest = setTimeout(hide, 2500); }
+    if (y < 200 || back) {
+      clearTimeout(rest);
+      up.classList.remove('show');
+    }
+    else if (down) {
+      clearTimeout(rest);
+      up.classList.add('show');
+      if (!end) rest = setTimeout(hide, 2500);
+    }
   }, { passive: true });
 
   /* JELLY BUTTONS: each button is a spring that squashes when pressed and wobbles back. Still for visitors who prefer reduced motion. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const JELLY = '.btn, .wa-go, .chat-open, .picks button';   // every button that squashes
     const springs = new WeakMap();
+    // Squashes button b toward goal, then lets it spring back
     const jelly = (b, goal) => {
-      let s = springs.get(b); if (!s) springs.set(b, s = { y: 1, v: 0, id: 0 });
-      s.goal = goal; if (s.id) return;
+      let s = springs.get(b);
+      if (!s) springs.set(b, s = { y: 1, v: 0, id: 0 });
+      s.goal = goal;
+      if (s.id) return;
       const wide = b.offsetWidth || 1;
       const step = () => {
-        s.v = (s.v + (s.goal - s.y) * .2) * .84; s.y += s.v;
-        if (Math.abs(s.v) + Math.abs(s.goal - s.y) < .002) { s.id = 0; s.y = s.goal; s.v = 0; if (s.goal === 1) { b.style.transform = ''; return; } }
+        s.v = (s.v + (s.goal - s.y) * .2) * .84;
+        s.y += s.v;
+        if (Math.abs(s.v) + Math.abs(s.goal - s.y) < .002) {
+          s.id = 0;
+          s.y = s.goal;
+          s.v = 0;
+          if (s.goal === 1) {
+            b.style.transform = '';
+            return;
+          }
+        }
         else s.id = requestAnimationFrame(step);
         const flat = 1 - s.y;   // wide buttons spread less, so they never push past the screen
         b.style.transform = `translateY(${(flat * b.offsetHeight * .35).toFixed(2)}px) scale(${(1 + flat * Math.min(.55, 80 / wide)).toFixed(4)}, ${s.y.toFixed(4)})`;
       };
       s.id = requestAnimationFrame(step);
     };
+    // Listens for presses on every button
     const on = (type, goal) => document.addEventListener(type, e => {
-      const b = e.target.closest?.(JELLY); if (!b || b.disabled) return;
+      const b = e.target.closest?.(JELLY);
+      if (!b || b.disabled) return;
       if ((type === 'pointerover' || type === 'pointerout') && (e.pointerType === 'touch' || b.contains(e.relatedTarget))) return;
       // A quick tap on a phone still shows the whole squash before it springs back
       const s = springs.get(b), since = s ? performance.now() - (s.down || 0) : 999;
-      if (type === 'pointerdown') { jelly(b, goal); springs.get(b).down = performance.now(); }
+      if (type === 'pointerdown') {
+        jelly(b, goal);
+        springs.get(b).down = performance.now();
+      }
       else if (goal === 1 && since < 110) setTimeout(() => jelly(b, 1), 110 - since);
       else jelly(b, goal);
     });
-    on('pointerover', 1.06); on('pointerdown', .72); on('pointerup', 1); on('pointercancel', 1); on('pointerout', 1);
+    on('pointerover', 1.06);
+    on('pointerdown', .72);
+    on('pointerup', 1);
+    on('pointercancel', 1);
+    on('pointerout', 1);
     // A press that slides off the button before letting go still springs back
     addEventListener('pointerup', e => !e.target.closest?.(JELLY) && document.querySelectorAll(`:is(${JELLY})[style*="scale"]`).forEach(b => jelly(b, 1)));
   }

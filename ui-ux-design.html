@@ -2,13 +2,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!--
+  DIGITAL TECHWARE: UI/UX DESIGN
+
+  In this file, from top to bottom (press Ctrl + F and search for the name):
+    HEADER AND MENU
+    UI/UX DESIGN
+    WHAT A CONFUSING SCREEN FEELS LIKE
+    TRY IT
+    FROM SKETCH TO SCREEN
+    WHAT'S INCLUDED
+    TRYING IT WITH PEOPLE
+    HOW WE WORK
+    QUESTIONS
+    CALL TO ACTION
+    OTHER SOLUTIONS
+    FOOTER
+  How to edit the site: see EDITING-GUIDE.md in the main folder.
+-->
 <!-- Security: only this site's own files, Google Fonts and Formspree may be used by the page -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Title: shown on the browser tab and in Google. The description under it is the text Google shows below the title. -->
 <title>UI/UX design for websites and apps | Digital Techware</title>
 <meta name="description" content="UI/UX design for websites and apps that people find easy: research, sketches, clickable prototypes and polished screens. Try fixing a confusing screen.">
 <meta name="theme-color" content="#ffffff">
+<!-- What people see when this page is shared on WhatsApp, Facebook or LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="UI/UX design for websites and apps | Digital Techware">
 <meta property="og:site_name" content="Digital Techware">
@@ -22,21 +42,23 @@
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:description" content="UI/UX design for websites and apps that people find easy: research, sketches, clickable prototypes and polished screens. Try fixing a confusing screen.">
 <link rel="icon" href="images/icon.png?c=3" type="image/png">
+<!-- Lettering, then styles: styles.css (everything), brand.css (colors), solutions.css (the eight solution pages) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1228193746">
-<link rel="stylesheet" href="css/brand.css?v=1228193746">
-<link rel="stylesheet" href="css/solutions.css?v=1228193746">
+<link rel="stylesheet" href="css/styles.css?v=1230200643">
+<link rel="stylesheet" href="css/brand.css?v=1230200643">
+<link rel="stylesheet" href="css/solutions.css?v=1230200643">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Tells Google what this page and the business are -->
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "UI/UX design", "serviceType": "UI/UX design", "description": "UI/UX design for websites and apps that people find easy: research, sketches, clickable prototypes and polished screens. Try fixing a confusing screen.", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/ui-ux-design.html", "provider": {"@type": "Organization", "@id": "https://dotsebenjamin5-cloud.github.io/digital-techware/#business", "name": "Digital Techware", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/", "logo": "https://dotsebenjamin5-cloud.github.io/digital-techware/images/share-logo.png", "description": "Digital Techware designs and builds websites, online shops, mobile apps and custom CRMs for growing businesses. Get a written quote before any work starts."}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dotsebenjamin5-cloud.github.io/digital-techware/"}, {"@type": "ListItem", "position": 2, "name": "UI/UX design", "item": "https://dotsebenjamin5-cloud.github.io/digital-techware/ui-ux-design.html"}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "UI/UX design", "serviceType": "UI/UX design", "description": "UI/UX design for websites and apps that people find easy: research, sketches, clickable prototypes and polished screens. Try fixing a confusing screen.", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/ui-ux-design.html", "provider": {"@type": "Organization", "@id": "https://dotsebenjamin5-cloud.github.io/digital-techware/#business", "name": "Digital Techware", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/", "logo": "https://dotsebenjamin5-cloud.github.io/digital-techware/images/share-logo.png", "description": "Digital Techware designs and builds websites, online stores, mobile apps and custom CRMs for growing businesses. Get a written quote before any work starts."}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dotsebenjamin5-cloud.github.io/digital-techware/"}, {"@type": "ListItem", "position": 2, "name": "UI/UX design", "item": "https://dotsebenjamin5-cloud.github.io/digital-techware/ui-ux-design.html"}]}]}
 </script>
 </head>
 <body id="top" style="--a:#cb491a;--b:#cb491a">
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- ========== HEADER AND MENU: the same on every page. Change a link here, then in the other pages too ========== -->
 <header class="top">
   <a class="logo" href="index.html"><img src="images/logo.svg?c=3" width="990" height="200" alt="Digital Techware"><img class="light" src="images/logo-light.svg?c=3" width="990" height="200" alt=""></a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
@@ -69,7 +91,7 @@
     </div>
     <div class="sv-pic wb-pic sh-pic"><img src="images/ux-easy.webp?c=1" width="1000" height="831" alt="A woman in an orange dress smiling at her phone in a café" fetchpriority="high">
       <div class="ux-said" aria-hidden="true">Oh. That was easy.</div>
-      <div class="sv-note" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg><span><b>Lesson booked</b>Tuesday at 6 pm</span></div>
+      <div class="sv-note" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg><span><b>Lesson booked</b>Tuesday at 6 PM</span></div>
     </div>
   </div>
 </section>
@@ -80,7 +102,7 @@
     <div class="ux-him up"><img src="images/ux-stuck.webp?c=2" width="900" height="1117" alt="A man holding his phone, looking fed up" loading="lazy">
       <span>Which button do I press?</span><span>Why do they need my address?</span><span>I’ll do it later.</span></div>
     <div class="up"><h2>Nobody tells you when a screen is confusing</h2><p>You won’t get a complaint. You’ll just wonder why it’s so quiet.</p>
-      <ul><li><b>Some close it</b>and mean to come back.</li><li><b>Some ring you</b>and ask you to do it for them.</li><li><b>Some go elsewhere</b>to somebody easier.</li></ul></div>
+      <ul><li><b>Some close it</b>and mean to come back.</li><li><b>Some call you</b>and ask you to do it for them.</li><li><b>Some go elsewhere</b>to somebody easier.</li></ul></div>
   </div>
 </section>
 
@@ -91,14 +113,14 @@
     <div class="ux-fix up">
       <ul class="ux-switches"><li><button type="button" role="switch" aria-checked="false" data-fix="one"><i aria-hidden="true"></i><span><b>One clear button</b><small>Four buttons that all shout get ignored together.</small></span></button></li><li><button type="button" role="switch" aria-checked="false" data-fix="less"><i aria-hidden="true"></i><span><b>Only what’s needed</b><small>Every extra box is another reason to give up.</small></span></button></li><li><button type="button" role="switch" aria-checked="false" data-fix="big"><i aria-hidden="true"></i><span><b>Words you can read</b><small>Not everyone has perfect eyesight, or good light.</small></span></button></li><li><button type="button" role="switch" aria-checked="false" data-fix="room"><i aria-hidden="true"></i><span><b>Room to breathe</b><small>Space shows what belongs together.</small></span></button></li></ul>
       <div class="ux-phone" aria-hidden="true"><div class="ux-screen">
-        <div class="ux-top">Harbour Pool</div>
+        <div class="ux-top">Harbor Pool</div>
         <strong>Adult swimming lessons</strong>
         <p>Small groups in a warm pool. Beginners welcome.</p>
         <div class="ux-sale">SALE!!! Free goggles this week</div>
-        <div class="ux-when"><i class="on">Tue 6 pm</i><i>Thu 7 pm</i><i>Sat 9 am</i></div>
+        <div class="ux-when"><i class="on">Tue 6 PM</i><i>Thu 7 PM</i><i>Sat 9 AM</i></div>
         <div class="ux-boxes"><i>Name</i><i>Phone</i><i class="x">Date of birth</i><i class="x">Home address</i><i class="x">Occupation</i><i class="x">How did you find us?</i></div>
-        <div class="ux-btns"><b>Book my place</b><b class="x">Timetable</b><b class="x">Newsletter</b><b class="x">Print a form</b></div>
-        <p class="ux-tiny">Bookings are subject to availability and must be confirmed. Lockers need a coin. Parking is limited at weekends. Please see noticeboard for pool rules and holiday opening times.</p>
+        <div class="ux-btns"><b>Book my place</b><b class="x">Schedule</b><b class="x">Newsletter</b><b class="x">Print a form</b></div>
+        <p class="ux-tiny">Bookings are subject to availability and must be confirmed. Lockers need a coin. Parking is limited on weekends. Please see bulletin board for pool rules and holiday hours.</p>
       </div></div>
       <div class="ux-mind">
         <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M29 32v5M51 32v5"/><path class="mouth" d="M27 56q13 -12 26 0"/></svg>
@@ -126,7 +148,7 @@
   <div class="wrap">
     <div class="sv-head up"><h2>What we can do for you</h2><p>Bring us one troublesome screen or a whole new idea.</p></div>
     <div class="sv-bento"><div class="sv-draw up"><span class="fig" data-fig="exploded" data-play="1" aria-hidden="true"></span></div>
-    <ul class="sv-feats"><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.7 3.500 2.700 3.500 5.500"/></svg><h3>Customer research</h3><p>We find out what people came to do, and what gets in their way.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="18" r="2.500"/><circle cx="18.500" cy="6" r="2.500"/><path d="M8 18h7a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-6h7"/></svg><h3>Journeys and structure</h3><p>The shortest sensible route from arriving to finished.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500"/></svg><h3>Sketches first</h3><p>Quick drawings you can change your mind about.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>Clickable prototypes</h3><p>Try it on your own phone before anyone builds it.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><path d="M7.500 12h.01M9.500 8h.01M14.500 8h.01"/></svg><h3>Polished screens</h3><p>Colours, type and buttons that match on every page.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg><h3>Handover to build</h3><p>Everything a developer needs, or we build it ourselves.</p></li></ul></div>
+    <ul class="sv-feats"><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.300.7 3.500 2.700 3.500 5.500"/></svg><h3>Customer research</h3><p>We find out what people came to do, and what gets in their way.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="18" r="2.500"/><circle cx="18.500" cy="6" r="2.500"/><path d="M8 18h7a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-6h7"/></svg><h3>Journeys and structure</h3><p>The shortest sensible route from arriving to finished.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.500 4a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14.500 6l3.500 3.500"/></svg><h3>Sketches first</h3><p>Quick drawings you can change your mind about.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>Clickable prototypes</h3><p>Try it on your own phone before anyone builds it.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.6-1.500.3-2.800 2-2.800H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><path d="M7.500 12h.01M9.500 8h.01M14.500 8h.01"/></svg><h3>Polished screens</h3><p>Colors, type and buttons that match on every page.</p></li><li class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.700 2.700L16 9.500"/></svg><h3>Handoff to build</h3><p>Everything a developer needs, or we build it ourselves.</p></li></ul></div>
   </div>
 </section>
 
@@ -150,7 +172,7 @@
 <section class="faq sv-faq">
   <div class="wrap">
     <div class="up"><h2>Before we pick up the pencil</h2><p>Something else on your mind? <a href="index.html?need=UI%2FUX%20design#contact">Ask us</a>.</p></div>
-    <div class="qs up"><details open><summary>What does UI/UX mean?</summary><p>UX is how something works: the steps, and how easy they are. UI is how it looks: the colours, words and buttons. We design both together.</p></details><details><summary>Do you only design, or build it too?</summary><p>Either. We can hand finished designs to your developers, or carry on and build the website or app ourselves.</p></details><details><summary>Can you improve something that already exists?</summary><p>Yes. We’ll go through it with you, point out where people are likely to get stuck and suggest what to fix first.</p></details><details><summary>How much will it cost?</summary><p>It depends on how many screens there are. You’ll have a written quote before any work starts.</p></details></div>
+    <div class="qs up"><details open><summary>What does UI/UX mean?</summary><p>UX is how something works: the steps, and how easy they are. UI is how it looks: the colors, words and buttons. We design both together.</p></details><details><summary>Do you only design, or build it too?</summary><p>Either. We can hand finished designs to your developers, or go on and build the website or app ourselves.</p></details><details><summary>Can you improve something that already exists?</summary><p>Yes. We’ll go through it with you, point out where people are likely to get stuck and suggest what to fix first.</p></details><details><summary>How much will it cost?</summary><p>It depends on how many screens there are. You’ll have a written quote before any work starts.</p></details></div>
   </div>
 </section>
 
@@ -164,13 +186,13 @@
 <section class="sv-more">
   <div class="wrap">
     <div class="sv-head up"><h2>Goes well with</h2><a href="index.html#solutions">See all solutions</a></div>
-    <div class="sv-links"><a class="up" href="online-shops.html"><img src="images/shop-owner.webp?c=1" width="1000" height="831" alt="" loading="lazy"><span>Online shops</span></a><a class="up" href="mobile-apps.html"><img src="images/app-street.webp?c=1" width="780" height="829" alt="" loading="lazy"><span>Mobile apps</span></a><a class="up" href="web-apps.html"><img src="images/work-mechanic.webp?c=1" width="1000" height="831" alt="" loading="lazy"><span>Web apps</span></a></div>
+    <div class="sv-links"><a class="up" href="online-shops.html"><img src="images/shop-owner.webp?c=1" width="1000" height="831" alt="" loading="lazy"><span>Online stores</span></a><a class="up" href="mobile-apps.html"><img src="images/app-street.webp?c=1" width="780" height="829" alt="" loading="lazy"><span>Mobile apps</span></a><a class="up" href="web-apps.html"><img src="images/work-mechanic.webp?c=1" width="1000" height="831" alt="" loading="lazy"><span>Web apps</span></a></div>
   </div>
 </section>
 
 </main>
 
-<!-- ========== FOOTER: logo and emails, menu, rotating globe (js/footer.js) ========== -->
+<!-- ========== FOOTER: logo and emails, menu, rotating globe (js/footer.js). The same on every page ========== -->
 <footer>
   <img class="f-cloud" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
   <img class="f-cloud two" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
@@ -178,8 +200,8 @@
     <a class="logo" href="index.html"><img src="images/logo-light.svg?c=3" width="990" height="200" alt="Digital Techware" loading="lazy"></a>
     <h2>Ready when <br>you are.</h2>
     <div class="f-note">
-      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you look after it.</p>
-      <a href="index.html#contact">Start your project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you take care of it.</p>
+      <a class="btn" href="index.html#contact">Start your project</a>
     </div>
   </div>
   <div class="f-explorer" aria-hidden="true">
@@ -191,16 +213,32 @@
     <div class="f-talk">
       <h3>Talk to us</h3>
       <dl class="mails" hidden></dl>
+      <!-- What is typed here starts the chat -->
       <form class="f-ask" hidden>
         <label for="f-ask">What can we build for you?</label>
         <span><input id="f-ask" maxlength="600" autocomplete="off" placeholder="Type a few words"><button type="submit">Start chat</button></span>
       </form>
     </div>
+    <!-- Footer links -->
     <nav aria-label="Footer">
-      <div>
-        <h3>Menu</h3>
+      <div class="f-solutions">
+        <h3>Solutions</h3>
         <ul>
-          <li><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="business-websites.html">Business websites</a></li>
+          <li><a href="online-shops.html">Online stores</a></li>
+          <li><a href="mobile-apps.html">Mobile apps</a></li>
+          <li><a href="web-apps.html">Web apps</a></li>
+          <li><a href="custom-crm.html">Custom CRMs</a></li>
+          <li><a href="ui-ux-design.html" aria-current="page">UI/UX design</a></li>
+          <li><a href="cybersecurity.html">Cybersecurity</a></li>
+          <li><a href="support-and-care.html">Support and care</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li class="f-small"><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="index.html#checkup">Site checkup</a></li>
           <li><a href="index.html#work">Our style</a></li>
           <li><a href="index.html#packages">Packages</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
@@ -219,14 +257,16 @@
   </div>
 </footer>
 
+<!-- "Get a quote" bar at the bottom of phones (shown by js/menu.js) -->
 <div class="dock" id="dock"><a class="btn" href="index.html?need=UI%2FUX%20design#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1228193746"></script>
-<script src="js/drawings.js?v=1228193746"></script>
-<script src="js/solution.js?v=1228193746"></script>
-<script src="js/menu.js?v=1228193746"></script>
-<script src="js/glass.js?v=1228193746"></script>
-<script src="js/footer.js?v=1228193746"></script>
-<script src="js/chat.js?v=1228193746"></script>
+<!-- Scripts. config.js holds your email, phone and chat settings -->
+<script src="js/config.js?v=1230200643"></script>
+<script src="js/drawings.js?v=1230200643"></script>
+<script src="js/solution.js?v=1230200643"></script>
+<script src="js/menu.js?v=1230200643"></script>
+<script src="js/glass.js?v=1230200643"></script>
+<script src="js/footer.js?v=1230200643"></script>
+<script src="js/chat.js?v=1230200643"></script>
 </body>
 </html>

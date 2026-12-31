@@ -2,13 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!--
+  DIGITAL TECHWARE: WEB APPS
+
+  In this file, from top to bottom (press Ctrl + F and search for the name):
+    HEADER AND MENU
+    WEB APPS
+    THE SPREADSHEET EVERYONE KNOWS
+    TRY IT
+    OTHER BUSINESSES
+    WHAT'S INCLUDED
+    HOW WE WORK
+    QUESTIONS
+    CALL TO ACTION
+    OTHER SOLUTIONS
+    FOOTER
+  How to edit the site: see EDITING-GUIDE.md in the main folder.
+-->
 <!-- Security: only this site's own files, Google Fonts and Formspree may be used by the page -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Title: shown on the browser tab and in Google. The description under it is the text Google shows below the title. -->
 <title>Custom web app development | Digital Techware</title>
 <meta name="description" content="Custom web app development for growing businesses: bookings, jobs and customers in one place, open in any browser. Try a small example app.">
 <meta name="theme-color" content="#ffffff">
+<!-- What people see when this page is shared on WhatsApp, Facebook or LinkedIn -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Custom web app development | Digital Techware">
 <meta property="og:site_name" content="Digital Techware">
@@ -22,21 +41,23 @@
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:description" content="Custom web app development for growing businesses: bookings, jobs and customers in one place, open in any browser. Try a small example app.">
 <link rel="icon" href="images/icon.png?c=3" type="image/png">
+<!-- Lettering, then styles: styles.css (everything), brand.css (colors), solutions.css (the eight solution pages) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/styles.css?v=1228193746">
-<link rel="stylesheet" href="css/brand.css?v=1228193746">
-<link rel="stylesheet" href="css/solutions.css?v=1228193746">
+<link rel="stylesheet" href="css/styles.css?v=1230200643">
+<link rel="stylesheet" href="css/brand.css?v=1230200643">
+<link rel="stylesheet" href="css/solutions.css?v=1230200643">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Tells Google what this page and the business are -->
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Custom web app development", "serviceType": "Custom web app development", "description": "Custom web app development for growing businesses: bookings, jobs and customers in one place, open in any browser. Try a small example app.", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/web-apps.html", "provider": {"@type": "Organization", "@id": "https://dotsebenjamin5-cloud.github.io/digital-techware/#business", "name": "Digital Techware", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/", "logo": "https://dotsebenjamin5-cloud.github.io/digital-techware/images/share-logo.png", "description": "Digital Techware designs and builds websites, online shops, mobile apps and custom CRMs for growing businesses. Get a written quote before any work starts."}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dotsebenjamin5-cloud.github.io/digital-techware/"}, {"@type": "ListItem", "position": 2, "name": "Web apps", "item": "https://dotsebenjamin5-cloud.github.io/digital-techware/web-apps.html"}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Custom web app development", "serviceType": "Custom web app development", "description": "Custom web app development for growing businesses: bookings, jobs and customers in one place, open in any browser. Try a small example app.", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/web-apps.html", "provider": {"@type": "Organization", "@id": "https://dotsebenjamin5-cloud.github.io/digital-techware/#business", "name": "Digital Techware", "url": "https://dotsebenjamin5-cloud.github.io/digital-techware/", "logo": "https://dotsebenjamin5-cloud.github.io/digital-techware/images/share-logo.png", "description": "Digital Techware designs and builds websites, online stores, mobile apps and custom CRMs for growing businesses. Get a written quote before any work starts."}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dotsebenjamin5-cloud.github.io/digital-techware/"}, {"@type": "ListItem", "position": 2, "name": "Web apps", "item": "https://dotsebenjamin5-cloud.github.io/digital-techware/web-apps.html"}]}]}
 </script>
 </head>
 <body id="top" style="--a:#5f1d66;--b:#cb491a">
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- ========== HEADER AND MENU: the same on every page. Change a link here, then in the other pages too ========== -->
 <header class="top">
   <a class="logo" href="index.html"><img src="images/logo.svg?c=3" width="990" height="200" alt="Digital Techware"><img class="light" src="images/logo-light.svg?c=3" width="990" height="200" alt=""></a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
@@ -68,7 +89,7 @@
       <div class="acts"><a class="btn" href="index.html?need=Web%20or%20mobile%20app#contact">Start your project</a><a class="btn line" href="#try">Try a small one</a></div>
     </div>
     <div class="sv-pic wb-pic sh-pic"><img src="images/work-mechanic.webp?c=1" width="1000" height="831" alt="A smiling bike mechanic at work in his repair shop" fetchpriority="high">
-      <div class="wk-day" aria-hidden="true"><b>Today’s repairs</b><span class="ok">Priya<em>Ready</em></span><span class="on">Mr Okafor<em>Being fixed</em></span><span>Tom<em>Waiting</em></span></div>
+      <div class="wk-day" aria-hidden="true"><b>Today’s repairs</b><span class="ok">Priya<em>Ready</em></span><span class="on">Mr. Okafor<em>Being fixed</em></span><span>Tom<em>Waiting</em></span></div>
       <div class="sv-note" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span><b>Brakes fixed</b>Priya’s been told</span></div>
     </div>
   </div>
@@ -81,9 +102,9 @@
       <img src="images/work-puzzle.webp?c=1" width="900" height="600" alt="Two colleagues puzzling over something on a laptop" loading="lazy"></div>
     <div class="wk-sheet up" role="img" aria-label="A messy spreadsheet of bike repairs, with the same customers listed twice, missing answers and an error">
       <div class="wk-file">Repairs FINAL v7 (use this one)</div>
-      <div class="wk-grid"><b></b><b>A</b><b>B</b><b>C</b><b>D</b><b>E</b><b>1</b><strong>Name</strong><strong>Bike</strong><strong>Problem</strong><strong>Done?</strong><strong>Paid</strong><b>2</b><span>Priya S</span><span>blue one</span><span>brakes squeek</span><span class="c-y">??</span><span></span><b>3</b><span>Mr Okafor</span><span>red</span><span>puncture</span><span class="c-g">yes</span><span>yes?</span><b>4</b><span class="c-y">PRIYA SHAH</span><span>Blue</span><span>brakes</span><span>ask Dan</span><span class="c-r">#REF!</span><b>5</b><span>Tom</span><span>folding??</span><span>gears</span><span>no</span><span></span><b>6</b><span class="c-r">?????</span><span>black</span><span></span><span class="c-o">collected?</span><span>40</span><b>7</b><span>Okafor</span><span>red</span><span>puncture</span><span class="c-g">DONE</span><span class="c-r">no</span></div>
+      <div class="wk-grid"><b></b><b>A</b><b>B</b><b>C</b><b>D</b><b>E</b><b>1</b><strong>Name</strong><strong>Bike</strong><strong>Problem</strong><strong>Done?</strong><strong>Paid</strong><b>2</b><span>Priya S</span><span>blue one</span><span>brakes squeek</span><span class="c-y">??</span><span></span><b>3</b><span>Mr. Okafor</span><span>red</span><span>flat tire</span><span class="c-g">yes</span><span>yes?</span><b>4</b><span class="c-y">PRIYA SHAH</span><span>Blue</span><span>brakes</span><span>ask Dan</span><span class="c-r">#REF!</span><b>5</b><span>Tom</span><span>folding??</span><span>gears</span><span>no</span><span></span><b>6</b><span class="c-r">?????</span><span>black</span><span></span><span class="c-o">collected?</span><span>40</span><b>7</b><span>Okafor</span><span>red</span><span>flat tire</span><span class="c-g">DONE</span><span class="c-r">no</span></div>
       <div class="wk-tabs"><span>Sheet1</span><span>DO NOT DELETE</span><span>March old</span></div>
-      <i class="wk-tag t1">Is this the same Priya?</i><i class="wk-tag t2">Dan’s on holiday</i><i class="wk-tag t3">Whose bike is this?</i>
+      <i class="wk-tag t1">Is this the same Priya?</i><i class="wk-tag t2">Dan’s on vacation</i><i class="wk-tag t3">Whose bike is this?</i>
     </div>
   </div>
 </section>
@@ -108,7 +129,7 @@
 <section class="wk-more">
   <div class="wrap">
     <div class="sv-head up"><h2>It doesn’t have to be bikes</h2><p>If people do it in steps, an app can probably carry it.</p></div>
-    <ul class="wk-tiles up"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><h3>A music school</h3><p>Parents book lessons and see what to practise this week.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l-3 9M8 12h7l2.500 9h-12z M9.500 17v4M13.500 17v4"/></svg><h3>A cleaning company</h3><p>Everyone’s shifts, addresses and keys, on the phone in their pocket.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg><h3>A letting agent</h3><p>Tenants report a leak with a photo, then follow the repair.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8.500 4.500v9L12 21l-8.500-4.500v-9zM3.500 7.500L12 12l8.500-4.500M12 12v9"/></svg><h3>A wholesaler</h3><p>Shops place their own orders, at midnight if they like.</p></li></ul>
+    <ul class="wk-tiles up"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><h3>A music school</h3><p>Parents book lessons and see what to practice this week.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l-3 9M8 12h7l2.500 9h-12z M9.500 17v4M13.500 17v4"/></svg><h3>A cleaning company</h3><p>Everyone’s shifts, addresses and keys, on the phone in their pocket.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 9.500V20h12V9.500M10 20v-5.500h4V20"/></svg><h3>A property manager</h3><p>Tenants report a leak with a photo, then follow the repair.</p></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8.500 4.500v9L12 21l-8.500-4.500v-9zM3.500 7.500L12 12l8.500-4.500M12 12v9"/></svg><h3>A wholesaler</h3><p>Stores place their own orders, at midnight if they like.</p></li></ul>
   </div>
 </section>
 
@@ -133,7 +154,7 @@
 <section class="faq sv-faq">
   <div class="wrap">
     <div class="up"><h2>Before you ask</h2><p>Something else on your mind? <a href="index.html?need=Web%20or%20mobile%20app#contact">Ask us</a>.</p></div>
-    <div class="qs up"><details open><summary>What’s the difference between a website and a web app?</summary><p>A website mainly tells people things. A web app lets them do things: book, sign in, upload, approve or track.</p></details><details><summary>Can you move our spreadsheet across?</summary><p>Usually, yes. We’ll look at what you have, clean it up with you and test the move before anyone relies on it.</p></details><details><summary>Does it work on phones?</summary><p>Yes. It opens in the browser on phones, tablets and computers, so there’s nothing to install.</p></details><details><summary>How much will it cost?</summary><p>It depends on what it needs to do, which is why we start small. You’ll have a written quote before any work starts.</p></details></div>
+    <div class="qs up"><details open><summary>What’s the difference between a website and a web app?</summary><p>A website mainly tells people things. A web app lets them do things: book, sign in, upload, approve or track.</p></details><details><summary>Can you move our spreadsheet over?</summary><p>Usually, yes. We’ll look at what you have, clean it up with you and test the move before anyone relies on it.</p></details><details><summary>Does it work on phones?</summary><p>Yes. It opens in the browser on phones, tablets and computers, so there’s nothing to install.</p></details><details><summary>How much will it cost?</summary><p>It depends on what it needs to do, which is why we start small. You’ll have a written quote before any work starts.</p></details></div>
   </div>
 </section>
 
@@ -153,7 +174,7 @@
 
 </main>
 
-<!-- ========== FOOTER: logo and emails, menu, rotating globe (js/footer.js) ========== -->
+<!-- ========== FOOTER: logo and emails, menu, rotating globe (js/footer.js). The same on every page ========== -->
 <footer>
   <img class="f-cloud" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
   <img class="f-cloud two" src="images/footer-cloud.webp?c=1" width="700" height="424" alt="" loading="lazy">
@@ -161,8 +182,8 @@
     <a class="logo" href="index.html"><img src="images/logo-light.svg?c=3" width="990" height="200" alt="Digital Techware" loading="lazy"></a>
     <h2>Ready when <br>you are.</h2>
     <div class="f-note">
-      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you look after it.</p>
-      <a href="index.html#contact">Start your project<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <p><strong>Bring us the idea.</strong> We’ll design it, build it and help you take care of it.</p>
+      <a class="btn" href="index.html#contact">Start your project</a>
     </div>
   </div>
   <div class="f-explorer" aria-hidden="true">
@@ -174,16 +195,32 @@
     <div class="f-talk">
       <h3>Talk to us</h3>
       <dl class="mails" hidden></dl>
+      <!-- What is typed here starts the chat -->
       <form class="f-ask" hidden>
         <label for="f-ask">What can we build for you?</label>
         <span><input id="f-ask" maxlength="600" autocomplete="off" placeholder="Type a few words"><button type="submit">Start chat</button></span>
       </form>
     </div>
+    <!-- Footer links -->
     <nav aria-label="Footer">
-      <div>
-        <h3>Menu</h3>
+      <div class="f-solutions">
+        <h3>Solutions</h3>
         <ul>
-          <li><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="business-websites.html">Business websites</a></li>
+          <li><a href="online-shops.html">Online stores</a></li>
+          <li><a href="mobile-apps.html">Mobile apps</a></li>
+          <li><a href="web-apps.html" aria-current="page">Web apps</a></li>
+          <li><a href="custom-crm.html">Custom CRMs</a></li>
+          <li><a href="ui-ux-design.html">UI/UX design</a></li>
+          <li><a href="cybersecurity.html">Cybersecurity</a></li>
+          <li><a href="support-and-care.html">Support and care</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li class="f-small"><a href="index.html#solutions">Solutions</a></li>
+          <li><a href="index.html#checkup">Site checkup</a></li>
           <li><a href="index.html#work">Our style</a></li>
           <li><a href="index.html#packages">Packages</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
@@ -202,14 +239,16 @@
   </div>
 </footer>
 
+<!-- "Get a quote" bar at the bottom of phones (shown by js/menu.js) -->
 <div class="dock" id="dock"><a class="btn" href="index.html?need=Web%20or%20mobile%20app#contact">Get a quote</a></div>
 
-<script src="js/config.js?v=1228193746"></script>
-<script src="js/drawings.js?v=1228193746"></script>
-<script src="js/solution.js?v=1228193746"></script>
-<script src="js/menu.js?v=1228193746"></script>
-<script src="js/glass.js?v=1228193746"></script>
-<script src="js/footer.js?v=1228193746"></script>
-<script src="js/chat.js?v=1228193746"></script>
+<!-- Scripts. config.js holds your email, phone and chat settings -->
+<script src="js/config.js?v=1230200643"></script>
+<script src="js/drawings.js?v=1230200643"></script>
+<script src="js/solution.js?v=1230200643"></script>
+<script src="js/menu.js?v=1230200643"></script>
+<script src="js/glass.js?v=1230200643"></script>
+<script src="js/footer.js?v=1230200643"></script>
+<script src="js/chat.js?v=1230200643"></script>
 </body>
 </html>
